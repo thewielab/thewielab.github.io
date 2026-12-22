@@ -16,12 +16,12 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/reader.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/lysosome.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ResearchOrganization","url":"https://thewielab.github.io/","name":"Organelle Network Laboratory","alternateName":["The Wie Lab","Wie Lab","Organelle Network Lab"],"parentOrganization":{"@type":"CollegeOrUniversity","name":"The Catholic University of Korea"},"email":"catholicphysiology@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Room 6109, Omnibus Park, 222 Banpo-daero, Seocho-gu","addressLocality":"Seoul","postalCode":"06591","addressCountry":"KR"},"member":{"@type":"Person","name":"Jinhong Wie","alternateName":"위진홍","jobTitle":"Principal Investigator"},"foundingDate":"2023","sameAs":"https://sites.google.com/view/wielab/"}
 </script>
 <script src="papers.js" defer></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=2" defer></script>
 </head>
 <body class="landing">
 <a href="#main" class="skip" data-ko="본문으로 건너뛰기">Skip to content</a>
@@ -36,16 +36,18 @@
     <nav class="navigation" id="navigation" aria-label="Main menu" data-ko-aria="주 메뉴">
       <a href="#home" data-nav="home" aria-current="location" data-ko="홈">Home</a>
       <a href="#research" data-nav="research" data-ko="연구 분야">Research</a>
+      <a href="#inside-the-cell" data-nav="inside-the-cell" data-ko="세포 속 관찰">Inside the Cell</a>
       <a href="#publications" data-nav="publications" data-ko="논문">Publications</a>
       <a href="#people" data-nav="people" data-ko="구성원">People</a>
+      <a href="#lab-life" data-nav="lab-life" data-ko="연구실 생활">Lab Life</a>
       <a href="#contact" data-nav="contact" data-ko="오시는 길">Contact</a>
-      <a class="menu-join" href="#join" data-ko="연구 참여">Join Us</a>
+      <a class="menu-join" href="#students" data-nav="students" data-ko="학생 안내">For Students</a>
     </nav>
     <div class="mast-actions">
       <div class="languages" role="group" aria-label="Language" data-ko-aria="언어">
         <button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span></span><button lang="ko" data-lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
       </div>
-      <a class="join" data-ko="연구 참여" href="#join">Join Us</a>
+      <a class="join" href="#students" data-nav="students" data-ko="학생 안내">For Students</a>
       <button class="hamburger" aria-label="Menu" data-ko-aria="메뉴" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
     </div>
   </div>
@@ -112,6 +114,111 @@
     </div>
   </section>
 
+
+  <section class="block cinema" id="inside-the-cell" aria-labelledby="cell-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cell-title" data-ko="세포 속 관찰">Inside the Cell</h2>
+        <button class="text-action" data-open="methods" aria-haspopup="dialog"><span data-ko="연구 방법과 장비">Our Methods</span><span class="plus" aria-hidden="true"></span></button>
+      </div>
+      <div class="switchset screen-list" role="group" aria-label="Choose an observation" data-ko-aria="관찰 주제 선택">
+          <button type="button" data-switch="cell" aria-pressed="true" aria-controls="mitochondria-pair"><span data-ko="미토콘드리아 영상">Mitochondria · film</span></button>
+          <button type="button" data-switch="cell" aria-pressed="false" aria-controls="er-recording"><span data-ko="소포체 영상">ER · film</span></button>
+          <button type="button" data-switch="cell" aria-pressed="false" aria-controls="paired-view"><span data-ko="미토콘드리아 사진 비교">Compare images</span></button>
+          <button type="button" data-switch="cell" aria-pressed="false" aria-controls="er-cepia"><span data-ko="ER-CEPIA 사진">ER-CEPIA image</span></button>
+        </div>
+      <div class="observations">
+        <article class="observation" id="mitochondria-pair" aria-labelledby="mitochondria-pair-heading">
+          <div class="screen"><div class="movie"><div class="view-labels"><span>HT</span><span>Mito-BFP</span></div>
+            <video id="mitochondria-pair-player" playsinline muted controls loop preload="none" width="1652" height="720" poster="assets/mitochondria-pair.webp" aria-label="Paired views of one field, with grayscale HT on the left and blue Mito-BFP fluorescence on the right." data-ko-aria="같은 시야에서 촬영한 왼쪽 흑백 HT와 오른쪽 파란색 Mito-BFP 형광을 나란히 재생하는 영상" aria-describedby="mitochondria-pair-desc">
+              <source src="assets/mitochondria-pair.mp4" type="video/mp4">
+              <source src="assets/mitochondria-pair.webm" type="video/webm">
+              <a href="assets/mitochondria-pair.mp4" data-ko="영상 열기">Open the video</a>
+            </video>
+            <div class="movie-bar">
+              <button type="button" data-play="mitochondria-pair" aria-controls="mitochondria-pair-player"><i aria-hidden="true"></i><span>Play</span></button>
+              <button type="button" data-slow="mitochondria-pair" aria-pressed="false"><span data-ko="느리게 보기">Half speed</span> · 0.5×</button>
+            </div>
+          </div></div>
+          <div class="watch">
+            <p class="kicker" data-ko="연구실 영상 · 5초 · 같은 시야">The Wie Lab · 5 s · Same field</p>
+            <h3 id="mitochondria-pair-heading" data-ko="두 화면에서 같은 미토콘드리아를 찾을 수 있을까요?">Can you find the same thread in both views?</h3>
+            <p id="mitochondria-pair-desc" data-ko="오른쪽의 파란색 신호는 Mito-BFP로 표시한 미토콘드리아입니다. 세포의 왼쪽 위에서 실 모양을 하나 골라 영상을 멈춰 보세요. 왼쪽 흑백 홀로토모그래피(HT) 화면에서도 그 윤곽이 보이나요?">On the right, Mito-BFP marks mitochondria in blue. Pick a thread near the top left of that cell. Pause the film and look for its outline in the grayscale holotomography (HT) view on the left.</p>
+            <details>
+              <summary><span data-ko="영상 해설 보기">How to read this video</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="같은 시야를 두 가지 방법으로 관찰했습니다. HT는 굴절률 차이로 세포 안의 다양한 구조를 보여 줍니다. 파란 형광 신호를 단서로 어느 구조가 미토콘드리아인지 짐작할 수 있습니다. 흑백 화면에만 보이는 구조도 찾아보세요.">Both views show the same field. HT reveals structures through differences in refractive index. The blue marker helps us recognize which of those structures may be mitochondria. What do you see in HT that is missing in blue?</p>
+
+            </details>
+            <div class="credit"><span data-ko="새 창에서 보기">Open in a new tab</span> &nbsp; <a href="assets/HT.mp4" target="_blank" rel="noopener noreferrer">HT</a> &nbsp; / &nbsp; <a href="assets/mitoBFP.mp4" target="_blank" rel="noopener noreferrer">Mito-BFP</a></div>
+          </div>
+        </article>
+        <article class="observation" id="er-recording" aria-labelledby="er-recording-heading" hidden>
+          <div class="screen"><div class="movie">
+            <video id="er-recording-player" playsinline muted controls loop preload="none" width="1104" height="856" poster="assets/er-recording.webp" aria-label="A red signal surrounds a dark central region in a grayscale cell image and becomes less prominent across the recording." data-ko-aria="흑백 세포 영상의 가운데 어두운 영역을 둘러싼 붉은 신호의 분포가 달라지는 모습" aria-describedby="er-recording-desc">
+              <source src="assets/er-recording.mp4" type="video/mp4">
+              <source src="assets/er-recording.webm" type="video/webm">
+              <a href="assets/er-recording.mp4" data-ko="영상 열기">Open the video</a>
+            </video>
+            <div class="movie-bar">
+              <button type="button" data-play="er-recording" aria-controls="er-recording-player"><i aria-hidden="true"></i><span>Play</span></button>
+              <button type="button" data-slow="er-recording" aria-pressed="false"><span data-ko="느리게 보기">Half speed</span> · 0.5×</button>
+            </div>
+          </div></div>
+          <div class="watch">
+            <p class="kicker" data-ko="연구실 영상 · 7초 · 소포체">The Wie Lab · 7 s · ER</p>
+            <h3 id="er-recording-heading" data-ko="빨간 신호가 가장 많이 달라지는 곳은 어디일까요?">Where does the red signal change most?</h3>
+            <p id="er-recording-desc" data-ko="세포 한가운데 어두운 영역을 둘러싼 빨간 띠를 찾아보세요. 영상을 재생하면서 띠의 위쪽과 아래쪽을 비교해 보세요. 이 소포체(ER) 영상은 미토콘드리아 영상과 다른 시야에서 촬영했습니다.">Trace the red arc around the dark center of the cell. Compare its upper and lower edges as you play the film. This view of the endoplasmic reticulum (ER) comes from a different field than the mitochondrial pair.</p>
+            <details>
+              <summary><span data-ko="영상 해설 보기">How to read this video</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="처음에 선명하던 아래쪽의 빨간 띠가 점차 흐려집니다. 여기까지가 영상에서 직접 관찰할 수 있는 내용입니다. 그 이유를 밝히려면 촬영 조건과 각 장면에서 함께 달라진 요소를 살펴봐야 합니다.">The bright band along the lower edge becomes less distinct. That is an observation. To explain why, we would need to know how the images were acquired and what else changed across frames.</p>
+
+            </details>
+            <div class="credit"><span data-ko="새 창에서 보기">Open in a new tab</span> &nbsp; <a href="assets/er-recording.mp4" target="_blank" rel="noopener noreferrer">ER</a></div>
+          </div>
+        </article>
+        <article class="observation" id="paired-view" aria-labelledby="paired-view-heading" hidden>
+          <div class="screen"><div class="compare-box">
+              <div class="comparison" id="comparison">
+                <figure class="gray-view"><img src="assets/ht-mitochondria.webp" width="166" height="145" loading="lazy" alt="Holotomography image of the cell in grayscale" data-ko-alt="세포를 흑백으로 관찰한 홀로토모그래피 사진"><figcaption>HT</figcaption></figure>
+                <figure class="blue-view"><img src="assets/mito-bfp.webp" width="166" height="145" loading="lazy" alt="Blue fluorescent mitochondria in the same field" data-ko-alt="같은 시야에서 파란색으로 표시한 미토콘드리아"><figcaption>Mito-BFP</figcaption></figure>
+                <div class="divider" aria-hidden="true"></div>
+                <input type="range" min="0" max="100" value="50" id="image-split" aria-label="Position of the divider between HT and Mito-BFP" data-ko-aria="HT와 Mito-BFP 사진의 경계 위치" hidden>
+              </div>
+              <div class="compare-tools" role="group" aria-label="Image layout" data-ko-aria="사진 비교 방식">
+                <button type="button" aria-pressed="true" data-layout="pair" data-ko="나란히 보기">Side by side</button>
+                <button type="button" aria-pressed="false" data-layout="slider" data-ko="슬라이더로 비교">Compare with slider</button>
+              </div>
+            </div></div>
+          <div class="watch">
+            <p class="kicker" data-ko="연구실 사진 · 같은 시야">From our lab · Same field of view</p>
+            <h3 id="paired-view-heading" data-ko="미토콘드리아는 어디에 숨어 있을까요?">Where are the mitochondria hiding?</h3>
+            <p id="paired-view-desc" data-ko="같은 시야를 두 가지 방법으로 관찰했습니다. 흑백 홀로토모그래피(HT) 사진에서 가느다란 실 모양을 하나 찾아보세요. 파란색 Mito-BFP 형광 사진에서도 같은 모양이 보이나요?">These images show the same field of view. Find a thin thread in the grayscale holotomography (HT) image. Can you trace it in the blue Mito-BFP fluorescence image?</p>
+            <details>
+              <summary><span data-ko="사진 해설 보기">How to read this image</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="HT는 굴절률 차이를 통해 세포 내부의 여러 구조를 보여 줍니다. Mito-BFP는 미토콘드리아를 파란색으로 표시합니다. 세포 중심을 둘러싼 모양을 비교해 보세요. 슬라이더는 두 사진을 눈으로 비교하기 위한 도구입니다.">HT reveals cell structures through differences in refractive index. Mito-BFP labels mitochondria in blue. Compare the patterns around the center of the cell. The slider is for visual comparison only.</p>
+
+            </details>
+
+          </div>
+        </article>
+        <article class="observation" id="er-cepia" aria-labelledby="er-cepia-heading" hidden>
+          <div class="screen"><a class="cell-still" href="assets/er-cepia.webp" target="_blank" rel="noopener"><img src="assets/er-cepia.webp" width="572" height="696" alt="Red ER-CEPIA fluorescence over a grayscale cell image" data-ko-alt="흑백 세포 사진 위에 빨간색으로 나타나는 ER-CEPIA 형광 신호" loading="lazy"><span data-ko="원본 크기로 보기">View full size</span></a></div>
+          <div class="watch">
+            <p class="kicker" data-ko="연구실 사진 · 형광 신호">From our lab · Fluorescence</p>
+            <h3 id="er-cepia-heading" data-ko="소포체의 칼슘 신호는 어디에서 보일까요?">Where can we look for calcium in the ER?</h3>
+            <p id="er-cepia-desc" data-ko="빨간 신호는 소포체 안의 칼슘에 반응하는 지표인 ER-CEPIA에서 나옵니다. 가운데 어두운 영역 주위로 이어지는 빨간 띠를 따라가 보세요. 앞의 미토콘드리아 사진과는 다른 시야입니다.">The red signal comes from ER-CEPIA, a calcium indicator targeted to the endoplasmic reticulum (ER). Follow the red band around the darker central region. This is a different field from the mitochondrial images.</p>
+            <details>
+              <summary><span data-ko="사진 해설 보기">How to read this image</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="이 사진에서는 신호가 어디에 분포하는지 볼 수 있습니다. 칼슘이 늘거나 줄었는지는 같은 위치를 시간에 따라 관찰해야 알 수 있습니다. 한 장의 사진에서 밝기만으로 칼슘 농도를 정할 수는 없습니다.">One image shows the distribution of the signal. To tell whether calcium rose or fell, we would need to follow the same region over time. A bright region alone cannot give us a calcium concentration.</p>
+              <div class="movie-note"><a href="https://pubmed.ncbi.nlm.nih.gov/24923787/" target="_blank" rel="noopener noreferrer"><span data-ko="CEPIA의 원리 · Suzuki 외 (2014)">About CEPIA · Suzuki et al. (2014)</span></a></div>
+            </details>
+
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="block highlights" id="publications" aria-labelledby="highlights-title">
     <div class="wrap">
       <div class="section-head">
@@ -128,7 +235,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="people-title" data-ko="연구실 구성원">Our People</h2>
-        <button class="text-action" data-open="gallery" aria-haspopup="dialog"><span data-ko="연구실 앨범">Lab Life</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 5 5 3-3 5 5"/><circle cx="16" cy="9" r="1.4"/></svg></button>
+        <a class="text-action" href="#lab-life" data-ko="연구실 생활">Explore Lab Life</a>
       </div>
       <div class="people-grid">
         <div class="pi">
@@ -149,29 +256,123 @@
           </ul></div>
         </div>
       </div>
-      <div class="filmstrip">
-        <button data-photo="0" aria-haspopup="dialog"><img width="514" height="289" loading="lazy" src="assets/members0.webp" alt="Wie Lab group photo" data-ko-alt="연구실 단체 사진"></button>
-        <button data-photo="1" aria-haspopup="dialog"><img width="1280" height="1280" loading="lazy" src="assets/members3.webp" alt="Discussing a scientific poster" data-ko-alt="학회 포스터 토론"></button>
-        <button data-photo="2" aria-haspopup="dialog"><img width="1280" height="1280" loading="lazy" src="assets/members5.webp" alt="A moment in the lab" data-ko-alt="실험실에서 함께 찍은 사진"></button>
-        <button data-photo="3" aria-haspopup="dialog"><img width="1280" height="719" loading="lazy" src="assets/members1.webp" alt="An evening with the team" data-ko-alt="연구실 구성원들과 함께한 저녁"></button>
+    </div>
+  </section>
+
+  <section class="block life" id="lab-life" aria-labelledby="life-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="life-title" data-ko="연구실 생활">Lab Life</h2>
+        <button class="text-action" data-open="gallery" aria-haspopup="dialog"><span data-ko="사진 6장 모두 보기">View all 6 photos</span><i class="plus" aria-hidden="true"></i></button>
+      </div>
+      <div class="life-photos">
+        <article>
+          <button class="life-photo" data-photo="1" aria-haspopup="dialog" aria-label="Enlarge photo · Two researchers looking at a scientific poster" data-ko-aria="사진 확대 · 학술 포스터를 함께 살펴보는 두 연구자">
+            <img loading="lazy" width="1280" height="1280" src="assets/members3.webp" alt="Two researchers looking at a scientific poster" data-ko-alt="학술 포스터를 함께 살펴보는 두 연구자">
+            <i class="plus" aria-hidden="true"></i>
+          </button>
+          <h3 data-ko="포스터 앞에서">At the poster board</h3>
+          <p data-ko="여러분은 어떤 그림부터 설명하고 싶나요? 포스터 앞에서 그래프 하나를 두고 나눈 대화가 다음 연구 질문으로 이어지기도 합니다.">Which figure would you show first? At a poster session, a conversation about one graph can lead to the next research question.</p>
+        </article>
+        <article>
+          <button class="life-photo" data-photo="2" aria-haspopup="dialog" aria-label="Enlarge photo · Members of the group together in the laboratory" data-ko-aria="사진 확대 · 실험실에서 함께한 연구실 구성원들">
+            <img loading="lazy" width="1280" height="1280" src="assets/members5.webp" alt="Members of the group together in the laboratory" data-ko-alt="실험실에서 함께한 연구실 구성원들">
+            <i class="plus" aria-hidden="true"></i>
+          </button>
+          <h3 data-ko="실험실에서 함께">Around the bench</h3>
+          <p data-ko="같은 세포 사진도 보는 사람마다 먼저 눈에 들어오는 부분이 다릅니다. 각자 관찰한 것을 이야기하고 어떤 설명이 데이터에 맞는지 함께 생각합니다.">A cell image can look different to each person who sees it. In the lab, we compare observations and ask which explanation fits the data.</p>
+        </article>
+        <article>
+          <button class="life-photo" data-photo="3" aria-haspopup="dialog" aria-label="Enlarge photo · Members of the lab sharing dinner" data-ko-aria="사진 확대 · 연구실 구성원들이 함께한 저녁 식사">
+            <img loading="lazy" width="1280" height="719" src="assets/members1.webp" alt="Members of the lab sharing dinner" data-ko-alt="연구실 구성원들이 함께한 저녁 식사">
+            <i class="plus" aria-hidden="true"></i>
+          </button>
+          <h3 data-ko="실험실 밖의 시간">Beyond the lab</h3>
+          <p data-ko="함께 식사하고 볼링 한 게임을 즐기며 연구실 동료들의 또 다른 모습을 만나는 시간입니다.">A meal together, a round of bowling and time to get to know the people behind the research.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="join-section" id="join" aria-labelledby="join-title">
-    <div class="wrap join-inner">
-      <div class="invitation">
-        <p class="kicker" data-ko="학생과 공동 연구자를 위한 안내">Students &amp; Collaborators</p>
-        <h2 id="join-title" data-ko="연구실 참여 안내">Join the Lab</h2>
-        <p data-ko="어떤 세포소기관이 궁금하신가요? 연구실에서 탐구하고 싶은 질문과 지금까지 공부한 내용을 짧게 적어 보내주세요. 공동 연구를 위한 제안도 환영합니다.">What would you like to know about the inner life of a cell? Tell us about your background and one question you would like to investigate. We also welcome ideas for collaboration.</p>
-        <div class="hero-actions">
-          <a class="btn btn-coral" href="mailto:catholicphysiology@gmail.com?subject=The%20Wie%20Lab%20%7C%20Student%20inquiry" data-ko="연구 참여 문의">Student Inquiries</a>
-          <a class="btn btn-outline" href="mailto:catholicphysiology@gmail.com?subject=The%20Wie%20Lab%20%7C%20Research%20collaboration" data-ko="공동 연구 제안">Collaborate</a>
+
+  <section class="block students" id="students" aria-labelledby="students-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="students-title" data-ko="학생 안내">For Students</h2>
+        <a class="text-action" href="#student-faq"><span data-ko="자주 묻는 질문">Student FAQ</span><span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="student-grid">
+        <div class="interests">
+          <p class="interest-intro" data-ko="연구실에서 어떤 질문을 탐구해 보고 싶으세요?">What would you like to investigate in the lab?</p>
+          <div class="switchset topics-list" role="group" aria-label="Research interest" data-ko-aria="관심 분야">
+          <button type="button" data-switch="interest" aria-pressed="true" aria-controls="imaging"><span data-ko="세포 관찰">Cell imaging</span></button>
+          <button type="button" data-switch="interest" aria-pressed="false" aria-controls="current"><span data-ko="전기 신호">Ion channels</span></button>
+          <button type="button" data-switch="interest" aria-pressed="false" aria-controls="illness"><span data-ko="질환 연구">Disease</span></button>
+        </div>
+          <div class="track-list" aria-live="polite">
+            <article id="imaging">
+              <h3 data-ko="세포 사진에서 무엇을 측정해 볼까요?">What would you measure in a cell image?</h3>
+              <p data-ko="파란 형광 사진에서 미토콘드리아 하나를 고른 다음 흑백 사진에서 찾아보세요. 두 사람이 그린 윤곽이 서로 다르다면, 미토콘드리아의 끝을 어디로 정하면 좋을까요?">Find a mitochondrion in the blue image, then look for it in the gray one. If two students trace its outline differently, how could they agree on where it ends?</p>
+              <div class="learn">
+                <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
+                <p data-ko="영상마다 어떤 정보가 담겼는지 비교하고, 길이를 재는 기준을 정해 측정값이 달라지는 이유를 설명해 봅니다.">Compare imaging methods, define a measurement and explain the uncertainty in it.</p>
+              </div>
+              <a href="#inside-the-cell" data-compare-link class="text-action"><span data-ko="두 영상 비교하기">Compare the two views</span><span aria-hidden="true">↑</span></a>
+            </article>
+            <article id="current" hidden>
+              <h3 data-ko="이온채널이 열리면 그래프에 어떤 흔적이 남을까요?">What does an open channel look like on a graph?</h3>
+              <p data-ko="이온이 막을 통과하면 작은 전류가 흐릅니다. 같은 전압에서 기록한 두 그래프를 떠올려 보세요. 한쪽에서 더 큰 전류가 기록됐다면 어떤 이유가 있을까요?">Ions moving across a membrane generate a tiny current. Imagine two recordings at the same voltage. If one trace rises higher, what might explain the difference?</p>
+              <div class="learn">
+                <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
+                <p data-ko="패치클램프로 기록한 전류 그래프를 읽고 전류의 크기를 비교하면서 이온채널의 기능을 해석합니다.">Read a patch-clamp trace, compare current amplitudes and connect electrical signals to channel function.</p>
+              </div>
+              <button data-open="channels" aria-haspopup="dialog" class="text-action"><span data-ko="리소좀 이온채널 알아보기">Explore lysosomal channels</span><span aria-hidden="true">+</span></button>
+            </article>
+            <article id="illness" hidden>
+              <h3 data-ko="어떤 신경세포는 왜 스트레스에 더 잘 견딜까요?">Why do some neurons survive stress better than others?</h3>
+              <p data-ko="파킨슨병 발병 위험과 관련된 리소좀 칼륨 채널 TMEM175 연구를 살펴보세요. 논문의 그림 하나를 골라 그래프에서 세포에 관해 어떤 사실을 읽을 수 있는지 생각해 보세요.">Our work on TMEM175 asks how changes in a lysosomal potassium channel relate to Parkinson’s disease risk. Start with one figure. What does the graph tell you about the cells?</p>
+              <div class="learn">
+                <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
+                <p data-ko="논문을 그림별로 읽고 관찰된 사실과 해석을 구분하면서 다음에 확인할 질문을 정해 봅니다.">Read a paper figure by figure, distinguish observation from interpretation and propose a follow-up question.</p>
+              </div>
+              <button data-open="featured" aria-haspopup="dialog" class="text-action"><span data-ko="대표 논문 해설 보기">Read the study overview</span><span aria-hidden="true">+</span></button>
+            </article>
+          </div>
+        </div>
+        <div class="inquiry" id="join">
+          <h3 data-ko="연구 참여 문의">Write to the lab</h3>
+          <p data-ko="관심 분야와 과정을 고르면 메일 예시가 바뀝니다. 대괄호 안을 본인에게 맞게 바꿔 주세요.">Choose an interest and a study level to see a sample email. Replace the text in brackets with your own details.</p>
+          <div class="switchset levels" role="group" aria-label="Level of study" data-ko-aria="희망 과정">
+            <button type="button" data-level="undergrad" aria-controls="sample" aria-pressed="true" data-ko="학부생 연구 참여">Undergraduate</button>
+            <button type="button" data-level="graduate" aria-controls="sample" aria-pressed="false" data-ko="대학원 진학">Graduate study</button>
+          </div>
+          <div class="draft" id="sample" aria-live="polite" aria-atomic="true">
+            <h4 id="subject"></h4>
+            <p id="message"></p>
+          </div>
+          <div class="mail-tools">
+            <a id="write-email" class="btn btn-coral" href="mailto:catholicphysiology@gmail.com" data-ko="메일 앱에서 작성">Open email app</a>
+            <button type="button" id="copy-draft" aria-live="polite" data-ko="예시 복사">Copy draft</button>
+          </div>
+          <a class="mail-address" href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a>
         </div>
       </div>
-      <div class="mentoring">
-        <h3 data-ko="연구실에서의 배움">Learning at the Wie Lab</h3>
-        <p data-ko="학생들은 스스로 세운 가설을 여러 방법으로 검토합니다. 전기생리학으로 측정한 막전류와 살아 있는 세포에서 관찰한 이온 신호를 비교하고, 분자생물학 실험으로 그 차이가 생기는 이유를 찾습니다.">Students learn to test a hypothesis from several angles. They compare currents measured by patch clamp with ion signals in living cells, then use molecular biology to ask what explains the difference.</p>
+      <div class="questions" id="student-faq">
+        <h3 data-ko="자주 묻는 질문">Student FAQ</h3>
+        <div>
+          <details><summary><span data-ko="실험 경험이 없는데 무엇부터 시작하면 좋을까요?">I’m new to research. Where can I start?</span><i class="plus" aria-hidden="true"></i></summary>
+            <p data-ko="‘세포 속 관찰’에서 짧은 영상을 하나 골라 보세요. 직접 관찰한 사실 한 가지와 궁금해진 점 한 가지를 적어 보세요. 지금까지 공부한 내용과 배우고 싶은 점을 함께 알려 주시면 좋습니다.">Watch one short film in Inside the Cell. Write down one thing you saw and one question it raised. Tell us what you have studied so far and what you’d like to learn.</p>
+          </details>
+          <details><summary><span data-ko="학부생도 방학 중 연구 참여를 문의할 수 있나요?">Can I ask about an undergraduate placement?</span><i class="plus" aria-hidden="true"></i></summary>
+            <p data-ko="네. 희망하는 기간과 일주일 중 참여 가능한 요일을 알려 주세요. 그 기간에 참여할 수 있는 연구 주제가 있는지 함께 문의해 주세요.">Yes. Include your preferred dates and the days you could be in the lab each week. Ask which projects might be available during that period.</p>
+          </details>
+          <details><summary><span data-ko="대학원 진학과 연구비 지원은 어떻게 알아보나요?">How do I ask about graduate study and funding?</span><i class="plus" aria-hidden="true"></i></summary>
+            <p data-ko="희망 학위 과정과 입학 시기를 알려 주세요. 해당 시기에 가능한 연구 주제, 지도 방식, 지원 조건을 문의하시면 됩니다. 정식 지원 자격과 일정은 대학원 모집 요강에서 확인해 주세요.">Tell us which degree and entry term you have in mind. Ask about current projects, supervision and funding for that term. Check the university’s admissions notice for formal requirements and deadlines.</p>
+          </details>
+          <details><summary><span data-ko="첫 면담에서는 어떤 질문을 하면 좋을까요?">What could I ask in a first meeting?</span><i class="plus" aria-hidden="true"></i></summary>
+            <p data-ko="논문 속 그림이나 홈페이지의 사진을 하나 골라 보세요. 연구팀이 어떻게 해석했는지, 학생이 직접 탐구할 수 있는 부분은 무엇인지, 연구 과정에서 어떻게 피드백을 받는지 물어보세요.">Choose a figure from a paper or an image on this site. Ask how the team interpreted it, which part a student could explore and how you would get feedback on your work.</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -187,6 +388,7 @@
         </address>
         <div class="email"><a href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a>
         <button class="icon-btn" id="copy-email" aria-label="Copy email address" data-ko-aria="이메일 주소 복사"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button><span class="toast" role="status"></span></div>
+        <a class="text-action collaborate" href="mailto:catholicphysiology@gmail.com?subject=The%20Wie%20Lab%20%7C%20Research%20collaboration" data-ko="공동 연구 제안">Propose a collaboration</a>
         <div class="maps">
           <button class="text-action" data-open="map" aria-haspopup="dialog"><span data-ko="교내 약도">Campus Map</span><i class="plus"></i></button>
           <a class="text-action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=가톨릭대학교+성의교정+옴니버스파크+서울+서초구+반포대로+222" data-ko="Google 지도">Google Maps</a>
@@ -209,7 +411,7 @@
       <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Wie%2C+Jinhong%5BFull+Author+Name%5D" target="_blank" rel="noopener">PubMed</a>
       <a href="https://sites.google.com/view/wielab/" data-ko="기존 홈페이지" target="_blank" rel="noopener">Original site</a>
     </div>
-    <div class="foot-base"><span>© 2026 The Wie Lab</span><span data-ko="세포소기관과 이온채널 이미지는 AI로 만든 개념도입니다.">Cellular images are AI-generated scientific illustrations.</span></div>
+    <div class="foot-base"><span>© 2026 The Wie Lab</span><span data-ko="첫 화면과 연구 주제의 삽화는 AI로 만든 개념도입니다.">The hero and research illustrations are AI-generated.</span></div>
   </div>
 </footer>
 <dialog id="detail" aria-labelledby="dialog-title">

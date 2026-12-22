@@ -44,7 +44,7 @@
       } catch {}
     }
     if (archive) renderArchive();
-    else renderHighlights();
+    else { renderHighlights(); updateDraft(); updatePlayerLabels(); }
   }
   all('[data-lang]').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang,true)));
   function toggleMenu(open) {
@@ -298,7 +298,7 @@
     const feedback=isEmail?one('.toast'):el;
     feedback.textContent=t('Copied','복사 완료');
     clearTimeout(feedback.restoreTimer);
-    feedback.restoreTimer=setTimeout(()=>{feedback.textContent=isEmail?'':t('Copy citation','인용 정보 복사');},1900);
+    feedback.restoreTimer=setTimeout(()=>{feedback.textContent=isEmail?'':el.id==='copy-draft'?t('Copy draft','예시 복사'):t('Copy citation','인용 정보 복사');},1900);
   }
   if (archive) {
     const years=[...new Set(papers.map(x=>x.year))].sort((a,b)=>b-a);
@@ -317,6 +317,88 @@
   } else {
     one('#copy-email').addEventListener('click',e=>copyText(one('.email a').textContent,e.currentTarget,true));
   }
+  // The sample stays in this browser until the visitor opens their email app.
+  const interests = {
+    imaging: ['cell imaging', '세포 관찰', 'how to identify mitochondria in different images of the same cell', '같은 세포를 서로 다른 방식으로 촬영한 영상에서 미토콘드리아를 구분하는 방법이 궁금합니다.'],
+    current: ['ion channels', '이온채널', 'what electrical recordings tell us about lysosomal ion channels', '전류 기록을 통해 리소좀 이온채널의 기능을 어떻게 알아내는지 궁금합니다.'],
+    illness: ['cellular stress and disease', '세포 스트레스와 질환', 'how lysosomal channels affect the way neurons respond to stress', '리소좀 이온채널이 신경세포의 스트레스 반응에 어떤 영향을 주는지 궁금합니다.']
+  };
+  function updateDraft() {
+    const topic = one('[data-switch="interest"][aria-pressed="true"]').getAttribute('aria-controls');
+    const graduate = one('[data-level="graduate"]').getAttribute('aria-pressed')==='true';
+    const [en,ko,idea,question] = interests[topic];
+    const subject = t((graduate?'Graduate study':'Undergraduate research')+' inquiry · '+en, (graduate?'대학원 진학':'학부생 연구 참여')+' 문의 · '+ko);
+    const ask = graduate ? t('Could we discuss possible [degree] projects starting in [term]?', '[입학 희망 시기]에 [희망 학위] 과정으로 진학해 관련 연구를 할 수 있을지 상담을 부탁드립니다.') :
+      t('Would it be possible to take part in a research project during [dates and availability]?', '[참여 가능한 기간과 요일]에 관련 연구에 참여할 기회가 있을지 문의드립니다.');
+    const message = t('Dear Professor Wie,\n\nI’m [name], studying [major] at [university]. I’m interested in '+idea+'. '+ask+'\n\nBest regards,\n[name]',
+      '위진홍 교수님, 안녕하세요.\n\n저는 [학교·전공]의 [이름]입니다. '+question+' '+ask+'\n\n감사합니다.\n[이름] 드림');
+    one('#subject').textContent=subject;
+    one('#message').textContent=message;
+    one('#write-email').href='mailto:catholicphysiology@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message.replace(/\n/g,'\r\n'));
+    const copy=one('#copy-draft');
+    clearTimeout(copy.restoreTimer);
+    copy.textContent=t('Copy draft','예시 복사');
+  }
+  function updatePlayerLabels() {
+    for(const button of all('[data-play]')) {
+      const video=document.getElementById(button.getAttribute('aria-controls'));
+      button.classList.toggle('playing', !video.paused);
+      one('span',button).textContent=video.paused?t('Play','재생'):t('Pause','일시 정지');
+    }
+  }
+  if(!archive) {
+    const players=all('.movie video');
+    const groups=all('[data-switch]');
+    groups.forEach(button=>button.addEventListener('click',()=>{
+      const group=button.dataset.switch;
+      for (const candidate of groups) {
+        if(candidate.dataset.switch!==group) continue;
+        const region=document.getElementById(candidate.getAttribute('aria-controls'));
+        candidate.setAttribute('aria-pressed',String(button===candidate));
+        region.hidden=button!==candidate;
+        if(region.hidden) one('video',region)?.pause();
+      }
+      if(group==='interest') updateDraft();
+    }));
+    one('[data-compare-link]').addEventListener('click',()=>{
+      one('[data-switch="cell"][aria-controls="mitochondria-pair"]').click();
+    });
+    const io='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+      for(const entry of entries) if(!entry.isIntersecting&&!entry.target.matches(':fullscreen')) entry.target.pause();
+    }) : null;
+    players.forEach(video=>{
+      io?.observe(video);
+      for(const event of ['play','pause','ended']) video.addEventListener(event, updatePlayerLabels);
+    });
+    all('[data-play]').forEach(button=>button.addEventListener('click',()=>{
+      const player=document.getElementById(button.getAttribute('aria-controls'));
+      if(player.paused) player.play().catch(e=>{
+        if(e.name==='NotSupportedError') one('span',button).textContent=t('Use the video link below','아래 영상 링크로 열어 주세요');
+      });
+      else player.pause();
+    }));
+    all('[data-slow]').forEach(button=>{
+      const video=one('video',button.closest('.movie'));
+      button.addEventListener('click',()=>{video.defaultPlaybackRate=video.playbackRate=video.playbackRate===0.5?1:0.5;});
+      video.addEventListener('ratechange',()=>button.setAttribute('aria-pressed',String(video.playbackRate===0.5)));
+    });
+    const comparison=one('#comparison');
+    const split=one('#image-split');
+    split.addEventListener('input',()=>comparison.style.setProperty('--cut',split.value+'%'));
+    all('[data-layout]').forEach(button=>button.addEventListener('click',()=>{
+      const slider=button.dataset.layout==='slider';
+      all('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      comparison.classList.toggle('is-split',slider);
+      split.hidden=!slider;
+      if(slider) split.focus({preventScroll:true});
+    }));
+    all('[data-level]').forEach(button=>button.addEventListener('click',()=>{
+      all('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      updateDraft();
+    }));
+    one('#copy-draft').addEventListener('click',e=>copyText(one('#subject').textContent+'\n\n'+one('#message').textContent,e.currentTarget));
+  }
+
   let preferred;
   try { preferred = localStorage.getItem('wie-language'); } catch {}
   setLanguage(params.get('lang') || preferred);
