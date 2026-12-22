@@ -1,0 +1,325 @@
+(() => {
+  'use strict';
+  const one = (s, from = document) => from.querySelector(s);
+  const all = (s, from = document) => Array.from(from.querySelectorAll(s));
+  const esc = str => String(str).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+  const papers = window.WIE_PAPERS || [];
+  const byId = id => papers.find(p => p.pmid === String(id));
+  const pubmed = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+  const outside = (url, label) => '<a href="'+esc(url)+'" rel="noopener" target="_blank">'+esc(label)+'</a>';
+  const params = new URLSearchParams(location.search);
+  const archive = !!one('#records');
+  const dialog = one('#detail');
+  const content = one('#detail-body');
+  const mast = one('#mast');
+  const menu = one('.hamburger');
+  const originalTitle = document.title;
+  let language = 'en';
+  const t = (en, ko) => language === 'ko' ? ko : en;
+  const choose = pair => t(...pair);
+  const translations = all('[data-ko]').map(el => [el, el.textContent, el.dataset.ko]);
+  const attributes = ['aria-label','placeholder','alt'].flatMap(attr => {
+    const source = 'data-ko-' + (attr === 'aria-label' ? 'aria' : attr);
+    return all('['+source+']').map(el => [el, attr, el.getAttribute(attr), el.getAttribute(source)]);
+  });
+
+  function setLanguage(next, remember = false) {
+    language = next === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = language;
+    document.title = t(originalTitle, (archive ? '연구 논문' : '세포소기관 네트워크 연구실')+' | The Wie Lab · 가톨릭대학교 의과대학');
+    for (const [el,en,ko] of translations) el.textContent = t(en,ko);
+    for (const [el,attr,en,ko] of attributes) el.setAttribute(attr,t(en,ko));
+    all('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === language)));
+    // Preserve language in a local, unzipped copy as well as on GitHub Pages.
+    all('a[href^="index.html"], a[href^="publications.html"]').forEach(link => {
+      const [page,hash] = link.getAttribute('href').split('#');
+      link.setAttribute('href',page.split('?')[0] + (language === 'ko' ? '?lang=ko' : '') + (hash ? '#'+hash : ''));
+    });
+    if (remember) {
+      try { localStorage.setItem('wie-language', language); } catch {}
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', language);
+        history.replaceState(null, '', url.href);
+      } catch {}
+    }
+    if (archive) renderArchive();
+    else renderHighlights();
+  }
+  all('[data-lang]').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang,true)));
+  function toggleMenu(open) {
+    mast.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => toggleMenu(!mast.classList.contains('open')));
+  document.addEventListener('click', e => {
+    if (e.target.closest('a') || !mast.contains(e.target)) toggleMenu(false);
+  });
+  document.addEventListener('focusin', e => { if (!mast.contains(e.target)) toggleMenu(false); });
+  const sectionList = all('main section[id]');
+  const navLinks = all('[data-nav]');
+  let currentNav;
+  function markSection() {
+    mast.classList.toggle('scrolled', window.scrollY > 8);
+    if (archive) return;
+    let visible = 'home';
+    for (const section of sectionList) if (section.getBoundingClientRect().top <= mast.offsetHeight + 90) visible = section.id;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) visible='contact';
+    if (visible === currentNav) return;
+    currentNav = visible;
+    for (const a of navLinks) {
+      if (a.dataset.nav === visible) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', markSection,{passive:true});
+  window.addEventListener('resize', () => { if (window.innerWidth>985) toggleMenu(false); markSection(); });
+
+  // Introductory explanations are tied to published studies, with outside work identified separately.
+  const topics = {
+    featured:{
+      art:0,
+      name:['How do growth factors open a lysosomal channel?', '성장인자는 어떻게 리소좀 이온채널을 열까요?'],
+      question:['Wie et al. · Nature · 2021', '위진홍 교수 및 공동 연구진 · Nature · 2021'],
+      body:[
+        ['Growth factors send signals from outside a cell. Jinhong Wie and colleagues found that these signals change the shape of AKT, a protein that opens the lysosomal potassium channel TMEM175.', '성장인자는 세포 밖에서 안으로 신호를 보냅니다. 위진홍 교수와 공동 연구진은 이 신호에 반응해 AKT 단백질의 구조가 변하면서 리소좀 칼륨 채널 TMEM175가 열린다는 사실을 밝혔습니다.'],
+        ['The team also studied two TMEM175 variants linked to Parkinson’s disease risk. One reduced channel currents. The other increased channel activity during nutrient deprivation and helped neurons withstand stress.', '연구진은 파킨슨병 발병 위험과 관련된 두 가지 TMEM175 변이도 분석했습니다. 한 변이는 채널 전류를 감소시켰고, 다른 변이는 영양분이 부족할 때 채널 활성을 높여 신경세포가 스트레스에 견디는 데 도움을 주었습니다.']
+      ],papers:[33505021]
+    },
+    lysosome:{
+      name:['Lysosome','리소좀'],
+      question:['How does a signal outside a cell reach a lysosome?', '세포 밖의 신호는 어떻게 리소좀에 도달할까요?'],
+      body:[
+        ['A lysosome breaks down worn-out material so that a cell can reuse its components. Channels in its membrane also regulate the movement of ions. A change in channel activity can link signals outside the cell to the recycling machinery inside it.', '리소좀은 수명이 다한 세포 성분을 분해해 다시 쓰도록 돕습니다. 리소좀을 둘러싼 막에는 이온의 이동을 조절하는 여러 채널이 있습니다. 이 채널들은 세포 바깥의 신호에 반응해 리소좀의 작동 방식을 바꿀 수 있습니다.'],
+        ['In a 2021 study, Jinhong Wie and colleagues found that growth factors trigger a change in the shape of AKT that opens TMEM175, a lysosomal potassium channel.', '위진홍 교수와 공동 연구진은 2021년 연구에서 성장인자 신호로 AKT의 구조가 바뀌면 리소좀 칼륨 채널 TMEM175가 열린다는 사실을 밝혔습니다.']
+      ],papers:[33505021,37386829]
+    },
+    er:{
+      name:['Endoplasmic reticulum','소포체'],
+      question:['Where does the lysosome get its calcium?', '리소좀은 칼슘을 어디서 공급받을까요?'],
+      body:[
+        ['The endoplasmic reticulum (ER) forms a network of membranes that stores calcium. Parts of the ER come very close to lysosomes. These contact sites create small spaces where a local calcium signal can pass between organelles.', '소포체는 세포 안에 그물처럼 뻗어 있는 막 구조로 칼슘을 저장합니다. 소포체가 리소좀에 가까이 다가가면 두 막 사이에 좁은 공간이 생깁니다. 이 접촉 부위에서 국소적인 칼슘 신호가 전달될 수 있습니다.'],
+        ['Studies of living cells show that calcium released through ER IP₃ receptors can replenish lysosomal calcium stores. Our lab asks how these exchanges change under stress.', '살아 있는 세포를 관찰한 연구에서는 소포체의 IP₃ 수용체를 통해 나온 칼슘이 리소좀의 칼슘 저장량을 회복시킬 수 있음을 보였습니다. 저희는 세포가 스트레스를 받을 때 이 과정이 어떻게 달라지는지 연구합니다.']
+      ],external:[[30540949,'IP₃ receptors at ER–lysosome contacts','소포체와 리소좀의 접촉 부위에서 IP₃ 수용체의 역할'],[27213518,'ER calcium and lysosomal refilling','소포체와 리소좀 칼슘의 재충전']]
+    },
+    channels:{
+      art:0,name:['Lysosomal Ion Channels','리소좀 이온채널'],
+      question:['What opens an ion channel on the lysosomal membrane?', '리소좀 막의 이온채널은 어떤 신호에 반응해 열릴까요?'],
+      body:[
+        ['We study TRPML1, two-pore channels (TPCs) and TMEM175. Recording currents directly from organelle membranes lets us ask which signals open each channel and which ions cross the membrane.', 'TRPML1, 두 개의 포어를 갖는 TPC, TMEM175를 중심으로 연구합니다. 세포소기관 막에서 전류를 직접 기록해 각 채널을 여는 신호와 막을 통과하는 이온을 구분합니다.'],
+        ['We compare these electrical recordings with calcium and zinc signals in living cells. This connects an individual channel’s activity to changes elsewhere in the cell.', '전류 기록을 살아 있는 세포의 칼슘과 아연 신호 변화와 비교합니다. 하나의 채널에서 시작한 변화가 세포의 다른 영역으로 어떻게 이어지는지 살펴봅니다.']
+      ],papers:[37386829,29019979,33505021]
+    },
+    network:{
+      art:1,name:['Organelle Communication','세포소기관 간 신호전달'],
+      question:['What changes when two organelles come into contact?', '두 세포소기관이 가까워지면 무엇이 달라질까요?'],
+      body:[
+        ['A lysosome can move alongside a mitochondrion or a branch of the endoplasmic reticulum. At these points of contact, local signals can differ from those measured across the whole cell.', '리소좀은 미토콘드리아 옆이나 소포체의 가지를 따라 이동합니다. 이들이 가까워지는 막접촉 부위의 이온 신호는 세포 전체에서 측정한 신호와 다를 수 있습니다.'],
+        ['We follow lysosomes, mitochondria, the ER and the Golgi apparatus in living cells. We combine fluorescence imaging, holotomography and electron microscopy to relate changes in shape and proximity to ion signaling.', '리소좀, 미토콘드리아, 소포체, 골지체를 관찰합니다. 형광 이미징, 홀로토모그래피와 전자현미경을 함께 사용해 소기관의 형태와 거리 변화가 이온 신호와 어떻게 연결되는지 분석합니다.']
+      ],external:[[32703809,'TRPML1 and calcium at mitochondria–lysosome contacts','미토콘드리아와 리소좀 접촉 부위의 TRPML1과 칼슘 신호'],[30540949,'IP₃ receptors at ER–lysosome contacts','소포체와 리소좀의 접촉 부위에서 IP₃ 수용체의 역할']]
+    },
+    disease:{
+      art:2,name:['Cellular Stress & Disease','세포 스트레스와 질환'],
+      question:['Why do some cells recover from stress while others die?', '같은 스트레스에 노출된 세포가 서로 다른 운명을 맞는 이유는 무엇일까요?'],
+      body:[
+        ['Cells can remove damaged components through autophagy. We ask how lysosomes recognize and clear injured mitochondria through mitophagy, and how changes in ion handling affect susceptibility to ferroptosis, an iron-dependent form of cell death.', '세포는 자가포식으로 손상된 구성 성분을 제거합니다. 저희는 손상된 미토콘드리아를 선택적으로 제거하는 미토파지와 철 의존성 세포사멸인 페롭토시스에 리소좀 이온 신호가 어떻게 관여하는지 연구합니다.'],
+        ['Our disease studies examine neurodegeneration, inflammation, cancer and metabolic disorders. We test whether changing the activity of a channel can restore a specific cellular function after injury.', '신경퇴행, 염증, 암과 대사질환에서 세포소기관 기능이 달라지는 과정을 조사합니다. 이온채널의 활성을 조절하면 손상된 세포의 특정 기능을 회복시킬 수 있는지 검토합니다.']
+      ],papers:[33505021,38581953]
+    }
+  };
+  const methods = [
+    ['Organelle patch clamp','세포소기관 패치클램프','We record currents across the lysosomal membrane to see how a channel responds to changes in voltage or chemical signals.','리소좀 막에서 전류를 기록하고 전압이나 화학적 신호에 따라 채널이 어떻게 반응하는지 측정합니다.'],
+    ['Ca²⁺ and Zn²⁺ imaging','칼슘과 아연 이미징','Fluorescent probes let us follow the timing and location of ion signals in individual living cells.','형광 지시약으로 살아 있는 단일 세포에서 이온 신호가 나타나는 위치와 시간을 추적합니다.'],
+    ['Holotomography & electron microscopy','홀로토모그래피와 전자현미경','Tomocube holotomography follows three-dimensional changes in living cells without fluorescent labels. Electron microscopy resolves fine structural details in prepared samples.','토모큐브 홀로토모그래피로 형광 표지 없이 살아 있는 세포의 3차원 변화를 관찰합니다. 전자현미경으로는 시료의 미세 구조를 확인합니다.'],
+    ['Molecular biology','분자생물학','We test whether a change in ion flow coincides with altered protein expression or signaling.','이온 흐름이 변할 때 단백질 발현이나 신호전달에도 변화가 생기는지 분석합니다.']
+  ];
+  const career = [
+    ['2023–','Department of Physiology, The Catholic University of Korea','가톨릭대학교 의과대학 생리학교실'],
+    ['2021–2023','Assistant Professor, Konkuk University','건국대학교 의과대학 조교수'],
+    ['2016–2021','Postdoctoral Fellow, University of Pennsylvania','펜실베이니아대학교 생물학과 박사후연구원'],
+    ['2015–2016','Postdoctoral Fellow, Seoul National University','서울대학교 의과학과 박사후연구원'],
+    ['2015','Ph.D. in Biomedical Sciences, Seoul National University','서울대학교 의과학과 박사'],
+    ['2010','B.S. in Biomedical Engineering, Yonsei University','연세대학교 의공학 학사']
+  ];
+  const photos = [
+    [0,'The Wie Lab team','연구실 단체 사진'],[3,'Poster discussion','학회 포스터 토론'],[5,'In the lab','실험실에서'],[1,'Dinner with the team','연구실 저녁 모임'],[2,'At a scientific meeting','학술대회 현장'],[4,'A lab outing','연구실 나들이']
+  ];
+  const heading = str => '<h2 id="dialog-title">'+esc(str)+'</h2>';
+  let photo = 0;
+  function showPhoto(n) {
+    photo = (n + photos.length) % photos.length;
+    const [img,en,ko] = photos[photo];
+    const label = esc(t(en,ko));
+    const el = one('figure img',content);
+    el.src='assets/members'+img+'.webp';
+    el.alt = t(en,ko);
+    one('.album-title',content).innerHTML = label+'<small>'+(photo+1)+' / '+photos.length+'</small>';
+  }
+  function showDetail(key, start=0) {
+    let markup = '';
+    dialog.classList.toggle('gallery', key==='gallery');
+    if (topics[key]) {
+      const item = topics[key];
+      const art = item.art !== undefined;
+      const reading = item.papers ? item.papers.map(byId).filter(Boolean).map(p => outside(pubmed(p.pmid),p.journal+' · '+p.year+' — '+p.title)).join('') :
+        item.external.map(([id,en,ko]) => outside(pubmed(id),t(en,ko)+' · PMID '+id)).join('');
+      markup = (art?'<div class="modal-art"><div class="art area'+item.art+'"></div></div>':'')+
+        '<article class="modal-content'+(art?'':' no-art')+'">'+heading(choose(item.name))+'<p class="question">'+esc(choose(item.question))+'</p>'+
+        item.body.map(pair=>'<p>'+esc(choose(pair))+'</p>').join('')+
+        '<div class="modal-links"><span>'+ (key==='featured'?t('Read the paper on PubMed','PubMed에서 논문 보기'):item.papers?t('Related work by Jinhong Wie and colleagues','위진홍 교수 및 공동 연구진의 논문'):t('Background reading from other groups','관련 분야의 다른 연구진이 발표한 논문'))+'</span>'+reading+'</div></article>';
+    } else if (key==='methods') {
+      markup = '<div class="modal-content no-art">'+heading(t('Our Methods','연구 방법과 장비'))+methods.map(([en,ko,desc,kor])=>'<h3>'+t(en,ko)+'</h3><p>'+t(desc,kor)+'</p>').join('')+'</div>';
+    } else if (key==='pi') {
+      markup = '<div class="modal-content no-art">'+heading(t('Jinhong Wie, Ph.D.','위진홍 교수'))+
+        '<p>'+t('Jinhong Wie leads the Organelle Network Laboratory at The Catholic University of Korea. His research connects the electrical properties of lysosomal membranes with changes in cell function, particularly in neurodegenerative disease.','가톨릭대학교 의과대학 생리학교실에서 세포소기관 네트워크 연구실을 이끌고 있습니다. 리소좀 막의 전기적 특성과 세포 기능의 연관성에 관심을 두고, 특히 신경퇴행성 질환에서 나타나는 변화를 연구합니다.')+'</p>'+
+        '<h3>'+t('Academic appointments & education','주요 경력과 학력')+'</h3><ul class="timeline">'+career.map(([year,en,ko])=>'<li><span>'+year+'</span>'+t(en,ko)+'</li>').join('')+'</ul>'+
+        '<div class="modal-links">'+outside('https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=63638&authorId=32422#!/list',t('BRIC interview (in Korean)','BRIC 한빛사 인터뷰'))+outside('https://pubmed.ncbi.nlm.nih.gov/?term=Wie%2C+Jinhong%5BFull+Author+Name%5D',t('Publications on PubMed','PubMed 저자 검색'))+'<a href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a></div></div>';
+    } else if (key==='map') {
+      markup = '<div class="modal-content no-art">'+heading(t('Campus Map','교내 약도'))+'<p>'+t('Omnibus Park · 6F, Room 6109','옴니버스파크 의과대학 6층 6109호')+'</p><a href="assets/location0.webp" target="_blank" rel="noopener"><img class="map-art" src="assets/location0.webp" alt="'+t('Campus map with Omnibus Park marked in blue. Open full size.','옴니버스파크 위치를 표시한 캠퍼스 지도. 새 창에서 크게 보기.')+'"></a></div>';
+    } else if (key==='gallery') {
+      const control = sign=>'<button class="icon-btn" data-step="'+sign+'" aria-label="'+(sign===1?t('Next photo','다음 사진'):t('Previous photo','이전 사진'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(sign===1?'m9 5 7 7-7 7':'m15 5-7 7 7 7')+'"/></svg></button>';
+      markup = '<figure><img alt=""><figcaption>'+control(-1)+'<span id="dialog-title" class="album-title" aria-live="polite"></span>'+control(1)+'</figcaption></figure>';
+    } else return;
+    content.innerHTML = markup;
+    if (key==='gallery') showPhoto(start);
+    dialog.showModal();
+    dialog.scrollTop=0;
+  }
+  all('[data-open]').forEach(b=>b.addEventListener('click',()=>showDetail(b.dataset.open)));
+  all('[data-photo]').forEach(b=>b.addEventListener('click',()=>showDetail('gallery', Number(b.dataset.photo))));
+  one('.close',dialog).addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{
+    if (e.target===dialog) dialog.close();
+    const control=e.target.closest('[data-step]');
+    if (control) showPhoto(photo+Number(control.dataset.step));
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && mast.classList.contains('open')){toggleMenu(false);menu.focus();}
+    if(dialog.open && dialog.classList.contains('gallery') && ['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();
+      showPhoto(photo+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+
+  const highlights = [
+    [33505021,'Growth factors open the lysosomal potassium channel TMEM175 through AKT. Parkinson’s disease risk variants altered the channel’s response and neuronal resilience to stress.','성장인자 신호가 AKT를 통해 리소좀 칼륨 채널 TMEM175를 여는 기전을 규명하고, 파킨슨병 관련 변이가 채널 기능과 신경세포의 스트레스 저항성에 미치는 영향을 분석했습니다.'],
+    [43176482,'Three calcium phosphate materials produced different AKT phosphorylation responses in MG63 cells, even though each increased alkaline phosphatase activity.','세 가지 인산칼슘 소재가 모두 MG63 세포의 알칼리성 인산분해효소 활성을 높였지만, AKT 인산화에 미치는 영향은 소재마다 달랐습니다.'],
+    [42983543,'In a drug-resistant tumor model, combining a nanovaccine with chemotherapy and PD-L1 blockade strengthened the T cell response and delayed recurrence after surgery.','항암제 내성 종양 모델에서 나노백신, 항암제와 PD-L1 차단제를 병용했을 때 T세포 반응이 강화되고 수술 후 재발이 지연됐습니다.'],
+    [37386829,'This review explains how lysosomal channels link ion transport to calcium signaling, nutrient sensing and autophagy, and how channel defects contribute to disease.','리소좀 이온채널이 칼슘 신호, 영양소 감지, 자가포식을 조절하는 원리와 채널 기능 이상이 질환으로 이어지는 과정을 정리한 종설입니다.'],
+    [32620897,'An UNC80 variant preserved whole-cell NALCN currents but disrupted localization to dendrites, revealing why the location of a channel matters for neuronal function.','UNC80 변이가 있는 경우 세포 전체에서 측정한 NALCN 전류는 유지되더라도 수상돌기에서의 분포가 달라질 수 있음을 확인했습니다.']
+  ];
+  const award = p => p.pmid === '37386829' ? '<div class="award">'+outside('https://www.koreaphysiology.org/index.php?gt=com/com01&bt=1&key=468&handler=read',t('2025 KJPP Best Paper Award · Review category','2025 KJPP 우수논문상 · 종설 부문'))+'</div>' : '';
+  const doiLink = p => outside('https://doi.org/'+p.doi,'DOI');
+  function renderHighlights() {
+    one('#selected-papers').innerHTML = highlights.map(([id,en,ko]) => {
+      const p = byId(id);
+      if (!p) return '';
+      return '<article class="paper"><div class="journal">'+esc(p.journal)+'<span>'+esc(p.authors.split(',')[0])+' et al. · '+p.year+'</span></div>'+
+        '<div><h3 lang="en">'+outside(pubmed(id),p.title)+'</h3><p>'+esc(t(en,ko))+'</p>'+award(p)+'</div>'+
+        '<div class="cite-links">'+outside(pubmed(id),'PubMed')+doiLink(p)+'</div></article>';
+    }).join('');
+  }
+  const keywords = {
+    43176482:'calcium phosphate ceramics HA β-TCP OCP AKT Fura-2 bioceramics 생체재료 인산칼슘 칼슘 세포신호',
+    42983543:'anticancer immunotherapy PD-L1 nanovaccine 암 나노백신 항암 면역',
+    38581953:'mitochondria mitochondrial fission mitophagy 미토콘드리아 분열',
+    37394095:'KV vascular ion channels 혈관 칼륨 이온채널',
+    37386829:'TRPML1 TRPML TPC TMEM175 autophagy mucolipin calcium lysosome lysosomal ion channel 리소좀 라이소좀 칼슘 이온채널 자가포식',
+    36979764:'calcium phosphate bioceramics 인산칼슘 골세포 생체재료',
+    36313230:'OCP calcium phosphate bioceramics 인산칼슘 골세포 생체재료',
+    33505021:'TMEM175 lysoKGF Parkinson potassium PD potassium AKT lysosome α-synuclein alpha-synuclein 파킨슨병 리소좀 라이소좀 칼륨 이온채널 신경퇴행',
+    32620897:'NALCN UNC80 UNC79 dendrites ion channel 나트륨 신경 수상돌기 이온채널',
+    31080350:'TRPC5',
+    29019979:'lysosome calcium TRPML3 cryo-EM mucolipin 리소좀 극저온 전자현미경 칼슘 이온채널',
+    28856709:'GABBR2 epilepsy 뇌전증 렛증후군',
+    23455440:'헌팅턴병 칼슘 신경퇴행',
+    23948741:'TRPC1 TRPC4'
+  };
+  const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/β/g,'beta').replace(/α/g,'alpha').replace(/[\u2010-\u2015]/g,'-').replace(/[’']/g,'');
+  let results = [];
+  function renderArchive() {
+    const words = normalize(one('#query').value.trim().replace(/^pmid\s*:?\s*/i,'')).split(/\s+/);
+    const topic = one('#topic').value;
+    const year = one('#year').value;
+    results=papers.filter(p=>{
+      if ((year && String(p.year)!==year) || (topic && p.topic!==topic)) return false;
+      const haystack=normalize([p.pmid,p.year,p.title,p.authors,p.journal,p.doi,keywords[p.pmid]||'',p.topic==='channels'?'channel 이온채널':'','Jinhong Wie 위진홍'].join(' '));
+      return words.every(term => haystack.includes(term));
+    });
+    const n=results.length;
+    one('#count').textContent=t(n+(n===1?' publication':' publications'),'논문 '+n+'편');
+    one('#empty').hidden=!!n;
+    one('#export').disabled=!n;
+    one('#records').innerHTML=results.map(p=>{
+      const authors = esc(p.authors).replace(/\bWie J\b/g,'<strong>Wie J</strong>');
+      const correction=p.correction ? outside(pubmed(p.correction),t('Correction','정정 공지')):'';
+      return '<article class="record"><div class="date">'+p.year+'</div><div><h3 lang="en">'+outside(pubmed(p.pmid),p.title)+'</h3>'+
+        '<p class="authors" lang="en">'+authors+'</p><p class="ref"><em lang="en">'+esc(p.journal)+'</em> · '+esc(p.details)+'</p>'+
+        '<div class="cite-links">'+outside(pubmed(p.pmid),'PMID '+p.pmid)+doiLink(p)+correction+
+        '<button type="button" data-copy="'+p.pmid+'">'+t('Copy citation','인용 정보 복사')+'</button></div>'+award(p)+'</div></article>';
+    }).join('');
+  }
+  function ris(p) {
+    const [,vol,issue,pages] = p.details.match(/^(\d+)(?:\(([^)]+)\))?, (.*)$/) || [];
+    let [first,last]=(pages||'').split(/[–-]/);
+    if (last && last.length<first.length) last=first.slice(0,first.length-last.length)+last;
+    const authors=p.authors.split(', ').map(name=>{
+      const match=name.match(/^(.+?) ([A-Z]+)(?: (Jr|Sr|II|III))?$/);
+      if(!match)return 'AU  - '+name+',';
+      return 'AU  - '+match[1]+', '+match[2].split('').join('. ')+'.'+(match[3]?', '+match[3]:'');
+    });
+    return ['TY  - JOUR','TI  - '+p.title,...authors,'JO  - '+p.journal,'PY  - '+p.year,vol&&'VL  - '+vol,issue&&'IS  - '+issue,first&&'SP  - '+first,last&&'EP  - '+last,'DO  - '+p.doi,'AN  - '+p.pmid,'DB  - PubMed','UR  - '+pubmed(p.pmid),'ER  - '].filter(Boolean).join('\r\n');
+  }
+  function exportRIS() {
+    if (!results.length) return;
+    const blob = new Blob([results.map(ris).join('\r\n\r\n')+'\r\n'],{type:'application/x-research-info-systems;charset=utf-8'});
+    const link = document.createElement('a');
+    link.href=URL.createObjectURL(blob);
+    link.download='Wie-Lab-'+results.length+'.ris';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+  async function copyText(text,el,isEmail=false) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok=true; } catch {
+      const tmp=document.createElement('textarea');
+      tmp.value=text;
+      tmp.style.cssText='position:fixed;left:-9999px;top:0;';
+      document.body.append(tmp);
+      tmp.focus();
+      tmp.select();
+      try {ok=document.execCommand('copy');} catch {}
+      tmp.remove();
+      if (!ok) window.prompt(t('Copy this text','내용을 복사하세요'),text);
+    }
+    if (!ok) return;
+    const feedback=isEmail?one('.toast'):el;
+    feedback.textContent=t('Copied','복사 완료');
+    clearTimeout(feedback.restoreTimer);
+    feedback.restoreTimer=setTimeout(()=>{feedback.textContent=isEmail?'':t('Copy citation','인용 정보 복사');},1900);
+  }
+  if (archive) {
+    const years=[...new Set(papers.map(x=>x.year))].sort((a,b)=>b-a);
+    for(const y of years) one('#year').append(new Option(y,y));
+    one('#filters').addEventListener('submit',e=>e.preventDefault());
+    one('#filters').addEventListener('input',renderArchive);
+    one('#filters').addEventListener('change',renderArchive);
+    one('#filters').addEventListener('reset',()=>setTimeout(renderArchive,0));
+    one('#export').addEventListener('click',exportRIS);
+    one('#records').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-copy]');
+      if (!btn) return;
+      const p=byId(btn.dataset.copy);
+      copyText(p.authors+'. '+p.title+'. '+p.journal+'. '+p.year+';'+p.details.replace(', ',':')+'. doi: '+p.doi+'. PMID: '+p.pmid+'.',btn);
+    });
+  } else {
+    one('#copy-email').addEventListener('click',e=>copyText(one('.email a').textContent,e.currentTarget,true));
+  }
+  let preferred;
+  try { preferred = localStorage.getItem('wie-language'); } catch {}
+  setLanguage(params.get('lang') || preferred);
+  markSection();
+  window.addEventListener('pageshow', () => { if (archive) renderArchive(); markSection(); });
+})();
