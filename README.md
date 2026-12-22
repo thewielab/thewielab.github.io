@@ -1,0 +1,38 @@
+# The Wie Lab | Organelle Network Laboratory
+
+가톨릭대학교 의과대학 생리학교실 세포소기관 네트워크 연구실의 홈페이지입니다. GitHub Pages에서 별도의 빌드 도구 없이 작동합니다. 영어와 한국어를 지원하며, 주요 연구 분야와 연구실 구성원, PubMed 등재 논문을 소개합니다.
+
+[English](https://thewielab.github.io/?lang=en) · [한국어](https://thewielab.github.io/?lang=ko) · [Publications](https://thewielab.github.io/publications.html)
+
+## 업데이트할 때
+
+저장소에서 대상 파일을 열고 연필 아이콘으로 수정한 다음 커밋합니다. 변경 사항을 공개 전에 확인하려면 로컬 복사본에서 먼저 수정하세요.
+
+| 수정 항목 | 파일 | 찾을 위치 |
+| --- | --- | --- |
+| 연구실 소개, 연구원과 동문, 위치 | `index.html` | `hero-copy`, `roster`, `contact-grid` |
+| 논문 목록 | `papers.js` | `window.WIE_PAPERS` 배열 첫 항목 |
+| 대표 논문과 연구 요약 | `site.js` | `highlights` 안의 PMID와 영문·국문 설명 |
+| 연구 분야, 실험 방법, 교수 경력 | `site.js` | `topics`, `methods`, `career` |
+| 검색용 별칭 | `site.js` | `keywords`의 PMID별 키워드 |
+| 사진과 캡션 | `assets`, `index.html`, `site.js` | 같은 이름으로 이미지 교체 또는 `filmstrip`과 `photos` 수정 |
+| 메뉴, 연락처, 저작권 연도 | `index.html`, `publications.html` | 두 페이지의 상단과 하단, 구조화 데이터 및 이메일 링크 |
+| 글꼴, 색상, 화면 폭별 레이아웃 | `style.css` | `:root`와 `@media` |
+
+HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연구 설명을 비롯한 자바스크립트 문구는 영문, 국문 순서입니다. 한글은 페이지에서 쓰는 글자 위주로 경량화했습니다. 새로 추가한 글자가 포함되지 않으면 기기의 기본 한글 글꼴이 표시됩니다.
+
+### 논문 추가
+
+1. [PubMed 저자 검색](https://pubmed.ncbi.nlm.nih.gov/?term=Wie%2C+Jinhong%5BFull+Author+Name%5D)으로 해당 논문의 저자, 제목, 연도, 권·호, 페이지 또는 논문번호, DOI, PMID를 확인합니다.
+2. `papers.js`에서 첫 번째 중괄호 묶음을 쉼표까지 복사해 그 앞에 붙이고 논문 정보를 교체합니다. 제목에는 끝의 마침표를 생략합니다. 저자는 `Wie J, Kim S`처럼 쉼표와 공백으로 구분합니다. `details`는 `591(7850), 431–437` 또는 `27(23), 11046` 형식을 사용합니다. 정정 공지가 있는 논문은 `correction`에 별도 PMID를 기록합니다.
+3. 주제 코드는 `organelle`, `channels`, `neuro`, `materials`, `cancer` 중 하나입니다. 새 논문은 연도 선택 메뉴와 결과 수에 자동 반영됩니다. 논문 데이터는 사이트에 저장되므로 새 논문이 PubMed에서 자동으로 추가되지는 않습니다.
+4. 전체 논문 목록에서 추가한 PMID를 검색하여 제목과 링크를 확인합니다. 검색된 논문만 RIS 파일로 내보낼 수 있습니다. 대표 논문에도 넣으려면 `site.js`의 `highlights`에 같은 PMID와 두 언어의 설명을 추가합니다.
+
+## 자료 출처와 범위
+
+- 연구실 명칭, 연구 방향, 사진과 소속은 [기존 홈페이지](https://sites.google.com/view/wielab/), [연구 분야](https://sites.google.com/view/wielab/research), [교수 소개](https://sites.google.com/view/wielab/professor), [구성원](https://sites.google.com/view/wielab/members), [오시는 길](https://sites.google.com/view/wielab/location)에서 확인했습니다.
+- [기존 논문 목록](https://sites.google.com/view/wielab/publications)과 대조한 PubMed 등재 논문을 수록했습니다. 연구실 개설 전 위진홍 교수의 연구와 공동 연구도 포함합니다. 2026년 12월 22일 기준 24편이며, 정정문 2건은 원 논문 옆에 연결했습니다. 다른 분야의 논문은 기존 목록에서 볼 수 있습니다.
+- 2025년 대한생리학회 [KJPP 우수논문상 종설 부문](https://www.koreaphysiology.org/index.php?gt=com/com01&bt=1&key=468&handler=read)을 해당 논문에 연결했습니다.
+- 배경 문헌은 각 설명에서 연구실의 논문과 구분했습니다. 외부 연구진의 논문은 PMID 27213518, 30540949, 32703809입니다.
+- 세포와 이온채널 이미지는 과학적 개념을 설명하기 위해 생성한 일러스트입니다. 실험 영상이나 구조 분석 자료로 사용하지 마세요. 실제 인물, 연구실, 교내 사진과 지도는 기존 홈페이지에 게시된 자료입니다.
+- 웹 글꼴은 DM Sans, Newsreader, Noto Sans KR이며 각 라이선스는 `assets/fonts` 폴더에 포함되어 있습니다. 글꼴과 이미지 모두 이 저장소에서 직접 로드됩니다.
