@@ -9,7 +9,7 @@
 | 페이지 | 내용 | 수정할 파일 |
 | --- | --- | --- |
 | [홈](https://thewielab.github.io/?lang=ko) | 연구 소개, 대표 논문, 학생 체험으로 연결되는 사진 | `index.html` |
-| [연구](https://thewielab.github.io/research.html?lang=ko) | 연구 비전, TRPML 등 연구 분야, 방법, 협력 기관, 연구 이야기와 질환 사례 | `research.html` |
+| [연구](https://thewielab.github.io/research.html?lang=ko) | 연구 비전, 연구 분야, 방법, 협력 기관, 연구 이야기와 질환 사례 | `research.html` |
 | [가상 실험실](https://thewielab.github.io/virtual-lab.html?lang=ko) | 세포소기관 지도, 세포 영상, 가상 현미경, 이온채널 | `virtual-lab.html` |
 | [논문](https://thewielab.github.io/publications.html?lang=ko) | 검색 가능한 전체 목록과 대표 논문 | `publications.html`, `papers.js` |
 | [구성원](https://thewielab.github.io/people.html?lang=ko) | 연구책임자, 연구원과 동문 | `people.html` |
@@ -28,9 +28,9 @@
 | 학생 관심 분야와 자주 묻는 질문 | `join.html`, `site.js` | `students`와 `updateDraft` |
 | 세포 사진, 동영상과 관찰 질문 | `assets`, `virtual-lab.html` | `inside-the-cell` 안의 영상, 표지, 대체 텍스트, 해설 |
 | [연구 비전](https://thewielab.github.io/research.html?lang=ko#research-vision) | `research.html` | `research-vision`에서 핵심 질문과 장기 목표를 두 언어로 수정 |
-| [TRPML 계열](https://thewielab.github.io/research.html?lang=ko#trpml) | `research.html`과 `site.js` | `trpml`과 `topics.channels`에서 연구 범위와 기존 공동연구를 구분해 소개 |
+| [리소좀 이온채널](https://thewielab.github.io/research.html?lang=ko#research) | `site.js` | `topics.channels.channelOverview`에서 TMEM175, TRPML, TPC별 이온과 활성화 신호 설명을 수정 |
 | [세포에서 질환까지](https://thewielab.github.io/research.html?lang=ko#from-cell-to-disease) | `research.html` | `from-cell-to-disease`에 질환별 버튼, 연구진, 실험 모델, 결과, 후속 질문과 PubMed 링크를 함께 수정 |
-| 연구 이야기 | `research.html` | `research-stories`에서 질문, 연구 결과, 논문 링크와 그림 번호를 함께 확인 |
+| 연구 이야기 | `research.html` | [TMEM175](https://thewielab.github.io/research.html?lang=ko#research-stories), [TRPML](https://thewielab.github.io/research.html?lang=ko#trpml), [UNC80](https://thewielab.github.io/research.html?lang=ko#unc80), [CaP](https://thewielab.github.io/research.html?lang=ko#cap)의 질문, 결과, 논문 링크와 그림 번호를 확인. 각 버튼의 `data-anchor`는 바로가기, `aria-controls`는 해당 글의 ID와 일치해야 합니다. |
 | 이온채널 체험 | `virtual-lab.html`, `site.js` | `explore-ion-channels`의 화면과 `setupChannels`의 전류 계산 |
 | 논문 목록 | `papers.js` | PubMed 자동 갱신, 주제는 각 논문의 `topic`에서 변경 |
 | 대표 논문과 연구 요약 | `site.js` | `highlights` 안의 PMID와 영문·국문 설명 |
@@ -66,7 +66,7 @@ python3 .github/sync_pubmed.py --dry-run
 
 ### 연구 이야기와 이온채널 체험
 
-- 연구 이야기는 위진홍 교수와 공동 연구진의 연구를 바탕으로 작성했습니다. 리소좀 칼륨 채널은 [Wie 외, 2021](https://pubmed.ncbi.nlm.nih.gov/33505021/), 신경세포에서 UNC80의 위치는 [Wie 외, 2020](https://pubmed.ncbi.nlm.nih.gov/32620897/), 생체재료에 따른 세포 신호는 [Seo 외, 2026](https://pubmed.ncbi.nlm.nih.gov/43176482/)을 참조하세요.
+- 연구 이야기는 위진홍 교수와 공동 연구진의 연구를 바탕으로 작성했습니다. 리소좀 칼륨 채널은 [Wie 외, 2021](https://pubmed.ncbi.nlm.nih.gov/33505021/), 막 지질에 의한 TRPML 활성화 모형은 [Hirschi 외, 2017](https://pubmed.ncbi.nlm.nih.gov/29019979/), 신경세포에서 UNC80의 위치는 [Wie 외, 2020](https://pubmed.ncbi.nlm.nih.gov/32620897/), 생체재료에 따른 세포 신호는 [Seo 외, 2026](https://pubmed.ncbi.nlm.nih.gov/43176482/)을 참조하세요.
 - 이온채널 체험은 세포막을 사이에 둔 단일 이온의 흐름을 보여 주는 교육용 선형 모형입니다. 전압은 세포 안쪽에서 바깥쪽 전위를 뺀 값이며, 양전하가 밖으로 나가면 전류가 양수입니다. 채널이 열리면 전류(pA)는 전도도(pS) × (막전압 − 역전전위)(mV) ÷ 1,000입니다. 닫히면 전류는 0입니다.
 - 전도도와 역전전위는 설명을 위해 선택한 예시 값입니다. 실제 리소좀 전류는 [논문 그림 1b–c](https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/)에서 확인할 수 있습니다.
 

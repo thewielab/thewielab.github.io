@@ -130,11 +130,21 @@
     channels:{
       art:0,name:['Lysosomal Ion Channels','리소좀 이온채널'],
       question:['What opens an ion channel on the lysosomal membrane?', '리소좀 막의 이온채널은 어떤 신호에 반응해 열릴까요?'],
+      channelOverview:[
+        ['TMEM175','K⁺',
+          'TMEM175 is a potassium channel in the lysosomal membrane. When a growth factor signal changes the shape of AKT, the channel opens and K⁺ can cross the membrane.',
+          'TMEM175는 리소좀 막의 칼륨(K⁺) 채널입니다. 성장인자 신호로 AKT 단백질의 구조가 바뀌면 채널이 열려 K⁺가 막을 통과합니다.'],
+        ['TRPML','Ca²⁺',
+          'The membrane lipid PI(3,5)P₂ can open TRPML channels, allowing Ca²⁺ stored in the lysosome to enter the cytosol.',
+          '리소좀 막의 지질인 PI(3,5)P₂가 TRPML 채널을 열면 리소좀에 저장된 Ca²⁺가 세포질로 나올 수 있습니다.'],
+        ['TPC','Na⁺ · Ca²⁺',
+          'Two-pore channels (TPCs) can conduct both Na⁺ and Ca²⁺. Their relative permeability to these ions can change with the signal that opens the channel.',
+          'TPC를 통해 Na⁺와 Ca²⁺가 이동할 수 있습니다. 채널을 여는 신호에 따라 두 이온의 상대적인 투과성이 달라질 수 있습니다.']
+      ],
       body:[
-        ['We study the full range of lysosomal ion channels, including the TRPML and TPC families and the potassium channel TMEM175.', '우리 연구실은 TRPML 계열, TPC 계열, 칼륨 채널 TMEM175를 비롯한 리소좀 이온채널 전반을 연구합니다.'],
-        ['TRPML channels can release Ca²⁺ from lysosomes. TPC channels can conduct Na⁺ and Ca²⁺, and the activating signal can shift their relative permeability. We record currents directly from organelle membranes to find out which signals open each channel and which ions pass through.', 'TRPML 계열 채널은 리소좀에서 Ca²⁺를 방출할 수 있습니다. TPC 계열 채널은 Na⁺와 Ca²⁺를 통과시키며, 두 이온의 상대적인 투과성은 활성화 신호에 따라 달라질 수 있습니다. 세포소기관 막에서 전류를 직접 기록해 어떤 신호가 각 채널을 열고 어떤 이온이 통과하는지 확인합니다.'],
-        ['We compare these electrical recordings with calcium and zinc signals in living cells. This connects an individual channel’s activity to changes elsewhere in the cell.', '전류 기록을 살아 있는 세포의 칼슘과 아연 신호 변화와 비교합니다. 하나의 채널에서 시작한 변화가 세포의 다른 영역으로 어떻게 이어지는지 살펴봅니다.']
-      ],papers:[37386829,29019979,33505021]
+        ['We study the full range of lysosomal ion channels. We record currents directly from organelle membranes and compare them with calcium and zinc signals in living cells.',
+         '우리 연구실은 리소좀 이온채널 전반을 연구합니다. 세포소기관 막에서 직접 기록한 전류를 살아 있는 세포의 칼슘과 아연 신호 변화와 비교합니다.']
+      ],papers:[33505021,29019979,37386829]
     },
     network:{
       art:1,name:['Organelle Communication','세포소기관 간 신호전달'],
@@ -187,11 +197,16 @@
     if (topics[key]) {
       const item = topics[key];
       const art = item.art !== undefined;
+      const comparison = item.channelOverview
+        ? '<dl class="channel-overview">'+item.channelOverview.map(([channel,ions,en,ko]) =>
+            '<div><dt>'+esc(channel)+' <span>'+esc(ions)+'</span></dt><dd>'+esc(t(en,ko))+'</dd></div>'
+          ).join('')+'</dl>'
+        : '';
       const reading = item.papers ? item.papers.map(byId).filter(Boolean).map(p => outside(pubmed(p.pmid),p.journal+' · '+p.year+' — '+p.title)).join('') :
         item.external.map(([id,en,ko]) => outside(pubmed(id),t(en,ko)+' · PMID '+id)).join('');
       markup = (art?'<div class="modal-art"><div class="art area'+item.art+'"></div></div>':'')+
         '<article class="modal-content'+(art?'':' no-art')+'">'+heading(choose(item.name))+'<p class="question">'+esc(choose(item.question))+'</p>'+
-        item.body.map(pair=>'<p>'+esc(choose(pair))+'</p>').join('')+
+        comparison+item.body.map(pair=>'<p>'+esc(choose(pair))+'</p>').join('')+
         '<div class="modal-links"><span>'+ (key==='featured'?t('Read the paper on PubMed','PubMed에서 논문 보기'):item.papers?t('Related work by Jinhong Wie and colleagues','위진홍 교수 및 공동 연구진의 논문'):t('Background reading from other groups','관련 분야의 다른 연구진이 발표한 논문'))+'</span>'+reading+'</div></article>';
     } else if (key==='plate') {
       const frame = one('.vision-diagram');
@@ -465,15 +480,31 @@
     one('#copy-draft')?.addEventListener('click',e=>copyText(one('#subject').textContent+'\n\n'+one('#message').textContent,e.currentTarget));
   }
 
-  const storyBtns=all('[data-story]');
-  function chooseStory(key) {
-    for(const button of storyBtns){
-      const active=button.dataset.story===key;
-      button.setAttribute('aria-pressed',String(active));
-      document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+  // All story links land at the heading so the story selector stays in view.
+  const storyBtns = all('[data-story]');
+  if (storyBtns.length) {
+    function chooseStory(button) {
+      for (const candidate of storyBtns) {
+        const selected = candidate === button;
+        candidate.setAttribute('aria-pressed', String(selected));
+        document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
+      }
     }
+    function followStoryLink() {
+      const button = storyBtns.find(b => b.dataset.anchor === location.hash.slice(1));
+      if (button) chooseStory(button);
+    }
+    storyBtns.forEach(button => button.addEventListener('click', () => {
+      chooseStory(button);
+      // Share the active story without scrolling away from the controls.
+      const url = new URL(location.href);
+      url.hash = button.dataset.anchor;
+      try { history.replaceState(history.state, '', url.href); } catch {}
+    }));
+    window.addEventListener('hashchange', followStoryLink);
+    window.addEventListener('pageshow', followStoryLink);
+    followStoryLink();
   }
-  storyBtns.forEach(b=>b.addEventListener('click',()=>chooseStory(b.dataset.story)));
 
   // Illustrative single-ion, ohmic conductance. All currents are computed, in pA.
   function setupChannels(){

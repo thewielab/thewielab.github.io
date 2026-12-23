@@ -18,9 +18,9 @@
 <link rel="preload" href="assets/lysosomal-channels.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="explore.css?v=1">
-<link rel="stylesheet" href="layout.css?v=4">
+<link rel="stylesheet" href="layout.css?v=5">
 <script src="papers.js" defer></script>
-<script src="site.js?v=7" defer></script>
+<script src="site.js?v=8" defer></script>
 </head>
 <body class="page-research" data-ko-title="연구">
 <a href="#main" class="skip" data-ko="본문으로 건너뛰기">Skip to content</a>
@@ -69,7 +69,7 @@
         <p data-ko="우리 연구실은 리소좀 막에 존재하는 이온채널 전반을 연구합니다. TRPML 계열, TPC 계열, 칼륨 채널 TMEM175 등이 대표적인 예입니다.">We study the full range of ion channels in the lysosomal membrane, including the TRPML and two-pore channel (TPC) families and the potassium channel TMEM175.</p>
         <p data-ko="이 채널들이 리소좀과 미토콘드리아, 소포체 사이의 신호를 어떻게 조절하는지 추적합니다. 이를 통해 손상된 세포가 기능을 되찾는 조건을 밝히고자 합니다.">We trace how these channels regulate signals between lysosomes, mitochondria and the endoplasmic reticulum. Our goal is to understand what helps damaged cells regain function.</p>
         <div class="vision-links">
-        <a class="journal-link" href="#trpml"><span data-ko="TRPML 계열 알아보기">Meet the TRPML family</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+        <a class="journal-link" href="#trpml"><span data-ko="TRPML 연구 이야기">Read the TRPML story</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
         <a class="journal-link" href="virtual-lab.html#explore-organelles"><span data-ko="세포소기관 지도로 살펴보기">Explore the organelle map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -169,18 +169,6 @@
           <span class="theme-name"><span data-ko="세포 스트레스와 질환">Cellular Stress &amp; Disease</span><i class="plus"></i></span>
         </button>
       </div>
-      <aside class="channel-focus" id="trpml" aria-labelledby="trpml-heading">
-        <div>
-          <p class="kicker" data-ko="채널 탐구">Channel spotlight</p>
-          <h3 id="trpml-heading" data-ko="TRPML 계열">The TRPML family</h3>
-          <span lang="en" class="channel-expanded">Transient receptor potential mucolipin</span>
-        </div>
-        <div>
-          <p data-ko="리소좀 안에 저장된 칼슘은 어떻게 세포질로 나올까요? 칼슘은 TRPML 계열 채널을 통해 나올 수 있습니다. 우리 연구실은 이들 채널의 활성이 달라지면 리소좀과 다른 세포소기관 사이의 신호가 어떻게 바뀌는지 연구합니다.">How does calcium stored in a lysosome reach the cytosol? One route is through the TRPML family of channels. We study how changes in their activity affect communication between lysosomes and other organelles.</p>
-          <p data-ko="위진홍 교수가 참여한 2017년 공동연구에서는 극저온 전자현미경으로 TRPML 채널의 입체 구조를 밝히고 막 지질이 채널을 여는 원리를 제안했습니다.">In a 2017 study, Jinhong Wie and colleagues used cryo-electron microscopy to resolve the structure of a TRPML channel. They proposed how a membrane lipid helps open the channel.</p>
-          <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/29019979/" target="_blank" rel="noopener">Hirschi et al. · Nature · 2017 <span>PubMed 29019979 ↗</span></a>
-        </div>
-      </aside>
       <details class="collaborators">
         <summary><span data-ko="공동 연구 기관">Research Collaborators</span><i class="plus"></i></summary>
         <div class="columns">
@@ -199,6 +187,9 @@
     </div>
   </section>
   <section class="block stories" id="research-stories" aria-labelledby="stories-title">
+    <span class="story-anchor" id="trpml" aria-hidden="true"></span>
+    <span class="story-anchor" id="unc80" aria-hidden="true"></span>
+    <span class="story-anchor" id="cap" aria-hidden="true"></span>
     <div class="wrap">
       <div class="section-head">
         <h2 id="stories-title" data-ko="연구 이야기">Research Stories</h2>
@@ -206,18 +197,23 @@
       </div>
       <div class="story-layout">
         <div class="story-menu" role="group" aria-label="Choose a research story" data-ko-aria="연구 이야기 선택">
-          <button type="button" aria-pressed="true" data-story="tm" aria-controls="story-tm">
+          <button type="button" aria-pressed="true" data-story="tm" data-anchor="research-stories" aria-controls="story-tm">
             <span class="story-count" aria-hidden="true">01</span>
-            <span><strong>TMEM175</strong><span data-ko="리소좀 칼륨 채널">Lysosomal K⁺ channels</span></span>
+            <span><strong>TMEM175</strong><span data-ko="리소좀 칼륨 채널">Lysosomal K⁺ channel</span></span>
             <i aria-hidden="true">→</i>
           </button>
-          <button type="button" aria-pressed="false" data-story="unc" aria-controls="story-unc">
+          <button type="button" aria-pressed="false" data-story="trpml" data-anchor="trpml" aria-controls="story-trpml">
             <span class="story-count" aria-hidden="true">02</span>
+            <span><strong>TRPML</strong><span data-ko="막 지질과 채널 개폐">Lipids and channel gating</span></span>
+            <i aria-hidden="true">→</i>
+          </button>
+          <button type="button" aria-pressed="false" data-story="unc" data-anchor="unc80" aria-controls="story-unc">
+            <span class="story-count" aria-hidden="true">03</span>
             <span><strong>UNC80</strong><span data-ko="신경세포와 이온채널">Channels in neurons</span></span>
             <i aria-hidden="true">→</i>
           </button>
-          <button type="button" aria-pressed="false" data-story="cap" aria-controls="story-cap">
-            <span class="story-count" aria-hidden="true">03</span>
+          <button type="button" aria-pressed="false" data-story="cap" data-anchor="cap" aria-controls="story-cap">
+            <span class="story-count" aria-hidden="true">04</span>
             <span><strong>CaP</strong><span data-ko="생체재료와 세포 신호">Signals from biomaterials</span></span>
             <i aria-hidden="true">→</i>
           </button>
@@ -254,6 +250,66 @@
             <div class="story-refs">
               <a href="https://pubmed.ncbi.nlm.nih.gov/33505021/" target="_blank" rel="noopener noreferrer">PubMed · 33505021<span aria-hidden="true"> ↗</span></a>
               <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+          <article class="story-page" id="story-trpml" aria-labelledby="title-trpml" hidden>
+            <p class="byline" lang="en">Hirschi et al. · Nature · 2017</p>
+            <h3 id="title-trpml" data-ko="리소좀 막의 지질은 어떻게 칼슘이 지나는 통로를 열까요?">How can a membrane lipid open a path for calcium?</h3>
+            <p data-ko="리소좀에 저장된 칼슘은 TRPML 채널을 통해 세포질로 나올 수 있습니다. 이 채널을 여는 신호 중 하나는 리소좀 막에 있는 지질 PI(3,5)P₂입니다. 지질이 닿는 곳에서 이온이 지나는 통로까지 신호가 어떻게 전달될까요?">Calcium stored in a lysosome can enter the cytosol through a TRPML channel. One signal that opens the channel is a lipid in the lysosomal membrane called PI(3,5)P₂. How does a signal travel from the lipid-binding site to the pore where ions pass?</p>
+            <figure>
+              <div class="science-strip pathway ml-gating" role="img" aria-label="Proposed mechanism in which the lipid PI(3,5)P₂ interacts with the mucolipin domain of TRPML and promotes channel opening, allowing calcium to pass." data-ko-aria="막 지질 PI(3,5)P₂가 TRPML의 뮤코리핀 도메인과 상호작용해 채널이 열리고 칼슘이 통과하는 과정을 설명하는 가설 모형">
+                <div>
+                  <svg viewBox="0 0 112 80" aria-hidden="true">
+                    <g stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 12H101M11 44H101" stroke="#519690" stroke-dasharray="1 10" stroke-width="8"/>
+                      <path d="M9 19V36M14 19V36M20 19V36M25 19V36M31 19V36M36 19V36M42 19V36M47 19V36M65 19V36M70 19V36M76 19V36M81 19V36M87 19V36M92 19V36M98 19V36M103 19V36" stroke="#74b2a6" stroke-width="2.6"/>
+                      <path d="M51 18L54 27L51 35L55 44M61 18V36L57 44M56 44V54" fill="none" stroke="#b85025" stroke-width="3.6"/>
+                      <circle cx="56" cy="44" r="5.5" fill="#e87a41"/>
+                      <path d="M56 52L66 57V67L56 72L46 67V57Z" stroke="#b95021" stroke-width="2.2" fill="#ffd3a9"/>
+                      <g fill="#c65322"><circle cx="44" cy="68" r="4.5"/><circle cx="68" cy="68" r="4.5"/></g>
+                    </g>
+                  </svg>
+                  <span data-ko="막 지질">Membrane lipid</span><small>PI(3,5)P₂</small>
+                </div>
+                <div>
+                  <svg viewBox="0 0 112 80" aria-hidden="true">
+                    <path d="M6 15H106M6 43H106" stroke="#7aafa7" stroke-dasharray="2 7" stroke-linecap="round" stroke-width="6"/>
+                    <g stroke="#0b6967" stroke-width="2.5" fill="#71bcb1">
+                      <path d="M19 9Q26 3 35 8L40 17L45 7Q53 4 54 14L56 44L44 56L23 46Z"/>
+                      <path d="M93 9Q86 3 77 8L72 17L67 7Q59 4 58 14L56 44L68 56L89 46Z"/>
+                    </g>
+                    <path d="M23 44Q32 42 37 47L43 42Q52 39 56 47L48 59Q34 69 23 56Z" stroke="#6b4593" fill="#ab91cd" stroke-width="2.8"/>
+                    <path d="M89 44Q80 42 75 47L69 42Q60 39 56 47L64 59Q78 69 89 56Z" stroke="#6b4593" fill="#ab91cd" stroke-width="2.8"/>
+                    <path d="M10 21L13 30L9 40L16 52L22 54M17 21L16 39L16 52" stroke="#c35b24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="21" cy="53" r="6" fill="#ef8b4e" stroke="#fff" stroke-width="1.6"/>
+                  </svg>
+                  <span data-ko="뮤코리핀 도메인">Mucolipin domain</span><small>TRPML</small>
+                </div>
+                <div>
+                  <svg viewBox="0 0 112 80" aria-hidden="true">
+                    <path d="M6 19H106M6 47H106" stroke="#7aafa7" stroke-dasharray="2 7" stroke-linecap="round" stroke-width="6"/>
+                    <g fill="#71bcb1" stroke="#0b6967" stroke-width="2.5">
+                      <path d="M14 13Q21 7 30 12L34 20L39 11Q47 8 48 18L43 47L32 56L18 49Z"/>
+                      <path d="M98 13Q91 7 82 12L78 20L73 11Q65 8 64 18L69 47L80 56L94 49Z"/>
+                    </g>
+                    <path d="M17 48Q23 43 29 49L38 45Q46 44 45 53L35 62Q18 65 17 48ZM95 48Q89 43 83 49L74 45Q66 44 67 53L77 62Q94 65 95 48Z" stroke="#6b4593" fill="#ab91cd" stroke-width="2.7"/>
+                    <path d="M56 13V73M50 66L56 73L62 66" stroke="#a3264e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <g fill="#c93661" stroke="#fff" stroke-width="1.4"><circle cx="56" cy="9" r="5"/><circle cx="56" cy="31" r="5"/><circle cx="56" cy="53" r="5"/></g>
+                  </svg>
+                  <span data-ko="칼슘 방출">Calcium release</span><small>Ca²⁺</small>
+                </div>
+              </div>
+              <figcaption data-ko="연구진이 제안한 채널 활성화 모형입니다.">Schematic of the activation model proposed by the authors.</figcaption>
+            </figure>
+            <p data-ko="위진홍 교수와 공동 연구진은 극저온 전자현미경으로 TRPML 계열에 속하는 TRPML3의 입체 구조를 2.9 Å 해상도로 밝혔습니다. 연구진은 이 구조와 전류 기록을 바탕으로 세포질 쪽의 뮤코리핀 도메인이 지질의 결합 신호를 통로에 전달해 채널이 열리도록 돕는다는 모형을 제안했습니다.">Jinhong Wie and colleagues used cryo-electron microscopy to determine the structure of TRPML3, a member of the TRPML family, at 2.9 Å resolution. Combining this structure with functional measurements, they proposed that the mucolipin domain on the cytosolic side helps translate lipid binding into opening of the pore.</p>
+            <details>
+              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="그림 1에서 채널 중앙의 이온 통로를 찾아보세요. 그림 3a와 3b에 표시된 지질 결합 후보 부위는 이 통로에서 얼마나 떨어져 있나요?">Find the central pore in Fig. 1. Then compare it with the proposed lipid-binding pocket in Fig. 3a and 3b. Where does the pocket sit relative to the pore?</p>
+              <p class="open-question" data-ko="지질이 결합하는 부위가 달라지면 같은 양의 지질을 주어도 전류의 크기가 달라질까요?">If the binding site changed, would the same amount of lipid produce a different current?</p>
+            </details>
+            <div class="story-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/29019979/" target="_blank" rel="noopener noreferrer">PubMed · 29019979<span aria-hidden="true"> ↗</span></a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5762132/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
             </div>
           </article>
           <article class="story-page" id="story-unc" aria-labelledby="title-unc" hidden>
