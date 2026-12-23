@@ -16,12 +16,12 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/reader.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/lysosome.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ResearchOrganization","url":"https://thewielab.github.io/","name":"Organelle Network Laboratory","alternateName":["The Wie Lab","Wie Lab","Organelle Network Lab"],"parentOrganization":{"@type":"CollegeOrUniversity","name":"The Catholic University of Korea"},"email":"catholicphysiology@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Room 6109, Omnibus Park, 222 Banpo-daero, Seocho-gu","addressLocality":"Seoul","postalCode":"06591","addressCountry":"KR"},"member":{"@type":"Person","name":"Jinhong Wie","alternateName":"위진홍","jobTitle":"Principal Investigator"},"foundingDate":"2023","sameAs":"https://sites.google.com/view/wielab/"}
 </script>
 <script src="papers.js" defer></script>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </head>
 <body class="landing">
 <a href="#main" class="skip" data-ko="본문으로 건너뛰기">Skip to content</a>
@@ -35,8 +35,20 @@
 </g><circle cx="44.9" cy="9.2" r="4.45" fill="#ff956e"/><circle cx="27.5" cy="26.9" r="4.7" fill="#ff956e"/></svg><span>The Wie Lab<small data-ko="가톨릭대학교 의과대학">The Catholic University of Korea</small></span></a>
     <nav class="navigation" id="navigation" aria-label="Main menu" data-ko-aria="주 메뉴">
       <a href="#home" data-nav="home" aria-current="location" data-ko="홈">Home</a>
-      <a href="#research" data-nav="research" data-ko="연구 분야">Research</a>
-      <a href="#inside-the-cell" data-nav="inside-the-cell" data-ko="세포 속 관찰">Inside the Cell</a>
+      <div class="nav-group">
+        <button type="button" class="section-toggle" aria-expanded="false" aria-controls="links-research" data-ko="연구">Research</button>
+        <div class="subnav" id="links-research">
+          <a href="#research" data-nav="research" data-ko="연구 분야">Research Focus</a>
+          <a href="#research-stories" data-nav="research-stories" data-ko="연구 이야기">Research Stories</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="section-toggle" aria-expanded="false" aria-controls="links-explore" data-ko="체험">Explore</button>
+        <div class="subnav" id="links-explore">
+          <a href="#inside-the-cell" data-nav="inside-the-cell" data-ko="세포 속 관찰">Inside the Cell</a>
+          <a href="#explore-ion-channels" data-nav="explore-ion-channels" data-ko="이온채널 체험">Explore Ion Channels</a>
+        </div>
+      </div>
       <a href="#publications" data-nav="publications" data-ko="논문">Publications</a>
       <a href="#people" data-nav="people" data-ko="구성원">People</a>
       <a href="#lab-life" data-nav="lab-life" data-ko="연구실 생활">Lab Life</a>
@@ -61,7 +73,7 @@
         <h1 id="intro"><span data-ko="세포소기관은">How do organelles</span> <span data-ko="어떻게 소통할까요?">communicate?</span></h1>
         <p class="intro-text" data-ko="리소좀 이온채널이 세포소기관 사이의 신호를 어떻게 조절하고, 이 과정이 질환에서 어떻게 달라지는지 연구합니다.">We study how lysosomal ion channels shape communication between organelles in health and disease.</p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-coral" data-open="featured" aria-haspopup="dialog" data-ko="대표 연구 살펴보기">Explore a Study</button>
+          <a class="btn btn-coral" href="#research-stories" data-ko="연구 이야기">Research Stories</a>
           <a class="btn btn-outline" href="publications.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C9 4.3 5.5 4 2 5v14c3.4-1 7-.7 10 1.2C15 18.3 18.5 18 22 19V5c-3.4-1-7-.7-10 1.2Zm0 0v14"/></svg><span data-ko="연구 논문">Publications</span></a>
         </div>
       </div>
@@ -114,6 +126,106 @@
     </div>
   </section>
 
+  <section class="block stories" id="research-stories" aria-labelledby="stories-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stories-title" data-ko="연구 이야기">Research Stories</h2>
+        <a href="#explore-ion-channels" class="text-action"><span data-ko="이온채널 체험하기">Explore Ion Channels</span><span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="story-layout">
+        <div class="story-menu" role="group" aria-label="Choose a research story" data-ko-aria="연구 이야기 선택">
+          <button type="button" aria-pressed="true" data-story="tm" aria-controls="story-tm">
+            <span class="story-count" aria-hidden="true">01</span>
+            <span><strong>TMEM175</strong><span data-ko="리소좀 칼륨 채널">Lysosomal K⁺ channels</span></span>
+            <i aria-hidden="true">→</i>
+          </button>
+          <button type="button" aria-pressed="false" data-story="unc" aria-controls="story-unc">
+            <span class="story-count" aria-hidden="true">02</span>
+            <span><strong>UNC80</strong><span data-ko="신경세포와 이온채널">Channels in neurons</span></span>
+            <i aria-hidden="true">→</i>
+          </button>
+          <button type="button" aria-pressed="false" data-story="cap" aria-controls="story-cap">
+            <span class="story-count" aria-hidden="true">03</span>
+            <span><strong>CaP</strong><span data-ko="생체재료와 세포 신호">Signals from biomaterials</span></span>
+            <i aria-hidden="true">→</i>
+          </button>
+        </div>
+        <div class="story-pages" aria-live="polite">
+          <svg class="story-symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="neuron-shape" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M75 34 Q88 35 94 24 L107 17 M93 25 L94 12 89 4 M94 12 L103 3 M106 17 L126 12 M106 17 L124 24 140 24 M76 36 L103 39 Q118 35 136 39 L157 31 M134 39 L151 49 M104 39 L115 53 128 56 140 67 M127 56 L146 56 M72 44 Q85 52 84 62 L96 74 M84 60 L78 72 M66 34 L56 21 56 10 M58 24 L43 18 33 6 M43 18 L28 21 M64 39 L34 38 8 46 M33 38 L19 31 5 30 M64 43 L45 58 28 55 M45 58 L34 72"/>
+              <path fill="currentColor" stroke="none" d="M52 22 Q66 42 32 38 Q61 39 48 56 Q68 37 84 61 Q71 37 106 40 Q74 37 90 25 Q71 37 52 22Z"/>
+              <circle cx="70" cy="39" r="11" fill="currentColor"/>
+              <circle cx="69" cy="39" r="5" fill="#f8ffff" stroke="none"/>
+            </g>
+            <g id="soma-dots" fill="#ed7949" stroke="#f8ffff" stroke-width="1"><circle r="3.5" cx="62" cy="35"/><circle r="3.5" cx="77" cy="36"/><circle r="3.5" cx="69" cy="46"/></g>
+          </defs>
+        </svg>
+          <article class="story-page" id="story-tm" aria-labelledby="title-tm">
+            <p class="byline" lang="en">Wie et al. · Nature · 2021</p>
+            <h3 id="title-tm" data-ko="세포 밖의 신호가 어떻게 리소좀 막의 채널에 닿을까요?">How does a signal reach a channel deep inside a neuron?</h3>
+            <p data-ko="생쥐 신경세포에 영양분이 부족해지자 리소좀 막에서 칼륨 전류가 거의 사라졌습니다. 성장인자를 주면 전류가 다시 나타났습니다. 두 현상 사이에 어떤 연결 고리가 있을까요?">When mouse neurons ran low on nutrients, the potassium current across their lysosomal membranes nearly vanished. Adding a growth factor brought it back. How did a signal at the cell surface reach a lysosome?</p>
+            <figure>
+              <div role="img" aria-label="A growth factor triggers a change in the shape of AKT, which opens the lysosomal potassium channel TMEM175." data-ko-aria="성장인자 신호로 AKT의 모양이 변하면서 리소좀 막의 칼륨 채널 TMEM175가 열리는 과정의 개념도"><div class="science-strip pathway"><div><svg viewBox="0 0 108 72"><g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linecap="round">
+                <path d="M15 40H93M15 50H93" opacity=".3" stroke-dasharray="2 6"/>
+                <path d="M33 16Q31 30 47 32V61M75 16Q77 30 61 32V61" stroke-width="6"/></g>
+                <path d="M50 7C45 3 35 10 42 18C40 28 51 27 56 23C69 29 75 11 64 9C64 3 54 2 50 7" fill="#eb8052"/></svg><span data-ko="성장인자">Growth factor</span></div><div><svg viewBox="0 0 108 72"><path d="M15 48C8 21 44 3 63 15C75 23 55 42 67 46C78 49 72 62 52 63C33 65 20 60 15 48Z" fill="#76c5bb" opacity=".6"/><path d="M35 45C28 18 64 0 83 12C95 20 75 39 87 43C98 46 92 59 72 60C53 62 40 57 35 45Z" fill="#107678"/><text x="62" y="40" font-weight="700" font-size="15" fill="white" text-anchor="middle">AKT</text></svg><span data-ko="AKT 구조 변화">AKT changes shape</span></div><div><svg viewBox="0 0 108 72"><path d="M5 29H103M5 43H103" stroke="currentColor" opacity=".34" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M25 8Q14 14 27 38L28 61Q50 67 47 51L39 36Q51 10 38 8Z" fill="#107678"/><path d="M83 8Q94 14 81 38L80 61Q58 67 61 51L69 36Q57 10 70 8Z" fill="#107678"/><circle cx="54" cy="31" r="11" fill="#ffc29f"/><text x="54" y="35" font-weight="700" font-size="12" fill="#192f3a" text-anchor="middle">K⁺</text></svg><span data-ko="TMEM175 열림">TMEM175 opens</span></div></div></div>
+              <figcaption><span data-ko="개념도">Schematic</span> · <span data-ko="성장인자 신호에 따라 채널이 열리는 과정">How growth factors open a channel</span></figcaption>
+            </figure>
+            <p data-ko="연구진은 AKT 단백질의 모양이 바뀌면서 TMEM175 채널이 열린다는 것을 밝혔습니다. 파킨슨병 발병 위험과 관련된 두 변이도 서로 달랐습니다. M393T에서는 전류가 작았고, Q65P에서는 영양분이 부족해도 전류가 더 오래 유지됐습니다.">The team found that AKT changes shape and opens TMEM175. Two variants linked to Parkinson’s disease risk behaved differently. M393T produced smaller currents, while Q65P helped the current persist during nutrient deprivation.</p>
+            <details>
+              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="그림 1b와 1c에서 같은 전압일 때의 전류를 비교해 보세요. 어떤 성장인자가 전류를 회복시켰나요? 그림 4에서는 두 변이에 따른 전류 차이를 볼 수 있습니다.">Compare the curves at the same voltage in Fig. 1b and 1c. Which growth factors brought the potassium current back? Fig. 4 shows how the variants changed that response.</p>
+              <p class="open-question" data-ko="전류가 오래 유지되면 신경세포가 스트레스를 견디는 데 어떤 도움이 될까요?">How might a longer-lasting current help a neuron withstand stress?</p>
+            </details>
+            <div class="story-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/33505021/" target="_blank" rel="noopener noreferrer">PubMed · 33505021<span aria-hidden="true"> ↗</span></a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+          <article class="story-page" id="story-unc" aria-labelledby="title-unc" hidden>
+            <p class="byline" lang="en">Wie et al. · Nature Communications · 2020</p>
+            <h3 id="title-unc" data-ko="세포 전체의 전류만으로 수상돌기의 변화를 알 수 있을까요?">Can a whole-cell recording miss a change in a dendrite?</h3>
+            <p data-ko="신경세포는 나뭇가지처럼 뻗은 수상돌기로 신호를 받습니다. 세포 전체의 전류를 측정하면 이온채널과 함께 작동하는 단백질이 어느 가지까지 도달했는지도 알 수 있을까요?">A neuron receives signals through branches called dendrites. The researchers asked whether measuring current across the whole cell could reveal where a channel’s partner protein had travelled.</p>
+            <figure>
+              <div role="img" aria-label="Full-length UNC80 appears in the cell body and dendrites. The shortened form remains in the cell body. Orange dots represent UNC80." data-ko-aria="주황색 점은 UNC80입니다. 온전한 UNC80은 세포체와 수상돌기에 분포하고, 일부가 잘린 형태는 세포체에 머무르는 개념도입니다."><div class="science-strip dendrites"><div><svg viewBox="0 0 167 77"><use href="#neuron-shape"/><use href="#soma-dots"/><g fill="#ed7949" stroke="white" stroke-width=".95"><circle cx="34" cy="38" r="3.5"/><circle cx="91" cy="27" r="3.5"/><circle cx="102" cy="38" r="3.5"/><circle cx="95" cy="12" r="3.5"/><circle cx="124" cy="24" r="3.5"/><circle cx="113" cy="50" r="3.5"/><circle cx="134" cy="39" r="3.5"/><circle cx="44" cy="18" r="3.5"/><circle cx="47" cy="56" r="3.5"/><circle cx="85" cy="62" r="3.5"/></g></svg><span data-ko="온전한 UNC80">Full-length UNC80</span></div><div><svg viewBox="0 0 167 77"><use href="#neuron-shape"/><use href="#soma-dots"/></svg><span data-ko="짧아진 UNC80">Shortened UNC80</span></div></div></div>
+              <figcaption><span data-ko="개념도">Schematic</span> · <span data-ko="주황색 점은 UNC80의 위치를 나타냅니다.">The orange dots show where UNC80 is found.</span></figcaption>
+            </figure>
+            <p data-ko="UNC80은 나트륨 누출 채널 NALCN의 작동을 돕습니다. UNC80의 끝부분이 잘려도 세포 전체에서 전류가 기록됐습니다. 그런데 사진을 보니 짧아진 UNC80은 수상돌기까지 도달하지 못했습니다.">UNC80 helps the sodium leak channel NALCN function. A shortened UNC80 still supported a whole-cell current, yet it failed to reach the dendrites. Imaging revealed a difference that the current recording alone could miss.</p>
+            <details>
+              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="그림 6의 전류 기록과 그림 7의 형광 사진을 함께 보세요. 둥근 세포체에서 멀리 뻗은 가느다란 가지에도 신호가 보이나요?">Read the current measurements in Fig. 6 alongside the fluorescence images in Fig. 7. Look for signal along the thin branches beyond the cell body.</p>
+              <p class="open-question" data-ko="가지 하나에서 일어난 변화를 확인하려면 다음에는 어디에서 측정해 보면 좋을까요?">Where would you measure next to learn what happens at a single branch?</p>
+            </details>
+            <div class="story-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/32620897/" target="_blank" rel="noopener noreferrer">PubMed · 32620897<span aria-hidden="true"> ↗</span></a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7335163/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+          <article class="story-page" id="story-cap" aria-labelledby="title-cap" hidden>
+            <p class="byline" lang="en">Seo et al. · Int. J. Mol. Sci. · 2026</p>
+            <h3 id="title-cap" data-ko="비슷한 결과 뒤에 서로 다른 신호가 숨어 있을까요?">Can similar responses hide different signals?</h3>
+            <p data-ko="연구진은 뼈를 만드는 세포의 특성을 지닌 MG63 세포에 세 가지 인산칼슘 소재를 적용했습니다. 높은 농도에서 세 소재 모두 두 가지 세포 활성 지표를 높였습니다. 세포 안에서 신호를 전달하는 AKT 단백질도 같은 반응을 보였을까요?">The team compared three calcium phosphate materials in MG63 cells, a model of bone-forming cells. At the higher dose tested, all three raised two common indicators of cell activity. Would the same be true for the protein AKT?</p>
+            <figure>
+              <div role="img" aria-label="Phosphorylated AKT compared with untreated controls. HA showed a decrease, beta-TCP showed no significant change, and OCP showed an increase." data-ko-aria="무처리 대조군 대비 인산화 AKT 신호. HA에서는 감소했고 β-TCP에서는 통계적으로 유의한 변화가 없었으며 OCP에서는 증가했습니다."><div class="science-strip materials"><div><b>HA</b><svg viewBox="0 0 64 36" fill="none" stroke="#0d797e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6V30M20 18L32 30L44 18"/></svg><span data-ko="감소">Lower</span></div><div><b>β-TCP</b><svg viewBox="0 0 64 36" fill="none" stroke="#466076" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18H45"/></svg><span data-ko="유의한 차이 없음">No significant change</span></div><div><b>OCP</b><svg viewBox="0 0 64 36" fill="none" stroke="#c6532c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 30V6M20 18L32 6L44 18"/></svg><span data-ko="증가">Higher</span></div></div></div>
+              <figcaption><span data-ko="개념도">Schematic</span> · <span data-ko="무처리 대조군 대비 인산화 AKT 신호">Phosphorylated AKT relative to untreated cells</span></figcaption>
+            </figure>
+            <p data-ko="무처리 대조군과 비교했을 때 인산화된 AKT 신호는 HA에서 감소하고 OCP에서 증가했습니다. β-TCP에서는 통계적으로 유의한 차이가 없었습니다. 처음 살펴본 MTT 환원과 ALP 활성만으로는 알기 어려운 차이입니다.">The amount of phosphorylated AKT fell with HA and rose with OCP. With β-TCP the difference from untreated cells was not statistically significant. The two initial tests, MTT reduction and ALP activity, had missed this distinction.</p>
+            <details>
+              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
+              <p data-ko="그림 6에서 인산화 AKT와 전체 AKT를 비교해 보세요. 전체 AKT는 세 소재 모두에서 감소했습니다. HA는 수산화인회석, β-TCP는 베타 인산삼칼슘, OCP는 인산팔칼슘입니다.">In Fig. 6, compare phosphorylated AKT with total AKT. Total AKT fell with all three materials. HA is hydroxyapatite, β-TCP is beta-tricalcium phosphate and OCP is octacalcium phosphate.</p>
+              <p class="open-question" data-ko="세 가지 소재의 차이를 보여 준다면 어떤 두 측정값을 나란히 제시하시겠어요?">Which two measurements would you put side by side to compare the materials?</p>
+            </details>
+            <div class="story-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/43176482/" target="_blank" rel="noopener noreferrer">PubMed · 43176482<span aria-hidden="true"> ↗</span></a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13859524/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="block cinema" id="inside-the-cell" aria-labelledby="cell-title">
     <div class="wrap">
@@ -219,6 +331,123 @@
     </div>
   </section>
 
+  <section class="block explorer" id="explore-ion-channels" aria-labelledby="channel-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="channel-title" data-ko="이온채널 체험">Explore Ion Channels</h2>
+        <button class="text-action" id="channel-reset" type="button"><span aria-hidden="true">↺</span><span data-ko="초기화">Reset</span></button>
+      </div>
+      <p class="channel-intro" data-ko="채널이 열려 있어도 전류가 0이 될까요? 이온을 고르고 막전압을 움직여 보세요.">Can an open channel carry zero net current? Pick an ion and change the membrane voltage.</p>
+      <div class="channel-console">
+        <div class="demo-controls">
+          <div class="ion-choices" role="group" aria-label="Ion in the model" data-ko-aria="모형에서 관찰할 이온">
+            <button type="button" data-ion="K" aria-pressed="true"><strong>K⁺</strong><span data-ko="칼륨">Potassium</span></button>
+            <button type="button" data-ion="Na" aria-pressed="false"><strong>Na⁺</strong><span data-ko="나트륨">Sodium</span></button>
+            <button type="button" data-ion="Ca" aria-pressed="false"><strong>Ca²⁺</strong><span data-ko="칼슘">Calcium</span></button>
+          </div>
+          <div class="voltage-control">
+            <div><label for="vm" data-ko="막전압">Membrane voltage</label><output id="vm-num" for="vm">−40 mV</output></div>
+            <input id="vm" type="range" min="-120" max="160" step="5" value="-40" aria-describedby="rev-text">
+            <div class="vm-limits" aria-hidden="true"><span>−120</span><span>+160 mV</span></div>
+          </div>
+          <div class="gate-control">
+            <span id="gate-name" data-ko="채널">Channel</span>
+            <button type="button" id="gate" role="switch" aria-labelledby="gate-name" aria-checked="true"><span id="gate-state">Open</span><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="sim-views">
+          <figure class="sim-membrane" data-direction="out" data-choice="K">
+            <figcaption><span data-ko="순전류">Net current</span><b id="amp">+0.80 pA</b></figcaption>
+            <svg viewBox="0 0 410 246" class="ion-membrane" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="bilayer" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#54c9b6"/><stop offset=".5" stop-color="#0c585f"/><stop offset="1" stop-color="#54c9b6"/></linearGradient>
+                <linearGradient id="pore-light" x1="0%" y1="0%" x2="95%" y2="45%"><stop stop-color="#ffdeb1"/><stop offset=".45" stop-color="#ffab7f"/><stop offset="1" stop-color="#e16d4e"/></linearGradient>
+                <pattern id="lipids" patternUnits="userSpaceOnUse" width="16" height="68" y="89">
+                  <path d="M6 9L4 20L7 31M11 9L10 19L13 30M6 59L4 48L7 37M11 59L10 49L13 38" stroke="#4aa7a0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                  <circle cx="8" cy="6.5" r="6" fill="#6abfb9"/><circle cx="8" cy="61.5" r="6" fill="#6abfb9"/>
+                </pattern>
+                <path id="channel-half" d="M135 69 Q119 75 131 104 L138 129 C132 146 121 180 148 183 C167 192 191 174 186 156 L179 131 Q175 117 185 99 C200 67 170 54 156 67Z"/>
+                <g id="channel-side">
+                  <use href="#channel-half" fill="url(#pore-light)" stroke="#fca982" stroke-width="1.6"/>
+                  <path d="M142 83Q166 117 142 163M160 78Q175 113 160 129Q151 159 165 169" stroke="#fff7dd" opacity=".52" stroke-width="5" stroke-linecap="round" fill="none"/>
+                </g>
+                <radialGradient id="ion-shine" cx="32%" cy="25%" r="73%"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                <g id="bead"><circle r="10.8" fill="currentColor"/><circle r="10.8" fill="url(#ion-shine)"/><path class="charge-one" stroke="#173438" d="M-4 0H4M0 -4V4" stroke-width="1.6" stroke-linecap="round"/><path class="charge-two" stroke="#173438" d="M-7 0H-1M-4 -3V3M1 0H7M4 -3V3" stroke-width="1.5" stroke-linecap="round"/></g>
+                <marker id="flow-tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#fefefe" stroke-width="1.2"/></marker>
+                <clipPath id="flow-path"><rect x="187" width="36" height="246"/></clipPath>
+              </defs>
+              <g fill="url(#bilayer)" opacity=".32"><rect x="0" y="89" width="145" height="68"/><rect x="265" y="89" width="145" height="68"/></g>
+              <path fill="url(#lipids)" d="M0 89h147v68H0ZM263 89h147v68H263Z"/>
+              <g class="pore-half"><use href="#channel-side"/></g>
+              <g transform="translate(410 0) scale(-1 1)"><g class="pore-half"><use href="#channel-side"/></g></g>
+              <path class="gate-plug" d="M173 116H237V132H173Z" fill="#ed9063"/>
+              <g opacity=".78">
+                <use href="#bead" x="69" y="60"/><use href="#bead" x="127" y="33"/><use href="#bead" x="300" y="61"/><use href="#bead" x="368" y="31"/>
+                <use href="#bead" x="48" y="186"/><use href="#bead" x="140" y="214"/><use href="#bead" x="298" y="190"/><use href="#bead" x="355" y="221"/>
+              </g>
+              <g clip-path="url(#flow-path)">
+                <g class="flow-beads">
+                  <use href="#bead" x="205" y="-123"/><use href="#bead" x="205" y="-41"/><use href="#bead" x="205" y="41"/><use href="#bead" x="205" y="123"/><use href="#bead" x="205" y="205"/><use href="#bead" x="205" y="287"/><use href="#bead" x="205" y="369"/>
+                </g>
+              </g>
+              <g class="at-rest"><use href="#bead" x="205" y="43"/><use href="#bead" x="205" y="203"/></g>
+              <path id="flow-arrow" d="M235 53V14" stroke="#fefefe" stroke-width="3.5" fill="none" marker-end="url(#flow-tip)" stroke-linecap="round"/>
+              <g fill="#def0f1" font-size="15" font-weight="500"><text x="14" y="24" data-ko="세포 밖">Outside</text><text x="14" y="228" data-ko="세포 안">Cytoplasm</text></g>
+            </svg>
+            <div class="flow-summary">
+              <span id="direction-label"></span>
+              <button type="button" aria-pressed="false" id="still-flow" data-ko="움직임 멈추기">Pause motion</button>
+            </div>
+          </figure>
+          <figure class="sim-plot">
+            <figcaption><span data-ko="전류–전압 관계">Current–voltage curve</span><span class="model-label" data-ko="교육용 모형">Teaching model</span></figcaption>
+            <svg class="iv-chart" id="iv-chart" viewBox="0 0 446 284" role="img" aria-labelledby="iv-title iv-desc">
+              <title id="iv-title" data-ko="모의 전류와 전압의 관계">Simulated current–voltage relation</title>
+              <desc id="iv-desc"></desc>
+              <g stroke="#d0dfe2" fill="none" stroke-dasharray="3 3"><path d="M52 29V229"/><path d="M104 29V229"/><path d="M156 29V229"/><path d="M208 29V229"/><path d="M260 29V229"/><path d="M312 29V229"/><path d="M364 29V229"/><path d="M416 29V229"/><path d="M52 209H416"/><path d="M52 169H416"/><path d="M52 129H416"/><path d="M52 89H416"/><path d="M52 49H416"/></g>
+              <path d="M52 29V229H416" fill="none" stroke="#8ca4ac"/>
+              <path d="M52 129H416M208 29V229" fill="none" stroke="#93aab1" stroke-width="1.4"/>
+              <g fill="#485f69" font-size="14" text-anchor="middle"><text x="52" y="250">−120</text><text x="104" y="250">−80</text><text x="156" y="250">−40</text><text x="208" y="250">0</text><text x="260" y="250">40</text><text x="312" y="250">80</text><text x="364" y="250">120</text><text x="416" y="250">160</text><text text-anchor="end" x="39" y="214">−4</text><text text-anchor="end" x="39" y="174">−2</text><text text-anchor="end" x="39" y="134">0</text><text text-anchor="end" x="39" y="94">2</text><text text-anchor="end" x="39" y="54">4</text>
+                <text text-anchor="start" x="14" y="16" font-size="15" data-ko="전류 (pA)">Current (pA)</text>
+                <text x="235" y="277" font-size="15" data-ko="막전압 (mV)">Membrane voltage (mV)</text>
+              </g>
+              <path id="iv-line" d="M52 145L416 33" stroke="#09777a" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <circle id="iv-zero" cx="104" cy="129" r="6" fill="white" stroke="#09777a" stroke-width="3"/>
+              <path id="iv-guide" stroke="#be5127" stroke-dasharray="4 4" stroke-width="1.4" fill="none"/>
+              <circle class="iv-pulse" r="13" fill="#ff946d" opacity=".32"/>
+              <circle class="iv-point" r="7" fill="#d75126" stroke="white" stroke-width="2.5"/>
+            </svg>
+            <div class="plot-key"><span id="rev-text"><i></i><span data-ko="역전전위">Reversal</span> <b id="rev-value">−80 mV</b></span><span><i></i><span data-ko="선택한 전압에서의 전류">Selected point</span></span></div>
+          </figure>
+        </div>
+        <div class="challenge">
+          <div>
+            <h3 id="challenge-title" data-ko="순전류가 0이 되는 전압을 찾아보세요.">Find the voltage where net current is zero.</h3>
+            <p id="explain-ion" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <button type="button" class="zero-voltage" data-ko="역전전위로 이동">Go to reversal</button>
+        </div>
+      </div>
+      <div class="explainers">
+        <details>
+          <summary><span data-ko="모형의 원리와 계산식">How the model works</span><i class="plus" aria-hidden="true"></i></summary>
+          <p data-ko="이 세포막 모형은 한 번에 한 종류의 양이온만 통과시킵니다. 점의 움직임은 이온의 순이동 방향을 나타냅니다. 역전전위에서는 양쪽으로 이동하는 양이 같아집니다. 점의 개수는 실제 농도와 무관합니다.">This simplified cell membrane lets a single kind of positive ion through at a time. The dots indicate net flow. At the reversal potential, ions travelling in opposite directions balance. The number of dots does not represent concentration.</p>
+          <p class="equation">I = g × (V<sub>m</sub> − E<sub>rev</sub>)</p>
+          <p data-ko="막전압은 세포 안쪽 전위에서 바깥쪽 전위를 뺀 값입니다. 모형에서 전도도는 열리면 20 pS, 닫히면 0입니다. 역전전위는 K⁺ −80 mV, Na⁺ +60 mV, Ca²⁺ +120 mV로 가정했습니다.">Voltage is measured inside relative to outside. The open channel has a fixed conductance of 20 pS. When closed, its conductance is zero. The example reversal potentials are −80 mV for K⁺, +60 mV for Na⁺ and +120 mV for Ca²⁺.</p>
+          <p id="calculation"></p>
+          <p data-ko="그래프는 예시 값으로 계산한 선형 모형입니다. 실제 채널의 성질은 전압과 이온 농도에 따라 달라질 수 있습니다.">The graph uses illustrative values and a straight-line approximation. Real channels can behave differently as voltage and ion concentrations change.</p>
+        </details>
+        <details>
+          <summary><span data-ko="실제 패치클램프 기록과 비교하기">Compare with patch-clamp recordings</span><i class="plus" aria-hidden="true"></i></summary>
+          <p data-ko="Wie 외 연구진의 2021년 Nature 논문에서 그림 1b와 1c를 열어 보세요. 두 곡선에서 같은 전압을 찾은 뒤 높이를 비교하세요. 성장인자를 주면 칼륨 전류에 어떤 변화가 나타날까요?">Open Fig. 1b–c of Wie et al. (Nature, 2021). Find the same voltage on two traces and compare their heights. What happens to the potassium current when neurons receive a growth factor?</p>
+          <p data-ko="논문은 리소좀 막 전체에서 전류를 기록했습니다. 위 체험은 세포막을 예로 들어 전류의 원리를 설명하며, 수치는 교육을 위해 설정했습니다.">The paper measured currents across whole lysosomal membranes. This interactive model illustrates the principle on a cell membrane. Its values are examples independent of the recordings.</p>
+          <div class="story-refs"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/" target="_blank" rel="noopener noreferrer"><span data-ko="논문에서 그림 1b–c 보기">Open paper · Fig. 1b–c</span><span aria-hidden="true"> ↗</span></a>
+            <a href="#research-stories" data-tm-story data-ko="TMEM175 연구 이야기">TMEM175 story</a></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="block highlights" id="publications" aria-labelledby="highlights-title">
     <div class="wrap">
       <div class="section-head">
@@ -294,7 +523,6 @@
     </div>
   </section>
 
-
   <section class="block students" id="students" aria-labelledby="students-title">
     <div class="wrap">
       <div class="section-head">
@@ -326,6 +554,7 @@
                 <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
                 <p data-ko="패치클램프로 기록한 전류 그래프를 읽고 전류의 크기를 비교하면서 이온채널의 기능을 해석합니다.">Read a patch-clamp trace, compare current amplitudes and connect electrical signals to channel function.</p>
               </div>
+              <a class="text-action" href="#explore-ion-channels"><span data-ko="이온채널 체험하기">Explore Ion Channels</span><span aria-hidden="true">↑</span></a>
               <button data-open="channels" aria-haspopup="dialog" class="text-action"><span data-ko="리소좀 이온채널 알아보기">Explore lysosomal channels</span><span aria-hidden="true">+</span></button>
             </article>
             <article id="illness" hidden>
@@ -335,6 +564,7 @@
                 <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
                 <p data-ko="논문을 그림별로 읽고 관찰된 사실과 해석을 구분하면서 다음에 확인할 질문을 정해 봅니다.">Read a paper figure by figure, distinguish observation from interpretation and propose a follow-up question.</p>
               </div>
+              <a class="text-action" href="#research-stories" data-tm-story><span data-ko="TMEM175 연구 이야기">TMEM175 story</span><span aria-hidden="true">↑</span></a>
               <button data-open="featured" aria-haspopup="dialog" class="text-action"><span data-ko="대표 논문 해설 보기">Read the study overview</span><span aria-hidden="true">+</span></button>
             </article>
           </div>

@@ -4,7 +4,7 @@
 
 [English](https://thewielab.github.io/?lang=en) · [한국어](https://thewielab.github.io/?lang=ko) · [Publications](https://thewielab.github.io/publications.html)
 
-[학생 안내](https://thewielab.github.io/?lang=ko#students) · [세포 속 관찰](https://thewielab.github.io/?lang=ko#inside-the-cell) · [연구실 생활](https://thewielab.github.io/?lang=ko#lab-life)
+[학생 안내](https://thewielab.github.io/?lang=ko#students) · [연구 이야기](https://thewielab.github.io/?lang=ko#research-stories) · [이온채널 체험](https://thewielab.github.io/?lang=ko#explore-ion-channels) · [세포 속 관찰](https://thewielab.github.io/?lang=ko#inside-the-cell) · [연구실 생활](https://thewielab.github.io/?lang=ko#lab-life)
 
 ## 업데이트할 때
 
@@ -15,6 +15,8 @@
 | 연구실 소개, 연구원과 동문, 위치 | `index.html` | `hero-copy`, `roster`, `contact-grid` |
 | 학생 관심 분야와 자주 묻는 질문 | `index.html`, `site.js` | `students`와 `updateDraft` |
 | 세포 사진, 동영상과 관찰 질문 | `assets`, `index.html` | `inside-the-cell` 안의 영상, 표지, 대체 텍스트, 해설 |
+| 연구 이야기 | `index.html` | `research-stories`에서 질문, 연구 결과, 논문 링크와 그림 번호를 함께 확인 |
+| 이온채널 체험 | `index.html`, `site.js` | `explore-ion-channels`의 화면과 `setupChannels`의 전류 계산 |
 | 논문 목록 | `papers.js` | `window.WIE_PAPERS` 배열 첫 항목 |
 | 대표 논문과 연구 요약 | `site.js` | `highlights` 안의 PMID와 영문·국문 설명 |
 | 연구 분야, 실험 방법, 교수 경력 | `site.js` | `topics`, `methods`, `career` |
@@ -31,6 +33,12 @@ HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연
 2. `papers.js`에서 첫 번째 중괄호 묶음을 쉼표까지 복사해 그 앞에 붙이고 논문 정보를 교체합니다. 제목에는 끝의 마침표를 생략합니다. 저자는 `Wie J, Kim S`처럼 쉼표와 공백으로 구분합니다. `details`는 `591(7850), 431–437` 또는 `27(23), 11046` 형식을 사용합니다. 정정 공지가 있는 논문은 `correction`에 별도 PMID를 기록합니다.
 3. 주제 코드는 `organelle`, `channels`, `neuro`, `materials`, `cancer` 중 하나입니다. 새 논문은 연도 선택 메뉴와 결과 수에 자동 반영됩니다. 논문 데이터는 사이트에 저장되므로 새 논문이 PubMed에서 자동으로 추가되지는 않습니다.
 4. 전체 논문 목록에서 추가한 PMID를 검색하여 제목과 링크를 확인합니다. 검색된 논문만 RIS 파일로 내보낼 수 있습니다. 대표 논문에도 넣으려면 `site.js`의 `highlights`에 같은 PMID와 두 언어의 설명을 추가합니다.
+
+### 연구 이야기와 이온채널 체험
+
+- 연구 이야기는 위진홍 교수와 공동 연구진의 연구를 바탕으로 작성했습니다. 리소좀 칼륨 채널은 [Wie 외, 2021](https://pubmed.ncbi.nlm.nih.gov/33505021/), 신경세포에서 UNC80의 위치는 [Wie 외, 2020](https://pubmed.ncbi.nlm.nih.gov/32620897/), 생체재료에 따른 세포 신호는 [Seo 외, 2026](https://pubmed.ncbi.nlm.nih.gov/43176482/)을 참조하세요.
+- 이온채널 체험은 세포막을 사이에 둔 단일 이온의 흐름을 보여 주는 교육용 선형 모형입니다. 전압은 세포 안쪽에서 바깥쪽 전위를 뺀 값이며, 양전하가 밖으로 나가면 전류가 양수입니다. 채널이 열리면 전류(pA)는 전도도(pS) × (막전압 − 역전전위)(mV) ÷ 1,000입니다. 닫히면 전류는 0입니다.
+- 전도도와 역전전위는 설명을 위해 선택한 예시 값입니다. 실제 리소좀 전류는 [논문 그림 1b–c](https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/)에서 확인할 수 있습니다.
 
 ## 자료 출처와 범위
 

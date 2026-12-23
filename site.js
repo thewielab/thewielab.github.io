@@ -44,7 +44,7 @@
       } catch {}
     }
     if (archive) renderArchive();
-    else { renderHighlights(); updateDraft(); updatePlayerLabels(); }
+    else { renderHighlights(); updateDraft(); updatePlayerLabels(); redrawChannels(); }
   }
   all('[data-lang]').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang,true)));
   function toggleMenu(open) {
@@ -398,6 +398,142 @@
     }));
     one('#copy-draft').addEventListener('click',e=>copyText(one('#subject').textContent+'\n\n'+one('#message').textContent,e.currentTarget));
   }
+
+  // The same section links are visible directly in the mobile menu.
+  const disclosureButtons = all('.section-toggle');
+  function closeSubmenus(except) {
+    for (const item of disclosureButtons) if (item !== except) item.setAttribute('aria-expanded','false');
+  }
+  disclosureButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      closeSubmenus(btn);
+      btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true'));
+    });
+    btn.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowDown') return;
+      event.preventDefault();
+      closeSubmenus(btn);
+      btn.setAttribute('aria-expanded','true');
+      one('a',btn.nextElementSibling).focus();
+    });
+  });
+  for (const event of ['click','focusin']) document.addEventListener(event,e=>{
+    if(e.target.closest('.nav-group') && (event==='focusin' || !e.target.closest('a'))) return;
+    closeSubmenus();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const open=disclosureButtons.find(b=>b.getAttribute('aria-expanded')==='true');
+    if(open){closeSubmenus();open.focus();}
+  });
+  window.matchMedia('(max-width:985px)').addEventListener('change',()=>closeSubmenus());
+
+  const storyBtns=all('[data-story]');
+  function chooseStory(key) {
+    for(const button of storyBtns){
+      const active=button.dataset.story===key;
+      button.setAttribute('aria-pressed',String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+    }
+  }
+  storyBtns.forEach(b=>b.addEventListener('click',()=>chooseStory(b.dataset.story)));
+  all('[data-tm-story]').forEach(a=>a.addEventListener('click',()=>chooseStory('tm')));
+
+  // Illustrative single-ion, ohmic conductance. All currents are computed, in pA.
+  function setupChannels(){
+    const scope=one('#explore-ion-channels');
+    const select=s=>one(s,scope);
+    const choices=all('[data-ion]',scope);
+    const ions={
+      K:{label:'K⁺',reversal:-80},
+      Na:{label:'Na⁺',reversal:60},
+      Ca:{label:'Ca²⁺',reversal:120}
+    };
+    const vm=select('#vm'), gate=select('#gate'), model=select('.sim-membrane');
+    const still=select('#still-flow');
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
+    let paused=reduced.matches, ion='K', open=true;
+    const signed=(v,places=0)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(places);
+    function draw(){
+      const v=Number(vm.value), {label,reversal}=ions[ion];
+      const g=open?20:0;
+      const currentAt=voltage=>g*(voltage-reversal)/1000;
+      const amp=currentAt(v), direction=!open?'closed':amp===0?'balanced':amp>0?'out':'in';
+      model.dataset.direction=direction;
+      model.dataset.choice=ion;
+      model.classList.toggle('stopped',paused);
+      model.style.setProperty('--flight',(2.15/(1+Math.abs(amp)*.95)).toFixed(2)+'s');
+      gate.setAttribute('aria-checked',String(open));
+      select('#gate-state').textContent=open?t('Open','열림'):t('Closed','닫힘');
+      still.setAttribute('aria-pressed',String(paused));
+      still.textContent=paused?t('Show motion','움직임 보기'):t('Pause motion','움직임 멈추기');
+      still.disabled=!open || !amp;
+      choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ion===ion)));
+      select('#vm-num').textContent=signed(v)+' mV';
+      vm.setAttribute('aria-valuetext',signed(v)+' mV');
+      vm.style.setProperty('--pct',100*(v-Number(vm.min))/(Number(vm.max)-Number(vm.min))+'%');
+      select('#rev-value').textContent=signed(reversal)+' mV';
+      select('#amp').textContent=signed(amp,2)+' pA';
+      const action={
+        closed:t('Channel closed','채널 닫힘'), balanced:t('No net flow','순이동 없음'),
+        out:t(label+' moves out',label+' 순이동 · 세포 밖으로'), in:t(label+' moves in',label+' 순이동 · 세포 안으로')
+      }[direction];
+      select('#direction-label').textContent=action;
+      select('#flow-arrow').setAttribute('d',amp>0?'M235 53V14':'M235 193V232');
+      const x=voltage=>52+(voltage+120)*1.3;
+      const y=i=>129-i*20;
+      select('#iv-line').setAttribute('d','M52 '+y(currentAt(-120))+' L416 '+y(currentAt(160)));
+      select('#iv-zero').setAttribute('cx',x(reversal));
+      select('#iv-zero').style.visibility=open?'visible':'hidden';
+      select('#iv-guide').setAttribute('d','M52 '+y(amp)+'H'+x(v)+'V229');
+      for(const el of all('.iv-point,.iv-pulse',scope)){
+        el.setAttribute('cx',x(v));
+        el.setAttribute('cy',y(amp));
+      }
+      select('#iv-desc').textContent=t('Simulated '+label+' current at '+signed(v)+' mV is '+signed(amp,2)+' pA. '+action+'.',
+        '모형에서 막전압 '+signed(v)+' mV일 때 '+label+' 전류는 '+signed(amp,2)+' pA입니다. '+action+'.');
+      const prompts={
+        balanced:t('You found the reversal potential.','역전전위를 찾았습니다.'),
+        closed:t('The gate is closed. What happens if you open it?', '채널을 다시 열면 어떻게 될까요?'),
+        out:t('Can you bring the current down to zero?', '어느 전압에서 순전류가 0이 될까요?'),
+        in:t('Can you bring the current up to zero?', '어느 전압에서 순전류가 0이 될까요?')
+      };
+      const hint={
+        closed:t('No ions cross through the closed channel, so the current stays at zero at every voltage.', '채널이 닫히면 이온이 통과하지 못해 전압을 바꿔도 전류가 0으로 유지됩니다.'),
+        balanced:t('The channel is open. At '+signed(reversal)+' mV, movement in each direction balances. Take one step to either side and watch the direction reverse.',
+          '채널은 열려 있습니다. '+signed(reversal)+' mV에서는 양쪽으로 이동하는 양이 같습니다. 전압을 양쪽으로 한 칸씩 바꿔 순이동 방향을 비교해 보세요.'),
+        out:t('The voltage is above the reversal potential. Lower it until the orange dot meets the zero-current line.', '막전압이 역전전위보다 높습니다. 주황색 점이 전류 0인 가로선에 닿을 때까지 전압을 낮춰 보세요.'),
+        in:t('The voltage is below the reversal potential. Raise it until the orange dot meets the zero-current line.', '막전압이 역전전위보다 낮습니다. 주황색 점이 전류 0인 가로선에 닿을 때까지 전압을 높여 보세요.')
+      };
+      select('#challenge-title').textContent=prompts[direction];
+      select('#explain-ion').textContent=hint[direction];
+      select('.zero-voltage').textContent=!open?t('Open channel','채널 열기'):!amp?t('Move 20 mV lower','20 mV 낮추기'):t('Go to reversal','역전전위로 이동');
+      select('#calculation').textContent=g+' pS × ('+signed(v)+' − ('+signed(reversal)+')) mV ÷ 1,000 = '+signed(amp,2)+' pA';
+    }
+    choices.forEach(b=>b.addEventListener('click',()=>{ion=b.dataset.ion;draw();}));
+    gate.addEventListener('click',()=>{open=!open;draw();});
+    vm.addEventListener('input',draw);
+    still.addEventListener('click',()=>{paused=!paused;draw();});
+    reduced.addEventListener('change',()=>{paused=reduced.matches;draw();});
+    select('.zero-voltage').addEventListener('click',()=>{
+      const reversal=ions[ion].reversal;
+      if(!open) open=true;
+      else if(Number(vm.value)===reversal) vm.value=String(reversal-20);
+      else vm.value=String(reversal);
+      draw();
+    });
+    select('#channel-reset').addEventListener('click',()=>{
+      ion='K'; open=true; vm.value='-40'; paused=reduced.matches; draw();
+    });
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        model.classList.toggle('offscreen',!entries[0].isIntersecting);
+      });
+      observer.observe(model);
+    }
+    return draw;
+  }
+  const redrawChannels=archive?null:setupChannels();
 
   let preferred;
   try { preferred = localStorage.getItem('wie-language'); } catch {}
