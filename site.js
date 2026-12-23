@@ -198,7 +198,7 @@
       markup = '<div class="modal-content no-art">'+heading(t('Jinhong Wie, Ph.D.','위진홍 교수'))+
         '<p>'+t('Jinhong Wie leads the Organelle Network Laboratory at The Catholic University of Korea. His research connects the electrical properties of lysosomal membranes with changes in cell function, particularly in neurodegenerative disease.','가톨릭대학교 의과대학 생리학교실에서 세포소기관 네트워크 연구실을 이끌고 있습니다. 리소좀 막의 전기적 특성과 세포 기능의 연관성에 관심을 두고, 특히 신경퇴행성 질환에서 나타나는 변화를 연구합니다.')+'</p>'+
         '<h3>'+t('Academic appointments & education','주요 경력과 학력')+'</h3><ul class="timeline">'+career.map(([year,en,ko])=>'<li><span>'+year+'</span>'+t(en,ko)+'</li>').join('')+'</ul>'+
-        '<div class="modal-links">'+outside('https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=63638&authorId=32422#!/list',t('BRIC interview (in Korean)','BRIC 한빛사 인터뷰'))+outside('https://pubmed.ncbi.nlm.nih.gov/?term=Wie%2C+Jinhong%5BFull+Author+Name%5D',t('Publications on PubMed','PubMed 저자 검색'))+'<a href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a></div></div>';
+        '<div class="modal-links">'+outside('https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=63638&authorId=32422#!/list',t('BRIC interview (in Korean)','BRIC 한빛사 인터뷰'))+outside('https://pubmed.ncbi.nlm.nih.gov/?term=%28Wie%2C+Jinhong%5BFAU%5D+OR+ORCID+0000-0002-1095-8867%5BAUID%5D%29+NOT+Published+Erratum%5BPT%5D',t('Publications on PubMed','PubMed 저자 검색'))+'<a href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a></div></div>';
     } else if (key==='map') {
       markup = '<div class="modal-content no-art">'+heading(t('Campus Map','교내 약도'))+'<p>'+t('Omnibus Park · 6F, Room 6109','옴니버스파크 의과대학 6층 6109호')+'</p><a href="assets/location0.webp" target="_blank" rel="noopener"><img class="map-art" src="assets/location0.webp" alt="'+t('Campus map with Omnibus Park marked in blue. Open full size.','옴니버스파크 위치를 표시한 캠퍼스 지도. 새 창에서 크게 보기.')+'"></a></div>';
     } else if (key==='gallery') {
@@ -234,7 +234,7 @@
     [32620897,'An UNC80 variant preserved whole-cell NALCN currents but disrupted localization to dendrites, revealing why the location of a channel matters for neuronal function.','UNC80 변이가 있는 경우 세포 전체에서 측정한 NALCN 전류는 유지되더라도 수상돌기에서의 분포가 달라질 수 있음을 확인했습니다.']
   ];
   const award = p => p.pmid === '37386829' ? '<div class="award">'+outside('https://www.koreaphysiology.org/index.php?gt=com/com01&bt=1&key=468&handler=read',t('2025 KJPP Best Paper Award · Review category','2025 KJPP 우수논문상 · 종설 부문'))+'</div>' : '';
-  const doiLink = p => outside('https://doi.org/'+p.doi,'DOI');
+  const doiLink = p => p.doi ? outside('https://doi.org/'+p.doi,'DOI') : '';
   function renderHighlights() {
     one('#selected-papers').innerHTML = highlights.map(([id,en,ko]) => {
       const p = byId(id);
@@ -272,20 +272,22 @@
       return words.every(term => haystack.includes(term));
     });
     const n=results.length;
-    one('#count').textContent=t(n+(n===1?' publication':' publications'),'논문 '+n+'편');
+    const month = window.WIE_PUBMED_MONTH;
+    const asOf = month ? ' · '+t('As of '+month.replace('-', '.'),month.replace('-', '.')+' 기준') : '';
+    one('#count').textContent=t(n+(n===1?' publication':' publications'),'논문 '+n+'편')+asOf;
     one('#empty').hidden=!!n;
     one('#export').disabled=!n;
     one('#records').innerHTML=results.map(p=>{
       const authors = esc(p.authors).replace(/\bWie J\b/g,'<strong>Wie J</strong>');
-      const correction=p.correction ? outside(pubmed(p.correction),t('Correction','정정 공지')):'';
       return '<article class="record"><div class="date">'+p.year+'</div><div><h3 lang="en">'+outside(pubmed(p.pmid),p.title)+'</h3>'+
-        '<p class="authors" lang="en">'+authors+'</p><p class="ref"><em lang="en">'+esc(p.journal)+'</em> · '+esc(p.details)+'</p>'+
-        '<div class="cite-links">'+outside(pubmed(p.pmid),'PMID '+p.pmid)+doiLink(p)+correction+
+        '<p class="authors" lang="en">'+authors+'</p><p class="ref"><em lang="en">'+esc(p.journal)+'</em>'+(p.details?' · '+esc(p.details):'')+'</p>'+
+        '<div class="cite-links">'+outside(pubmed(p.pmid),'PMID '+p.pmid)+doiLink(p)+
         '<button type="button" data-copy="'+p.pmid+'">'+t('Copy citation','인용 정보 복사')+'</button></div>'+award(p)+'</div></article>';
     }).join('');
   }
   function ris(p) {
-    const [,vol,issue,pages] = p.details.match(/^(\d+)(?:\(([^)]+)\))?, (.*)$/) || [];
+    const [,vol,issue,pages] = p.auto ? ['',p.volume,p.issue,p.pages] :
+      p.details.match(/^(\d+)(?:\(([^)]+)\))?(?:, (.*))?$/) || [];
     let [first,last]=(pages||'').split(/[–-]/);
     if (last && last.length<first.length) last=first.slice(0,first.length-last.length)+last;
     const authors=p.authors.split(', ').map(name=>{
@@ -293,7 +295,7 @@
       if(!match)return 'AU  - '+name+',';
       return 'AU  - '+match[1]+', '+match[2].split('').join('. ')+'.'+(match[3]?', '+match[3]:'');
     });
-    return ['TY  - JOUR','TI  - '+p.title,...authors,'JO  - '+p.journal,'PY  - '+p.year,vol&&'VL  - '+vol,issue&&'IS  - '+issue,first&&'SP  - '+first,last&&'EP  - '+last,'DO  - '+p.doi,'AN  - '+p.pmid,'DB  - PubMed','UR  - '+pubmed(p.pmid),'ER  - '].filter(Boolean).join('\r\n');
+    return ['TY  - JOUR','TI  - '+p.title,...authors,'JO  - '+p.journal,'PY  - '+p.year,vol&&'VL  - '+vol,issue&&'IS  - '+issue,first&&'SP  - '+first,last&&'EP  - '+last,p.doi&&'DO  - '+p.doi,'AN  - '+p.pmid,'DB  - PubMed','UR  - '+pubmed(p.pmid),'ER  - '].filter(Boolean).join('\r\n');
   }
   function exportRIS() {
     if (!results.length) return;
@@ -326,6 +328,8 @@
     feedback.restoreTimer=setTimeout(()=>{feedback.textContent=isEmail?'':el.id==='copy-draft'?t('Copy draft','예시 복사'):t('Copy citation','인용 정보 복사');},1900);
   }
   if (archive) {
+    const other=one('#topic option[value="other"]');
+    if (other && !papers.some(p=>p.topic==='other')) other.remove();
     const years=[...new Set(papers.map(x=>x.year))].sort((a,b)=>b-a);
     for(const y of years) one('#year').append(new Option(y,y));
     one('#filters').addEventListener('submit',e=>e.preventDefault());
@@ -337,7 +341,9 @@
       const btn=e.target.closest('[data-copy]');
       if (!btn) return;
       const p=byId(btn.dataset.copy);
-      copyText(p.authors+'. '+p.title+'. '+p.journal+'. '+p.year+';'+p.details.replace(', ',':')+'. doi: '+p.doi+'. PMID: '+p.pmid+'.',btn);
+      const details=p.details?';'+p.details.replace(', ',':'):'';
+      const doi=p.doi?' doi: '+p.doi+'.':'';
+      copyText(p.authors+'. '+p.title+'. '+p.journal+'. '+p.year+details+'.'+doi+' PMID: '+p.pmid+'.',btn);
     });
   } else if (one('#copy-email')) {
     one('#copy-email').addEventListener('click',e=>copyText(one('.email a').textContent,e.currentTarget,true));

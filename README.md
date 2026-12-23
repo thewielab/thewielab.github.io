@@ -29,7 +29,7 @@
 | 세포 사진, 동영상과 관찰 질문 | `assets`, `virtual-lab.html` | `inside-the-cell` 안의 영상, 표지, 대체 텍스트, 해설 |
 | 연구 이야기 | `research.html` | `research-stories`에서 질문, 연구 결과, 논문 링크와 그림 번호를 함께 확인 |
 | 이온채널 체험 | `virtual-lab.html`, `site.js` | `explore-ion-channels`의 화면과 `setupChannels`의 전류 계산 |
-| 논문 목록 | `papers.js` | `window.WIE_PAPERS` 배열 첫 항목 |
+| 논문 목록 | `papers.js` | PubMed 자동 갱신, 주제는 각 논문의 `topic`에서 변경 |
 | 대표 논문과 연구 요약 | `site.js` | `highlights` 안의 PMID와 영문·국문 설명 |
 | 연구 분야, 실험 방법, 교수 경력 | `site.js` | `topics`, `methods`, `career` |
 | 검색용 별칭 | `site.js` | `keywords`의 PMID별 키워드 |
@@ -40,12 +40,22 @@
 
 HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연구 설명을 비롯한 자바스크립트 문구는 영문, 국문 순서입니다. 한글은 페이지에서 쓰는 글자 위주로 경량화했습니다. 새로 추가한 글자가 포함되지 않으면 기기의 기본 한글 글꼴이 표시됩니다.
 
-### 논문 추가
+### PubMed 논문 자동 갱신
 
-1. [PubMed 저자 검색](https://pubmed.ncbi.nlm.nih.gov/?term=Wie%2C+Jinhong%5BFull+Author+Name%5D)으로 해당 논문의 저자, 제목, 연도, 권·호, 페이지 또는 논문번호, DOI, PMID를 확인합니다.
-2. `papers.js`에서 첫 번째 중괄호 묶음을 쉼표까지 복사해 그 앞에 붙이고 논문 정보를 교체합니다. 제목에는 끝의 마침표를 생략합니다. 저자는 `Wie J, Kim S`처럼 쉼표와 공백으로 구분합니다. `details`는 `591(7850), 431–437` 또는 `27(23), 11046` 형식을 사용합니다. 정정 공지가 있는 논문은 `correction`에 별도 PMID를 기록합니다.
-3. 주제 코드는 `organelle`, `channels`, `neuro`, `materials`, `cancer` 중 하나입니다. 새 논문은 연도 선택 메뉴와 결과 수에 자동 반영됩니다. 논문 데이터는 사이트에 저장되므로 새 논문이 PubMed에서 자동으로 추가되지는 않습니다.
-4. 전체 논문 목록에서 추가한 PMID를 검색하여 제목과 링크를 확인합니다. 검색된 논문만 RIS 파일로 내보낼 수 있습니다. 대표 논문에도 넣으려면 `site.js`의 `highlights`에 같은 PMID와 두 언어의 설명을 추가합니다.
+[전체 논문 목록](https://thewielab.github.io/publications.html?lang=ko)은 매일 한국시간 오전 7시 17분에 [GitHub Actions](https://github.com/thewielab/thewielab.github.io/actions/workflows/pubmed.yml)에서 갱신합니다. 실행 시각은 GitHub 처리 상황에 따라 달라질 수 있습니다. 즉시 갱신하려면 **Run workflow**에서 `main`을 선택해 실행하세요. 실행 기록에서 추가·변경된 PMID와 오류를 확인할 수 있습니다.
+
+- [PubMed 저자 검색](https://pubmed.ncbi.nlm.nih.gov/?term=%28Wie%2C+Jinhong%5BFAU%5D+OR+ORCID+0000-0002-1095-8867%5BAUID%5D%29+NOT+Published+Erratum%5BPT%5D)에 사용한 위진홍 교수의 영문 성명과 ORCID를 기준으로 NCBI ESearch와 EFetch에서 서지정보를 가져옵니다. 저자 이니셜만으로는 새 논문을 추가하지 않습니다.
+- `Published Erratum`, `ErratumFor`, 정정문 제목 등을 확인해 정정 공지를 제외합니다. 정정 공지가 연결된 원논문은 유지합니다. PMID와 DOI로 중복을 확인합니다.
+- 검토를 마친 기존 서지정보와 주제는 유지합니다. 새 논문은 제목에 따라 주제를 배정하고, 이후 권·호, 쪽수, DOI가 확정되면 갱신합니다. 주제 코드는 `organelle`, `channels`, `neuro`, `materials`, `cancer`, `other` 중 하나입니다. `papers.js`에서 `topic`을 바꾸면 이후에도 그 분류를 사용합니다.
+- 논문 정보가 바뀌거나 새 달에 처음 조회에 성공하면 `papers.js`에 저장하고 GitHub Pages에 게시합니다. 목록의 기준 월은 한국시간입니다. PubMed 요청이 실패하거나 결과가 불완전하면 이전 목록이 계속 표시됩니다. 홈페이지 방문자가 PubMed에 직접 접속할 필요는 없습니다.
+- 첫 화면에서 소개하는 논문은 `index.html`의 `featured-paper`와 주변 링크에서 변경합니다. 논문 페이지의 대표 논문과 두 언어의 연구 요약은 `site.js`의 `highlights`에서 직접 선택합니다. 전체 목록의 검색, 연도 필터와 RIS 내보내기는 새 논문에도 적용됩니다.
+
+로컬에서 Python 3.10 이상으로 저장소의 최상위 폴더에서 실행할 수 있습니다. 첫 명령은 오프라인 테스트이며 두 번째 명령은 파일을 바꾸지 않고 실제 PubMed 결과를 대조합니다.
+
+```sh
+python3 -m unittest discover -s .github -v
+python3 .github/sync_pubmed.py --dry-run
+```
 
 ### 연구 이야기와 이온채널 체험
 
@@ -63,7 +73,7 @@ HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연
 ## 자료 출처와 범위
 
 - 연구실 명칭, 연구 방향, 사진과 소속은 [기존 홈페이지](https://sites.google.com/view/wielab/), [연구 분야](https://sites.google.com/view/wielab/research), [교수 소개](https://sites.google.com/view/wielab/professor), [구성원](https://sites.google.com/view/wielab/members), [오시는 길](https://sites.google.com/view/wielab/location)에서 확인했습니다.
-- [기존 논문 목록](https://sites.google.com/view/wielab/publications)과 대조한 PubMed 등재 논문을 수록했습니다. 연구실 개설 전 위진홍 교수의 연구와 공동 연구도 포함합니다. 2026년 12월 22일 기준 24편이며, 정정문 2건은 원 논문 옆에 연결했습니다. 다른 분야의 논문은 기존 목록에서 볼 수 있습니다.
+- [기존 논문 목록](https://sites.google.com/view/wielab/publications)과 대조한 PubMed 등재 논문을 수록했습니다. 연구실 개설 전 위진홍 교수의 연구와 공동 연구도 포함합니다. 자동 갱신 도입 시점에 확인한 24편을 기준으로 새 논문을 추가합니다. 다른 분야의 논문은 기존 목록에서 볼 수 있습니다.
 - 2025년 대한생리학회 [KJPP 우수논문상 종설 부문](https://www.koreaphysiology.org/index.php?gt=com/com01&bt=1&key=468&handler=read)을 해당 논문에 연결했습니다.
 - 배경 문헌은 각 설명에서 연구실의 논문과 구분했습니다. 외부 연구진의 논문은 PMID 27213518, 30540949, 32703809, 24923787입니다.
 - 세포 속 관찰은 The Wie Lab의 현미경 사진과 영상입니다. HT와 Mito-BFP는 같은 시야입니다. 두 영상을 순서대로 한 프레임씩 짝지어 나란히 배치했습니다. ER은 별도 시야입니다. 웹용 영상은 해상도와 압축 형식을 조정했고 원래 재생 길이와 프레임 수를 유지했습니다.
