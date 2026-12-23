@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | The Wie Lab · The Catholic University of Korea</title>
-<meta name="description" content="Explore the Wie Lab’s research on lysosomal ion channels, including TRPMLs, TPCs and TMEM175, and how organelle communication shapes cellular responses to stress and disease.">
+<meta name="description" content="Explore the Wie Lab’s research on lysosomal ion channels, including TRPML, TPC and TMEM175, and how organelle communication shapes cellular responses to stress and disease.">
 <meta name="theme-color" content="#225dcc">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research | The Wie Lab">
-<meta property="og:description" content="Explore the Wie Lab’s research on lysosomal ion channels, including TRPMLs, TPCs and TMEM175, and how organelle communication shapes cellular responses to stress and disease.">
-<meta property="og:image" content="https://thewielab.github.io/assets/lysosome.webp">
-<meta property="og:image:alt" content="An illustration of a lysosome beside the endoplasmic reticulum">
+<meta property="og:description" content="Explore the Wie Lab’s research on lysosomal ion channels, including TRPML, TPC and TMEM175, and how organelle communication shapes cellular responses to stress and disease.">
+<meta property="og:image" content="https://thewielab.github.io/assets/lysosomal-channels.webp">
+<meta property="og:image:alt" content="A lysosome and its ion channels, with the endoplasmic reticulum and a mitochondrion">
 <meta property="og:url" content="https://thewielab.github.io/research.html">
 <link rel="canonical" href="https://thewielab.github.io/research.html">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/reader.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/lysosomal-channels.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="explore.css?v=1">
-<link rel="stylesheet" href="layout.css?v=3">
+<link rel="stylesheet" href="layout.css?v=4">
 <script src="papers.js" defer></script>
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=7" defer></script>
 </head>
 <body class="page-research" data-ko-title="연구">
 <a href="#main" class="skip" data-ko="본문으로 건너뛰기">Skip to content</a>
@@ -73,196 +74,34 @@
         </div>
       </div>
       <figure class="vision-figure">
-        <div class="vision-diagram" role="img" aria-label="The lysosomal membrane contains TPC2, TMEM175 and TRPML1. Calcium leaves through TRPML1 near a mitochondrion. The ER, lysosome and mitochondrion remain separate." data-ko-aria="소포체와 미토콘드리아 사이의 리소좀 막에 TPC2, TMEM175, TRPML1이 있습니다. TRPML1을 통해 칼슘이 미토콘드리아 근처로 방출됩니다. 세 소기관의 막은 서로 분리되어 있습니다.">
-          <svg class="organelle-plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 554" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="er-outer" x1="0" y1="0" x2="0.75" y2="1">
-      <stop stop-color="#36a6a0"/><stop offset=".58" stop-color="#118b92"/><stop offset="1" stop-color="#075075"/>
-    </linearGradient>
-    <linearGradient id="er-lumen" x1=".12" y1="0" x2=".82" y2="1">
-      <stop stop-color="#effffa"/><stop offset=".46" stop-color="#a4eee3"/><stop offset="1" stop-color="#50bfcb"/>
-    </linearGradient>
-    <radialGradient id="lys-lumen" cx=".36" cy=".32" r=".7">
-      <stop stop-color="#fff6d1"/><stop offset=".55" stop-color="#ffe1ae"/><stop offset=".88" stop-color="#ffbc84"/><stop offset="1" stop-color="#ee885e"/>
-    </radialGradient>
-    <linearGradient id="lys-membrane" x1=".3" y1="0" x2=".71" y2=".93">
-      <stop stop-color="#db7235"/><stop offset=".6" stop-color="#c6562d"/><stop offset="1" stop-color="#9b3523"/>
-    </linearGradient>
-    <linearGradient id="mito-outer" x1=".42" y1="0" x2=".55" y2="1">
-      <stop stop-color="#77b9ed"/><stop offset=".52" stop-color="#2d6ec2"/><stop offset="1" stop-color="#193f91"/>
-    </linearGradient>
-    <radialGradient id="mito-matrix" cx=".48" cy=".26" r=".8">
-      <stop stop-color="#ddf6ff"/><stop offset=".68" stop-color="#8dc5ff"/><stop offset="1" stop-color="#578ee0"/>
-    </radialGradient>
-    <linearGradient id="ml-gate" x1="0" y1=".9" x2=".5" y2=".1">
-      <stop stop-color="#8e1943"/><stop offset=".58" stop-color="#dc4360"/><stop offset="1" stop-color="#ff99a0"/>
-    </linearGradient>
-    <linearGradient id="tm-gate" x1=".1" y1="1" x2=".62" y2="0">
-      <stop stop-color="#362383"/><stop offset=".58" stop-color="#6d55c8"/><stop offset="1" stop-color="#bda5f3"/>
-    </linearGradient>
-    <linearGradient id="tp-gate" x1=".15" y1="0" x2=".66" y2="1">
-      <stop stop-color="#95d9fd"/><stop offset=".48" stop-color="#227eaf"/><stop offset="1" stop-color="#123c79"/>
-    </linearGradient>
-    <path id="er-mesh" d="M33 225C43 173 66 142 108 133S165 119 188 135C198 143 195 154 185 157C161 161 143 151 123 164C94 184 70 174 58 214S60 272 52 304C46 329 64 355 93 352C111 350 134 336 154 348S169 380 194 384M120 132C96 122 108 104 137 99L183 92M119 163C113 140 130 134 149 131M54 227C89 225 98 199 121 198S179 215 184 190Q186 167 175 158M156 200C171 232 191 237 203 214M91 214Q93 247 71 255L56 260M151 200C132 222 130 241 157 247C171 249 188 248 195 265Q202 286 222 286M57 299C76 299 83 280 104 276C127 271 139 294 155 277C165 266 159 251 157 247M100 277C113 250 121 247 144 241M131 284C132 311 95 293 93 321L93 352M56 336Q76 311 94 321M156 278C182 285 173 313 153 316S113 318 118 345M157 315C184 325 204 296 224 322L241 343M203 313Q187 330 199 359L214 374M174 306L201 275"/>
-    <path id="er-tip" d="M31 226C38 208 44 203 59 206M31 226C21 257 43 265 53 274M137 99Q159 99 166 123M193 137Q212 146 202 171L185 190"/>
-    <g id="rib">
-      <ellipse rx="4.2" ry="3.45" fill="#255880"/><ellipse cx="-.8" cy="-1.8" rx="3.2" ry="2.4" fill="#588aa7"/>
-    </g>
-    <g id="lys-ves">
-      <circle r="14" fill="#f5aa65" stroke="#d5783e" stroke-width="1.8"/>
-      <circle r="10.7" fill="#ffdc9e" stroke="#fff1c5" stroke-width="2.2"/>
-      <path d="M-6 3Q-3 -5 2 0T6 -5" stroke="#ea9353" stroke-width="2.4"/>
-    </g>
-    <path id="hydrolase" d="M1 -8C6 -10 10 -5 9 -1L4 -3L2 0L7 4C6 9 -2 10 -4 6C-11 6 -12 -4 -6 -5C-5 -9 -2 -10 1 -8Z" fill="#eb8860" stroke="#c96843" stroke-width="1.25"/>
-    <path id="ml-side" d="M-4 -5C-5 1 -7 7 -3 13C0 21 -7 25 -13 23C-22 20 -15 12 -20 8C-26 3 -21 -3 -20 -9C-25 -15 -32 -16 -30 -24C-29 -30 -24 -32 -18 -30L-8 -26C-3 -25 -1 -20 -4 -15Z" fill="url(#ml-gate)" stroke="#84254f" stroke-width="2.4"/>
-    <path id="tm-side" d="M-18 -19Q-10 -26 -6 -17L-5 -9Q-2 0 -7 7L-6 19Q-9 26 -16 22Q-26 21 -23 13L-19 2C-21 -5 -24 -11 -18 -19Z" fill="url(#tm-gate)" stroke="#382380" stroke-width="2.4"/>
-    <path id="tpc-side" d="M-20 22C-31 19 -31 9 -22 6L-24 -7Q-28 -15 -19 -18Q-14 -25 -7 -20L-5 -9Q-2 -1 -6 6L-8 18Q-11 28 -20 22Z" fill="url(#tp-gate)" stroke="#164572" stroke-width="2.35"/>
-    <g id="calcium">
-      <circle r="5.7" fill="#d92450" stroke="#fff" stroke-width="1.85"/><circle cx="-1.1" cy="-1.4" r="1.6" fill="#ff9fae"/>
-    </g>
-    <g id="potassium">
-      <circle r="5.7" fill="#6440c9" stroke="#fff" stroke-width="1.85"/><circle cx="-1.1" cy="-1.4" r="1.6" fill="#d8bbff"/>
-    </g>
-  </defs>
-  <!-- One connected ER lumen, with ribosomes on the cytosolic face. -->
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#15587a" stroke-width="23"><use href="#er-mesh"/><use href="#er-tip"/></g>
-    <g stroke="url(#er-outer)" stroke-width="20"><use href="#er-mesh"/><use href="#er-tip"/></g>
-    <g stroke="url(#er-lumen)" stroke-width="13"><use href="#er-mesh"/><use href="#er-tip"/></g>
-    <g stroke="#f6fffb" stroke-opacity=".54" stroke-width="4" transform="translate(-1 -2)"><use href="#er-mesh"/><use href="#er-tip"/></g>
-    <use href="#rib" x="19" y="217"/><use href="#rib" x="24" y="201"/><use href="#rib" x="31" y="185"/><use href="#rib" x="38" y="170"/><use href="#rib" x="48" y="155"/><use href="#rib" x="61" y="142"/><use href="#rib" x="75" y="132"/><use href="#rib" x="89" y="125"/>
-    <use href="#rib" x="115" y="91"/><use href="#rib" x="132" y="84"/><use href="#rib" x="150" y="82"/><use href="#rib" x="167" y="79"/><use href="#rib" x="185" y="77"/>
-    <use href="#rib" x="38" y="292"/><use href="#rib" x="36" y="308"/><use href="#rib" x="37" y="324"/><use href="#rib" x="43" y="340"/><use href="#rib" x="54" y="353"/><use href="#rib" x="69" y="362"/><use href="#rib" x="85" y="367"/><use href="#rib" x="101" y="366"/>
-  </g>
-  <!-- Single lysosomal lipid bilayer, two leaflets and variable luminal contents. -->
-  <g transform="translate(360 208)">
-    <circle r="131" fill="url(#lys-lumen)" stroke="url(#lys-membrane)" stroke-width="3"/>
-    <circle r="125" stroke="#d96938" stroke-width="11"/>
-    <circle r="125" stroke="#ffd39f" stroke-width="7.5" stroke-dasharray=".8 2.6" stroke-linecap="butt"/>
-    <circle r="128.3" stroke="#ffe5ad" stroke-width="4.7" stroke-dasharray=".3 6" stroke-linecap="round"/>
-    <circle r="121.8" stroke="#ffe5ad" stroke-width="4.7" stroke-dasharray=".3 6" stroke-linecap="round"/>
-    <circle r="118.5" stroke="#c86332" stroke-width="1.4"/>
-    <use href="#lys-ves" transform="translate(-66 -42) scale(1.24)"/>
-    <use href="#lys-ves" transform="translate(-34 68) scale(.86)"/>
-    <use href="#lys-ves" transform="translate(72 39) scale(1.14)"/>
-    <use href="#lys-ves" transform="translate(25 -74) scale(.74)"/>
-    <use href="#hydrolase" transform="translate(-13 -52) rotate(-57)"/>
-    <use href="#hydrolase" transform="translate(36 -36) rotate(41) scale(.7)"/>
-    <use href="#hydrolase" transform="translate(-79 45) rotate(91) scale(.84)"/>
-    <use href="#hydrolase" transform="translate(92 -7) rotate(176)"/>
-    <use href="#hydrolase" transform="translate(8 81) rotate(25) scale(1.06)"/>
-    <g stroke="#d7733f" stroke-width="3.4" stroke-linecap="round" opacity=".78">
-      <path d="M-26 -91C-7 -114 -13 -73 3 -89M-96 -16Q-92 -23 -90 -14T-80 -10M-47 34Q-38 48 -34 36T-20 39M-7 47Q-3 40 5 46M60 -60Q48 -71 53 -78"/>
-    </g>
-    <g fill="#bc693f" opacity=".55">
-      <circle cx="-84" cy="-72" r="2.7"/><circle cx="-86" cy="-64" r="2.7"/><circle cx="-76" cy="-71" r="2"/>
-      <circle cx="-49" cy="-86" r="3.5"/><circle cx="11" cy="-52" r="2.4"/><circle cx="5" cy="-46" r="1.8"/>
-      <circle cx="58" cy="-24" r="3"/><circle cx="72" cy="-20" r="2"/><circle cx="-56" cy="78" r="3"/>
-      <circle cx="-59" cy="70" r="2"/><circle cx="95" cy="18" r="2.5"/><circle cx="-7" cy="98" r="3"/>
-      <circle cx="60" cy="68" r="2"/><circle cx="-11" cy="65" r="2"/><circle cx="-15" cy="71" r="3"/>
-    </g>
-    <g fill="#fff6da">
-      <circle cx="-40" cy="-68" r="4"/><circle cx="9" cy="-97" r="3"/><circle cx="-68" cy="24" r="4"/>
-      <circle cx="-98" cy="12" r="2.5"/><circle cx="36" cy="-57" r="4"/><circle cx="80" cy="68" r="3"/><circle cx="43" cy="36" r="3"/>
-    </g>
-  </g>
-  <!-- A continuous inner membrane folds into the matrix. The outer membrane is separate. -->
-  <g transform="translate(527 409) rotate(-24)">
-    <path d="M-188 -9C-186 -60 -135 -76 -81 -72C-24 -67 7 -75 59 -85C143 -101 197 -65 193 -6C190 41 156 62 106 70C53 79 26 64 -26 68C-97 75 -194 79 -188 -9Z" fill="url(#mito-outer)" stroke="#173a7f" stroke-width="4"/>
-    <path d="M-183 -8C-180 -57 -132 -69 -81 -66C-24 -61 8 -70 60 -79C139 -94 190 -62 187 -6C184 36 151 57 106 64C52 74 26 58 -26 62C-97 69 -188 73 -183 -8Z" fill="#e7f8ff" stroke="#c5e5ff" stroke-width="3"/>
-    <path id="cristae" fill="url(#mito-matrix)" stroke="#225d9e" stroke-width="4.6" d="M-174 -8
-      C-172 -39 -149 -52 -130 -53
-      Q-122 -54 -125 -45
-      C-127 -37 -143 -21 -142 6
-      C-141 24 -126 24 -126 6
-      C-126 -20 -110 -27 -113 -46
-      Q-114 -55 -105 -55L-68 -55
-      Q-61 -55 -63 -47
-      C-67 -30 -81 -26 -80 8
-      C-79 27 -64 27 -64 8
-      C-65 -16 -49 -22 -51 -46
-      Q-52 -54 -43 -54L-9 -55
-      Q-1 -55 -3 -47
-      C-6 -34 -18 -25 -18 5
-      C-18 25 -2 25 -2 5
-      C-3 -16 10 -25 9 -48
-      Q9 -56 17 -58L52 -64
-      Q60 -65 58 -57
-      C53 -38 43 -31 44 4
-      C44 24 60 24 60 4
-      C59 -23 73 -36 70 -58
-      Q69 -66 77 -68Q95 -72 112 -69
-      Q119 -68 117 -59
-      C114 -41 104 -30 105 3
-      C105 21 121 21 121 3
-      C120 -23 132 -35 129 -56
-      Q128 -64 136 -61
-      C169 -52 185 -16 170 14
-      Q164 29 150 36Q140 41 143 30
-      C146 17 158 9 155 -15C152 -32 139 -30 140 -13
-      C141 7 127 21 130 37Q131 46 123 48L92 54
-      Q82 55 84 46C89 30 96 17 91 -8
-      C87 -25 73 -20 76 -3C80 17 69 27 72 46
-      Q73 55 65 54L31 52
-      Q22 52 24 44C26 28 36 13 30 -9
-      C26 -26 13 -21 15 -4C19 15 8 28 11 43
-      Q13 52 4 51L-31 51
-      Q-40 51 -38 43C-35 26 -25 12 -31 -10
-      C-36 -27 -49 -21 -46 -4C-42 16 -53 26 -50 43
-      Q-49 52 -57 53L-93 54
-      Q-102 54 -100 46C-96 31 -86 15 -93 -6
-      C-98 -22 -111 -16 -108 0C-104 18 -115 30 -112 45
-      Q-111 53 -121 51C-154 45 -177 28 -174 -8Z"/>
-    <g fill="#3269aa" opacity=".64">
-      <circle cx="-154" cy="-12" r="3"/><circle cx="-159" cy="0" r="2"/><circle cx="-151" cy="-2" r="2.4"/>
-      <circle cx="-81" cy="42" r="2.5"/><circle cx="-89" cy="38" r="2"/>
-      <circle cx="-32" cy="-37" r="3"/><circle cx="-39" cy="-41" r="2"/>
-      <circle cx="51" cy="39" r="2.7"/><circle cx="44" cy="41" r="2"/><circle cx="33" cy="-44" r="2.5"/>
-      <circle cx="104" cy="34" r="3"/><circle cx="112" cy="37" r="2.1"/><circle cx="99" cy="-49" r="3"/>
-    </g>
-  </g>
-  <!-- The proteins are schematic cross-sections. Only the selected ion signals are illustrated. -->
-  <g transform="translate(326 87) rotate(-16)">
-    <path d="M-10 -18H10V20H-10Z" fill="#fff"/>
-    <use href="#tpc-side"/><use href="#tpc-side" transform="scale(-1 1)"/>
-    <path d="M-20 -10L-16 7M-10 -13L-11 10M20 -10L16 7M10 -13L11 10" stroke="#a1e5f6" opacity=".8" stroke-width="3.5"/>
-  </g>
-  <g transform="translate(466 141) rotate(58)">
-    <path d="M-10 -17H10V17H-10Z" fill="#fff"/>
-    <use href="#tm-side"/><use href="#tm-side" transform="scale(-1 1)"/>
-    <path d="M-14 -14L-12 1L-15 16M14 -14L12 1L15 16" stroke="#d2c3ff" stroke-width="4" opacity=".8"/>
-  </g>
-  <g transform="translate(411 322) rotate(-24)">
-    <path d="M-9 -24H9V18H-9Z" fill="#fff"/>
-    <use href="#ml-side"/><use href="#ml-side" transform="scale(-1 1)"/>
-    <path d="M-14 -16L-10 -5L-13 10M14 -16L10 -5L13 10M-22 -22L-16 -21M22 -22L16 -21" stroke="#ffb1ae" stroke-width="3.6" opacity=".8"/>
-  </g>
-  <use href="#potassium" x="425" y="151"/><use href="#potassium" x="437" y="161"/>
-  <use href="#potassium" x="467" y="141"/><use href="#potassium" x="496" y="122"/><use href="#potassium" x="511" y="132"/>
-  <use href="#calcium" x="374" y="240"/><use href="#calcium" x="399" y="262"/><use href="#calcium" x="392" y="279"/>
-  <use href="#calcium" x="404" y="306"/><use href="#calcium" x="413" y="326"/><use href="#calcium" x="424" y="347"/>
-  <use href="#calcium" x="409" y="353"/>
-  <path d="M433 338L441 356L433 353L443 361L444 348L441 356" stroke="#bd1a4c" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <!-- Fine leaders terminate on the depicted structure. -->
-  <g stroke="#405d7e" stroke-width="1.8" stroke-linejoin="round">
-    <path d="M21 63H75L112 110M315 45L306 75M482 150L508 150L564 81H705M431 316L525 251H677M265 300L295 382H347M570 452L616 497H718"/>
-    <g fill="#204e74" stroke="#fff" stroke-width="2.3">
-      <circle cx="112" cy="110" r="5.5"/><circle cx="306" cy="75" r="5.5"/><circle cx="482" cy="150" r="5.5"/>
-      <circle cx="431" cy="316" r="5.5"/><circle cx="265" cy="300" r="5.5"/><circle cx="570" cy="452" r="5.5"/>
-    </g>
-  </g>
-  <g class="plate-type" fill="#132f4f">
-    <text x="360" y="216" class="lumen-ph" fill="#873c21" text-anchor="middle">pH 4.5–5.0</text>
-    <text x="20" y="49" data-ko="소포체">ER</text>
-    <text x="322" y="32" text-anchor="middle" fill="#094e83">TPC2</text>
-    <text x="557" y="67" fill="#442884">TMEM175</text>
-    <text x="527" y="237" fill="#95254d">TRPML1</text>
-    <text x="344" y="416" text-anchor="end" data-ko="리소좀">Lysosome</text>
-    <text x="717" y="534" text-anchor="end" data-ko="미토콘드리아">Mitochondrion</text>
-    <text x="544" y="151" fill="#5a37a7">K⁺</text>
-    <text x="455" y="331" fill="#ba1e49">Ca²⁺</text>
-  </g>
-</svg>
+        <div class="vision-diagram">
+          <svg class="organelle-plate" xmlns="http://www.w3.org/2000/svg" viewBox="-8 -100 1464 1200" role="img" aria-label="An endoplasmic reticulum, a cutaway lysosome and a mitochondrion. Representative lysosomal ion channels and ions include TPC with Na⁺ and Ca²⁺, TMEM175 with K⁺, and TRPML with Ca²⁺." data-ko-aria="소포체와 미토콘드리아 사이에 있는 리소좀의 단면입니다. 리소좀 막의 TPC는 Na⁺와 Ca²⁺, TMEM175는 K⁺, TRPML은 Ca²⁺와 함께 표시했습니다.">
+            <image href="assets/lysosomal-channels.webp" x="0" y="0" width="1448" height="1086"/>
+            <defs>
+              <path id="channel-leaders" d="M40 63H162L256 181 M587 107L688 6H1053 M909 230L1047 128H1408 M811 571L942 535L1065 412H1408 M538 607L553 747L429 884H116 M1154 859L1218 967H1422"/>
+            </defs>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#channel-leaders" stroke="#fff" stroke-width="10" opacity=".94"/>
+              <use href="#channel-leaders" stroke="#3c5577" stroke-width="4"/>
+            </g>
+            <g stroke="#fff" stroke-width="5" fill="#18365b">
+              <circle cx="256" cy="181" r="11"/>
+              <circle cx="587" cy="107" r="11"/>
+              <circle cx="909" cy="230" r="11"/>
+              <circle cx="811" cy="571" r="11"/>
+              <circle cx="538" cy="607" r="11"/>
+              <circle cx="1154" cy="859" r="11"/>
+            </g>
+            <g class="plate-type" fill="#102d51">
+              <text x="41" y="37" data-ko="소포체">ER</text>
+              <text x="865" y="-22" text-anchor="middle" fill="#075982">TPC<tspan dx="26" class="ion-label">Na⁺ · Ca²⁺</tspan></text>
+              <text x="1230" y="100" text-anchor="middle" fill="#533498">TMEM175<tspan dx="25" class="ion-label">K⁺</tspan></text>
+              <text x="1235" y="384" text-anchor="middle" fill="#9c1c41">TRPML<tspan dx="25" class="ion-label">Ca²⁺</tspan></text>
+              <text x="274" y="954" text-anchor="middle" data-ko="리소좀">Lysosome</text>
+              <text x="1422" y="1043" text-anchor="end" data-ko="미토콘드리아">Mitochondrion</text>
+              <text x="676" y="400" text-anchor="middle" class="lumen-ph" fill="#592804">pH 4.5–5.0</text>
+            </g>
+          </svg>
         </div>
         <figcaption>
           <span data-ko="대표 채널 모식도 · 실제 비율과 다름">Selected channels · Not to scale</span>
@@ -273,27 +112,33 @@
         </figcaption>
         <div id="plate-key" hidden>
           <h2 data-ko="리소좀 막의 이온채널">Lysosomal ion channels</h2>
-          <p class="plate-tip" data-ko="그림을 좌우로 밀어서 전체를 볼 수 있습니다.">Swipe sideways to see the full diagram.</p>
-          <div class="plate-scroll" role="region" aria-label="Enlarged diagram" data-ko-aria="확대 모식도" tabindex="0"></div>
-          <p class="plate-note" data-ko="채널은 이해를 돕기 위해 크게 표시했습니다. 소기관의 크기와 거리는 실제 비율과 다릅니다.">Channels are enlarged for clarity. Organelle sizes and distances are schematic.</p>
-          <p class="plate-source"><a href="https://pubmed.ncbi.nlm.nih.gov/22335796/" target="_blank" rel="noopener"><span data-ko="일반적인 리소좀 내강의 pH">Typical lysosomal pH</span> · PubMed 22335796 ↗</a></p>
+          <div class="plate-controls">
+            <span class="plate-tip" data-ko="좌우로 밀어서 살펴보세요.">Swipe to explore.</span>
+            <button type="button" class="plate-size" aria-controls="plate-area">
+              <span data-ko="전체 그림 보기">Fit image</span>
+              <span data-ko="채널 확대" hidden>Zoom in</span>
+            </button>
+          </div>
+          <div class="plate-scroll" id="plate-area" role="region" aria-label="Enlarged diagram" data-ko-aria="확대 모식도" tabindex="0"></div>
+          <p class="plate-note" data-ko="채널은 계열명으로 표시했으며, 연구에서 관찰된 대표적인 이온을 함께 표기했습니다. 단백질의 모양과 소기관의 크기, 거리는 이해를 돕기 위해 단순화했습니다.">TPC and TRPML are shown as channel families with examples of the ions they conduct. Protein shapes, organelle sizes and distances are schematic.</p>
+          <p class="plate-source"><a href="https://pubmed.ncbi.nlm.nih.gov/22335796/" target="_blank" rel="noopener"><span data-ko="리소좀 내강의 일반적인 pH">Typical lysosomal pH</span> 4.5–5.0 · PubMed 22335796 ↗</a></p>
           <div class="plate-legend">
-            <div>
-              <h3>TRPML1</h3>
-              <p data-ko="리소좀과 미토콘드리아가 가까워지는 곳에서 TRPML1을 통해 나온 Ca²⁺가 세포질을 거쳐 미토콘드리아로 들어갈 수 있습니다. 이때 미토콘드리아 외막의 VDAC1과 내막의 MCU가 칼슘 흡수에 관여합니다.">At a contact site, Ca²⁺ released through TRPML1 can travel through the local cytosol into a nearby mitochondrion. VDAC1 in the outer membrane and MCU in the inner membrane help regulate this uptake.</p>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/32703809/" target="_blank" rel="noopener">Peng et al. · PNAS · 2020 ↗</a>
+            <div class="key-tpc">
+              <h3>TPC <span>Na⁺ · Ca²⁺</span></h3>
+              <p data-ko="TPC를 통해 나트륨과 칼슘이 이동할 수 있습니다. 채널을 여는 신호에 따라 두 이온의 상대적인 투과성이 달라질 수 있습니다.">Two-pore channels (TPCs) can conduct both sodium and calcium. Their relative permeability to Na⁺ and Ca²⁺ can change with the signal that activates the channel.</p>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/32167471/" target="_blank" rel="noopener">Gerndt et al. · eLife · 2020 ↗</a>
             </div>
-            <div>
-              <h3>TMEM175</h3>
-              <p data-ko="보라색 점은 K⁺입니다. 성장인자 신호가 AKT 단백질의 구조를 바꾸면 리소좀 막의 칼륨 채널 TMEM175가 열립니다.">Violet dots represent K⁺. A growth factor signal changes the shape of AKT, opening the lysosomal potassium channel TMEM175.</p>
+            <div class="key-tm">
+              <h3>TMEM175 <span>K⁺</span></h3>
+              <p data-ko="성장인자 신호로 AKT 단백질의 구조가 변하면 리소좀 막의 칼륨 채널 TMEM175가 열립니다.">A growth factor signal changes the shape of AKT, opening the lysosomal potassium channel TMEM175.</p>
               <a href="https://pubmed.ncbi.nlm.nih.gov/33505021/" target="_blank" rel="noopener">Wie et al. · Nature · 2021 ↗</a>
             </div>
-            <div>
-              <h3>TPC2</h3>
-              <p data-ko="TPC2는 엔도좀과 리소좀에 분포하는 TPC 계열 채널 중 하나입니다. 막 지질 PI(3,5)P₂로 활성화했을 때 주로 Na⁺를 통과시키는 전류가 관찰됐습니다.">TPC2 belongs to the two-pore channel family found in endosomes and lysosomes. In recordings with the membrane lipid PI(3,5)P₂ as the activating signal, these channels preferentially conducted Na⁺.</p>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/23063126/" target="_blank" rel="noopener">Wang et al. · Cell · 2012 ↗</a>
+            <div class="key-ml">
+              <h3>TRPML <span>Ca²⁺</span></h3>
+              <p data-ko="TRPML 계열 채널은 리소좀에 저장된 칼슘을 세포질로 내보낼 수 있습니다. 가까운 미토콘드리아가 이 칼슘을 흡수하는 과정에는 외막의 VDAC1과 내막의 MCU가 관여합니다.">TRPML channels can release calcium from lysosomes into the cytosol. VDAC1 in the outer mitochondrial membrane and MCU in the inner membrane help a nearby mitochondrion take up this calcium.</p>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/32703809/" target="_blank" rel="noopener">Peng et al. · PNAS · 2020 ↗</a>
             </div>
-            <div>
+            <div class="key-er">
               <h3 data-ko="소포체와 리소좀">ER and lysosome</h3>
               <p data-ko="왼쪽의 그물 모양 소기관은 소포체입니다. 소포체 막의 IP₃ 수용체를 통해 방출된 Ca²⁺를 가까운 리소좀이 흡수할 수 있습니다. 두 소기관의 내부는 직접 이어져 있지 않습니다.">The network on the left is the endoplasmic reticulum (ER). Nearby lysosomes can take up Ca²⁺ released through ER IP₃ receptors. The two organelles have separate lumens.</p>
               <a href="https://pubmed.ncbi.nlm.nih.gov/30540949/" target="_blank" rel="noopener">Atakpa et al. · Cell Reports · 2018 ↗</a>
@@ -329,11 +174,10 @@
           <p class="kicker" data-ko="채널 탐구">Channel spotlight</p>
           <h3 id="trpml-heading" data-ko="TRPML 계열">The TRPML family</h3>
           <span lang="en" class="channel-expanded">Transient receptor potential mucolipin</span>
-          <span>TRPML1 · TRPML2 · TRPML3</span>
         </div>
         <div>
-          <p data-ko="리소좀 안에 저장된 칼슘은 어떻게 세포질로 나올까요? 칼슘이 빠져나오는 통로 중 하나가 TRPML1입니다. 우리 연구실은 TRPML 계열 채널의 활성이 달라지면 리소좀과 다른 세포소기관 사이의 신호가 어떻게 바뀌는지 연구합니다.">How does calcium stored in a lysosome reach the cytosol? TRPML1 is one of the channels that lets it out. We study how changes in the activity of TRPML channels affect communication between lysosomes and other organelles.</p>
-          <p data-ko="위진홍 교수가 참여한 2017년 공동연구에서는 극저온 전자현미경으로 TRPML3의 입체 구조를 밝히고 막 지질이 채널을 여는 원리를 제안했습니다.">In a 2017 study, Jinhong Wie and colleagues used cryo-electron microscopy to resolve the structure of TRPML3. They proposed how a membrane lipid helps open the channel.</p>
+          <p data-ko="리소좀 안에 저장된 칼슘은 어떻게 세포질로 나올까요? 칼슘은 TRPML 계열 채널을 통해 나올 수 있습니다. 우리 연구실은 이들 채널의 활성이 달라지면 리소좀과 다른 세포소기관 사이의 신호가 어떻게 바뀌는지 연구합니다.">How does calcium stored in a lysosome reach the cytosol? One route is through the TRPML family of channels. We study how changes in their activity affect communication between lysosomes and other organelles.</p>
+          <p data-ko="위진홍 교수가 참여한 2017년 공동연구에서는 극저온 전자현미경으로 TRPML 채널의 입체 구조를 밝히고 막 지질이 채널을 여는 원리를 제안했습니다.">In a 2017 study, Jinhong Wie and colleagues used cryo-electron microscopy to resolve the structure of a TRPML channel. They proposed how a membrane lipid helps open the channel.</p>
           <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/29019979/" target="_blank" rel="noopener">Hirschi et al. · Nature · 2017 <span>PubMed 29019979 ↗</span></a>
         </div>
       </aside>

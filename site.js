@@ -131,8 +131,8 @@
       art:0,name:['Lysosomal Ion Channels','리소좀 이온채널'],
       question:['What opens an ion channel on the lysosomal membrane?', '리소좀 막의 이온채널은 어떤 신호에 반응해 열릴까요?'],
       body:[
-        ['We study the full range of lysosomal ion channels, including TRPML1, TRPML2, TRPML3, the two-pore channels TPC1 and TPC2, and the potassium channel TMEM175.', '우리 연구실은 리소좀 이온채널 전반을 연구합니다. 대표적인 예로 TRPML1·2·3, TPC1·2, 칼륨 채널 TMEM175가 있습니다.'],
-        ['TRPML channels are permeable to calcium. What determines when they open and how a local calcium signal spreads? We record currents directly from organelle membranes to identify signals that open each channel and the ions that pass through it.', 'TRPML 계열은 칼슘이 통과할 수 있는 이온채널입니다. 채널이 언제 열리고 국소 칼슘 신호가 어떻게 퍼지는지 알아보기 위해 세포소기관 막에서 전류를 직접 기록하고, 채널을 여는 신호와 통과하는 이온을 확인합니다.'],
+        ['We study the full range of lysosomal ion channels, including the TRPML and TPC families and the potassium channel TMEM175.', '우리 연구실은 TRPML 계열, TPC 계열, 칼륨 채널 TMEM175를 비롯한 리소좀 이온채널 전반을 연구합니다.'],
+        ['TRPML channels can release Ca²⁺ from lysosomes. TPC channels can conduct Na⁺ and Ca²⁺, and the activating signal can shift their relative permeability. We record currents directly from organelle membranes to find out which signals open each channel and which ions pass through.', 'TRPML 계열 채널은 리소좀에서 Ca²⁺를 방출할 수 있습니다. TPC 계열 채널은 Na⁺와 Ca²⁺를 통과시키며, 두 이온의 상대적인 투과성은 활성화 신호에 따라 달라질 수 있습니다. 세포소기관 막에서 전류를 직접 기록해 어떤 신호가 각 채널을 열고 어떤 이온이 통과하는지 확인합니다.'],
         ['We compare these electrical recordings with calcium and zinc signals in living cells. This connects an individual channel’s activity to changes elsewhere in the cell.', '전류 기록을 살아 있는 세포의 칼슘과 아연 신호 변화와 비교합니다. 하나의 채널에서 시작한 변화가 세포의 다른 영역으로 어떻게 이어지는지 살펴봅니다.']
       ],papers:[37386829,29019979,33505021]
     },
@@ -199,7 +199,7 @@
       const keyContent = one('#plate-key');
       const home = keyContent.parentElement;
       const title = one('h2',keyContent);
-      // Move the original artwork to keep all SVG identifiers unique.
+      // Keep a single copy of the labelled figure at both sizes.
       content.replaceChildren(keyContent);
       title.id = 'dialog-title';
       keyContent.hidden = false;
@@ -215,7 +215,17 @@
       dialog.showModal();
       dialog.scrollTop = 0;
       const area = one('.plate-scroll',keyContent);
-      area.scrollLeft = (area.scrollWidth - area.clientWidth) / 2;
+      const sizeButton = one('.plate-size',keyContent);
+      const fit = full => {
+        area.classList.toggle('fit',full);
+        one('.plate-tip',keyContent).hidden = full;
+        sizeButton.firstElementChild.hidden = full;
+        sizeButton.lastElementChild.hidden = !full;
+        // The right side of the plate contains all three channel labels.
+        area.scrollLeft = full ? 0 : area.scrollWidth;
+      };
+      sizeButton.onclick = () => fit(!area.classList.contains('fit'));
+      fit(false);
       return;
     } else if (key==='methods') {
       markup = '<div class="modal-content no-art">'+heading(t('Our Methods','연구 방법과 장비'))+methods.map(([en,ko,desc,kor])=>'<h3>'+t(en,ko)+'</h3><p>'+t(desc,kor)+'</p>').join('')+'</div>';

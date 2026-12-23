@@ -14,9 +14,9 @@
     lyso:{
       name:['Lysosome','리소좀'],
       title:['How does a lysosome hear a signal from outside the cell?', '세포 밖 신호가 어떻게 리소좀에 닿을까요?'],
-      body:['A growth factor can change the shape of AKT. That change opens TMEM175, a potassium channel in the lysosomal membrane. Other channels here include TRPML1 and the two-pore channels (TPCs).',
-        '성장인자의 신호를 받은 AKT 단백질은 모양이 바뀌면서 리소좀 막의 칼륨 채널 TMEM175를 엽니다. 이 막에는 TRPML1과 TPC 계열 채널도 있습니다.'],
-      papers:[33505021,37386829], go:'tm'
+      body:['A growth factor can change the shape of AKT. That change opens TMEM175, a potassium channel in the lysosomal membrane. The lysosomal membrane also contains TRPML and TPC family channels. TPC channels can conduct Na⁺ and Ca²⁺.',
+        '성장인자의 신호를 받은 AKT 단백질은 모양이 바뀌면서 리소좀 막의 칼륨 채널 TMEM175를 엽니다. 이 막에는 TRPML 계열과 TPC 계열 채널도 있습니다. TPC를 통해 Na⁺와 Ca²⁺가 이동할 수 있습니다.'],
+      papers:[33505021,37386829,32167471], go:'tm'
     },
     mito:{
       name:['Mitochondrion','미토콘드리아'],
