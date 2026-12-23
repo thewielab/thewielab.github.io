@@ -9,7 +9,7 @@
 | 페이지 | 내용 | 수정할 파일 |
 | --- | --- | --- |
 | [홈](https://thewielab.github.io/?lang=ko) | 연구 소개, 대표 논문, 학생 체험으로 연결되는 사진 | `index.html` |
-| [연구](https://thewielab.github.io/research.html?lang=ko) | 연구 분야, 방법, 협력 기관과 연구 이야기 | `research.html` |
+| [연구](https://thewielab.github.io/research.html?lang=ko) | 연구 비전, 연구 분야, 방법, 협력 기관과 연구 이야기 | `research.html` |
 | [가상 실험실](https://thewielab.github.io/virtual-lab.html?lang=ko) | 세포소기관 지도, 세포 영상, 가상 현미경, 이온채널 | `virtual-lab.html` |
 | [논문](https://thewielab.github.io/publications.html?lang=ko) | 검색 가능한 전체 목록과 대표 논문 | `publications.html`, `papers.js` |
 | [구성원](https://thewielab.github.io/people.html?lang=ko) | 연구책임자, 연구원과 동문 | `people.html` |
@@ -27,6 +27,7 @@
 | 첫 화면, 구성원, 오시는 길 | `index.html`, `people.html`, `join.html` | `hero-copy`, `roster`, `contact-grid` |
 | 학생 관심 분야와 자주 묻는 질문 | `join.html`, `site.js` | `students`와 `updateDraft` |
 | 세포 사진, 동영상과 관찰 질문 | `assets`, `virtual-lab.html` | `inside-the-cell` 안의 영상, 표지, 대체 텍스트, 해설 |
+| [연구 비전](https://thewielab.github.io/research.html?lang=ko#research-vision) | `research.html` | `research-vision`에서 핵심 질문과 장기 목표를 두 언어로 수정 |
 | 연구 이야기 | `research.html` | `research-stories`에서 질문, 연구 결과, 논문 링크와 그림 번호를 함께 확인 |
 | 이온채널 체험 | `virtual-lab.html`, `site.js` | `explore-ion-channels`의 화면과 `setupChannels`의 전류 계산 |
 | 논문 목록 | `papers.js` | PubMed 자동 갱신, 주제는 각 논문의 `topic`에서 변경 |
