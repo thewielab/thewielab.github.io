@@ -33,7 +33,7 @@
     // Preserve language in a local, unzipped copy as well as on GitHub Pages.
     all('a[href^="index.html"], a[href^="publications.html"]').forEach(link => {
       const [page,hash] = link.getAttribute('href').split('#');
-      link.setAttribute('href',page.split('?')[0] + (language === 'ko' ? '?lang=ko' : '') + (hash ? '#'+hash : ''));
+      link.setAttribute('href',page.split('?')[0] + '?lang=' + language + (hash ? '#'+hash : ''));
     });
     if (remember) {
       try { localStorage.setItem('wie-language', language); } catch {}
