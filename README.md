@@ -42,12 +42,14 @@ HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연
 
 ### PubMed 논문 자동 갱신
 
-[전체 논문 목록](https://thewielab.github.io/publications.html?lang=ko)은 매일 한국시간 오전 7시 17분에 [GitHub Actions](https://github.com/thewielab/thewielab.github.io/actions/workflows/pubmed.yml)에서 갱신합니다. 실행 시각은 GitHub 처리 상황에 따라 달라질 수 있습니다. 즉시 갱신하려면 **Run workflow**에서 `main`을 선택해 실행하세요. 실행 기록에서 추가·변경된 PMID와 오류를 확인할 수 있습니다.
+[PubMed 목록 미리보기](https://github.com/thewielab/thewielab.github.io/actions/workflows/pubmed-preview.yml)에서 **Run workflow**를 누르고 `main`으로 실행합니다. 완료된 실행의 요약에서 추가·변경·제외된 PMID를 확인하고 **Artifacts** 아래의 **Wie-Lab-PubMed**를 내려받을 수 있습니다. 검토용 파일은 14일 동안 보관합니다.
+
+미리보기는 저장소 읽기 권한만 사용합니다. 현재 예약 실행과 자동 공개는 꺼져 있습니다. 검토를 마친 뒤 압축 파일에 들어 있는 `papers.js`를 저장소 최상위에 반영하면 [전체 논문 목록](https://thewielab.github.io/publications.html?lang=ko)이 갱신됩니다.
 
 - [PubMed 저자 검색](https://pubmed.ncbi.nlm.nih.gov/?term=%28Wie%2C+Jinhong%5BFAU%5D+OR+ORCID+0000-0002-1095-8867%5BAUID%5D%29+NOT+Published+Erratum%5BPT%5D)에 사용한 위진홍 교수의 영문 성명과 ORCID를 기준으로 NCBI ESearch와 EFetch에서 서지정보를 가져옵니다. 저자 이니셜만으로는 새 논문을 추가하지 않습니다.
 - `Published Erratum`, `ErratumFor`, 정정문 제목 등을 확인해 정정 공지를 제외합니다. 정정 공지가 연결된 원논문은 유지합니다. PMID와 DOI로 중복을 확인합니다.
 - 검토를 마친 기존 서지정보와 주제는 유지합니다. 새 논문은 제목에 따라 주제를 배정하고, 이후 권·호, 쪽수, DOI가 확정되면 갱신합니다. 주제 코드는 `organelle`, `channels`, `neuro`, `materials`, `cancer`, `other` 중 하나입니다. `papers.js`에서 `topic`을 바꾸면 이후에도 그 분류를 사용합니다.
-- 논문 정보가 바뀌거나 새 달에 처음 조회에 성공하면 `papers.js`에 저장하고 GitHub Pages에 게시합니다. 목록의 기준 월은 한국시간입니다. PubMed 요청이 실패하거나 결과가 불완전하면 이전 목록이 계속 표시됩니다. 홈페이지 방문자가 PubMed에 직접 접속할 필요는 없습니다.
+- 논문 정보가 바뀌거나 새 달에 처음 조회에 성공하면 `papers.js`에 저장합니다. 목록의 기준 월은 한국시간입니다. PubMed 요청이 실패하거나 결과가 불완전하면 이전 목록이 계속 표시됩니다. 홈페이지 방문자가 PubMed에 직접 접속할 필요는 없습니다.
 - 첫 화면에서 소개하는 논문은 `index.html`의 `featured-paper`와 주변 링크에서 변경합니다. 논문 페이지의 대표 논문과 두 언어의 연구 요약은 `site.js`의 `highlights`에서 직접 선택합니다. 전체 목록의 검색, 연도 필터와 RIS 내보내기는 새 논문에도 적용됩니다.
 
 로컬에서 Python 3.10 이상으로 저장소의 최상위 폴더에서 실행할 수 있습니다. 첫 명령은 오프라인 테스트이며 두 번째 명령은 파일을 바꾸지 않고 실제 PubMed 결과를 대조합니다.
@@ -56,6 +58,8 @@ HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연
 python3 -m unittest discover -s .github -v
 python3 .github/sync_pubmed.py --dry-run
 ```
+
+변경 내용을 확인한 뒤 `python3 .github/sync_pubmed.py`를 실행하면 로컬의 `papers.js`에 반영됩니다. 이 파일을 `main`에 커밋하면 홈페이지가 갱신됩니다.
 
 ### 연구 이야기와 이온채널 체험
 
