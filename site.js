@@ -131,7 +131,8 @@
       art:0,name:['Lysosomal Ion Channels','리소좀 이온채널'],
       question:['What opens an ion channel on the lysosomal membrane?', '리소좀 막의 이온채널은 어떤 신호에 반응해 열릴까요?'],
       body:[
-        ['We study TRPML1, two-pore channels (TPCs) and TMEM175. Recording currents directly from organelle membranes lets us ask which signals open each channel and which ions cross the membrane.', 'TRPML1, 두 개의 포어를 갖는 TPC, TMEM175를 중심으로 연구합니다. 세포소기관 막에서 전류를 직접 기록해 각 채널을 여는 신호와 막을 통과하는 이온을 구분합니다.'],
+        ['We study the full range of lysosomal ion channels, including TRPML1, TRPML2, TRPML3, the two-pore channels TPC1 and TPC2, and the potassium channel TMEM175.', '우리 연구실은 리소좀 이온채널 전반을 연구합니다. 대표적인 예로 TRPML1·2·3, TPC1·2, 칼륨 채널 TMEM175가 있습니다.'],
+        ['TRPML channels are permeable to calcium. What determines when they open and how a local calcium signal spreads? We record currents directly from organelle membranes to identify signals that open each channel and the ions that pass through it.', 'TRPML 계열은 칼슘이 통과할 수 있는 이온채널입니다. 채널이 언제 열리고 국소 칼슘 신호가 어떻게 퍼지는지 알아보기 위해 세포소기관 막에서 전류를 직접 기록하고, 채널을 여는 신호와 통과하는 이온을 확인합니다.'],
         ['We compare these electrical recordings with calcium and zinc signals in living cells. This connects an individual channel’s activity to changes elsewhere in the cell.', '전류 기록을 살아 있는 세포의 칼슘과 아연 신호 변화와 비교합니다. 하나의 채널에서 시작한 변화가 세포의 다른 영역으로 어떻게 이어지는지 살펴봅니다.']
       ],papers:[37386829,29019979,33505021]
     },
@@ -192,6 +193,30 @@
         '<article class="modal-content'+(art?'':' no-art')+'">'+heading(choose(item.name))+'<p class="question">'+esc(choose(item.question))+'</p>'+
         item.body.map(pair=>'<p>'+esc(choose(pair))+'</p>').join('')+
         '<div class="modal-links"><span>'+ (key==='featured'?t('Read the paper on PubMed','PubMed에서 논문 보기'):item.papers?t('Related work by Jinhong Wie and colleagues','위진홍 교수 및 공동 연구진의 논문'):t('Background reading from other groups','관련 분야의 다른 연구진이 발표한 논문'))+'</span>'+reading+'</div></article>';
+    } else if (key==='plate') {
+      const frame = one('.vision-diagram');
+      const plate = one('.organelle-plate',frame);
+      const keyContent = one('#plate-key');
+      const home = keyContent.parentElement;
+      const title = one('h2',keyContent);
+      // Move the original artwork to keep all SVG identifiers unique.
+      content.replaceChildren(keyContent);
+      title.id = 'dialog-title';
+      keyContent.hidden = false;
+      one('.plate-scroll',keyContent).replaceChildren(plate);
+      dialog.classList.add('scientific-plate');
+      dialog.addEventListener('close',()=>{
+        frame.append(plate);
+        title.removeAttribute('id');
+        keyContent.hidden = true;
+        home.append(keyContent);
+        dialog.classList.remove('scientific-plate');
+      },{once:true});
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      const area = one('.plate-scroll',keyContent);
+      area.scrollLeft = (area.scrollWidth - area.clientWidth) / 2;
+      return;
     } else if (key==='methods') {
       markup = '<div class="modal-content no-art">'+heading(t('Our Methods','연구 방법과 장비'))+methods.map(([en,ko,desc,kor])=>'<h3>'+t(en,ko)+'</h3><p>'+t(desc,kor)+'</p>').join('')+'</div>';
     } else if (key==='pi') {
