@@ -1,0 +1,33 @@
+name: Preview PubMed publications
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test publication filters
+        run: python3 -m unittest discover -s .github -v
+      - name: Fetch PubMed data in the temporary workspace
+        shell: bash
+        run: |
+          python3 .github/sync_pubmed.py | tee pubmed-report.txt
+          node --check papers.js
+          echo '### PubMed 논문 목록 미리보기' >> "$GITHUB_STEP_SUMMARY"
+          echo '이 결과는 검토용이며 홈페이지에는 반영되지 않습니다.' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' pubmed-report.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the preview for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Wie-Lab-PubMed
+          path: papers.js
+          if-no-files-found: error
+          retention-days: 14
