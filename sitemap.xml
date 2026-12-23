@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thewielab.github.io/</loc></url>
+  <url><loc>https://thewielab.github.io/research.html</loc></url>
+  <url><loc>https://thewielab.github.io/virtual-lab.html</loc></url>
   <url><loc>https://thewielab.github.io/publications.html</loc></url>
+  <url><loc>https://thewielab.github.io/people.html</loc></url>
+  <url><loc>https://thewielab.github.io/lab-life.html</loc></url>
+  <url><loc>https://thewielab.github.io/join.html</loc></url>
 </urlset>

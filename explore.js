@@ -1,4 +1,4 @@
-// Interactive lessons on the landing page. All observations stay in the browser.
+// Interactive lessons in the virtual lab. All observations stay in the browser.
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -134,7 +134,7 @@
     $('map-question').textContent=t(...part.title);
     $('map-answer').textContent=t(...part.body);
     const [url,en,kr]=next[part.go];
-    page.href=url;
+    page.href=part.go==='tm' ? 'research.html?lang='+document.documentElement.lang+url : url;
     page.textContent=t(en,kr);
     $('map-citations').replaceChildren(...part.papers.map(id=>{
       const link=document.createElement('a');
@@ -162,15 +162,9 @@
   page.addEventListener('click',e=>{
     const key=parts[current].go;
     if(parts[key]){e.preventDefault();choose(key);choice.focus({preventScroll:true});}
-    if(key==='tm')document.querySelector('[data-story="tm"]').click();
     if(key==='erFilm')movie('er-recording');
     if(key==='mitoFilm')movie('mitochondria-pair');
   });
-  all('[data-map-jump]').forEach(a=>a.addEventListener('click',()=>choose(a.dataset.mapJump)));
-  all('[data-film]').forEach(a=>a.addEventListener('click',()=>movie(a.dataset.film)));
-  all('[data-week-link]').forEach(a=>a.addEventListener('click',()=>{
-    document.querySelector('[aria-controls="field-week'+a.dataset.weekLink+'"]').click();
-  }));
 
   // One half of the existing 1652 × 720 paired poster. Measurements
   // always use image pixels, not physical device pixels or CSS pixels.

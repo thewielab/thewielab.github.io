@@ -5,66 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wie Lab | Organelle Network Laboratory · The Catholic University of Korea</title>
 <meta name="description" content="Jinhong Wie’s laboratory at The Catholic University of Korea studies lysosomal ion channels, organelle communication and cellular responses to stress.">
-<meta name="theme-color" content="#04151f">
+<meta name="theme-color" content="#104c7c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Wie Lab | Organelle Network Laboratory">
-<meta property="og:description" content="Department of Physiology, College of Medicine, The Catholic University of Korea. Lysosomal ion channels, organelle communication and disease.">
+<meta property="og:description" content="Jinhong Wie’s laboratory at The Catholic University of Korea studies lysosomal ion channels, organelle communication and cellular responses to stress.">
 <meta property="og:image" content="https://thewielab.github.io/assets/lysosome.webp">
 <meta property="og:image:alt" content="An illustration of a lysosome beside the endoplasmic reticulum">
 <meta property="og:url" content="https://thewielab.github.io/">
 <link rel="canonical" href="https://thewielab.github.io/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/reader.woff" as="font" type="font/woff" crossorigin>
+<script>
+  // Resolve legacy home-page fragments before loading any media.
+  (() => {
+    const destinations = new Map([["research","research"],["research-stories","research"],["explore-organelles","virtual-lab"],["inside-the-cell","virtual-lab"],["virtual-microscopy","virtual-lab"],["explore-ion-channels","virtual-lab"],["publications","publications"],["people","people"],["lab-life","lab-life"],["students","join"],["first-project","join"],["join","join"],["student-faq","join"],["contact","join"]]);
+    function resolve() {
+      const to = destinations.get(location.hash.slice(1));
+      if (to) location.replace(to + '.html' + location.search + location.hash);
+    }
+    resolve();
+    addEventListener('hashchange', resolve);
+  })();
+</script>
 <link rel="preload" href="assets/lysosome.webp" as="image">
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="explore.css?v=1">
+<link rel="stylesheet" href="layout.css?v=1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ResearchOrganization","url":"https://thewielab.github.io/","name":"Organelle Network Laboratory","alternateName":["The Wie Lab","Wie Lab","Organelle Network Lab"],"parentOrganization":{"@type":"CollegeOrUniversity","name":"The Catholic University of Korea"},"email":"catholicphysiology@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Room 6109, Omnibus Park, 222 Banpo-daero, Seocho-gu","addressLocality":"Seoul","postalCode":"06591","addressCountry":"KR"},"member":{"@type":"Person","name":"Jinhong Wie","alternateName":"위진홍","jobTitle":"Principal Investigator"},"foundingDate":"2023","sameAs":"https://sites.google.com/view/wielab/"}
 </script>
 <script src="papers.js" defer></script>
 <script src="site.js?v=4" defer></script>
-<script src="explore.js?v=1" defer></script>
 </head>
-<body class="landing">
+<body class="page-index" data-ko-title="세포소기관 네트워크 연구실">
 <a href="#main" class="skip" data-ko="본문으로 건너뛰기">Skip to content</a>
 <header id="mast">
   <div class="wrap mast-inner">
-    <a class="brand" href="#home" aria-label="The Wie Lab"><svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" class="lab-mark">
+    <a class="brand" href="index.html" aria-label="The Wie Lab"><svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" class="lab-mark">
 <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
 <path d="M47.5 16.2C51 22 51 32 46 39.3C39 50.2 25 53 14.2 46.5C3 39.9 1.1 28.4 6.5 17.4C12.6 5.2 27-.1 38.6 6"/>
 <path d="M41.6 17.3C45.7 23 45.6 30.6 40.4 37.1C34.2 44.8 23.4 45.6 16.2 39.8C10 34.8 9.1 26.8 13 19.9C16.8 13 23.4 10 29.4 10.5"/>
 <path d="M32.4 17.2C26 14.4 18.5 19 17.2 26.3C15.9 33.3 22.6 39.4 30.1 36.9C35.9 35 39.7 28.3 37 22.6"/>
 </g><circle cx="44.9" cy="9.2" r="4.45" fill="#ff956e"/><circle cx="27.5" cy="26.9" r="4.7" fill="#ff956e"/></svg><span>The Wie Lab<small data-ko="가톨릭대학교 의과대학">The Catholic University of Korea</small></span></a>
     <nav class="navigation" id="navigation" aria-label="Main menu" data-ko-aria="주 메뉴">
-      <a href="#home" data-nav="home" aria-current="location" data-ko="홈">Home</a>
-      <div class="nav-group">
-        <button type="button" class="section-toggle" aria-expanded="false" aria-controls="links-research" data-ko="연구">Research</button>
-        <div class="subnav" id="links-research">
-          <a href="#research" data-nav="research" data-ko="연구 분야">Research Focus</a>
-          <a href="#research-stories" data-nav="research-stories" data-ko="연구 이야기">Research Stories</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button type="button" class="section-toggle" aria-expanded="false" aria-controls="links-explore" data-ko="체험">Explore</button>
-        <div class="subnav" id="links-explore">
-          <a href="#explore-organelles" data-nav="explore-organelles" data-ko="세포소기관 지도">Explore Organelles</a>
-          <a href="#inside-the-cell" data-nav="inside-the-cell" data-ko="세포 속 관찰">Inside the Cell</a>
-          <a href="#virtual-microscopy" data-nav="virtual-microscopy" data-ko="가상 현미경">Virtual Microscopy</a>
-          <a href="#explore-ion-channels" data-nav="explore-ion-channels" data-ko="이온채널 체험">Explore Ion Channels</a>
-          <a href="#first-project" data-nav="first-project" data-ko="첫 연구 프로젝트">First Research Project</a>
-        </div>
-      </div>
-      <a href="#publications" data-nav="publications" data-ko="논문">Publications</a>
-      <a href="#people" data-nav="people" data-ko="구성원">People</a>
-      <a href="#lab-life" data-nav="lab-life" data-ko="연구실 생활">Lab Life</a>
-      <a href="#contact" data-nav="contact" data-ko="오시는 길">Contact</a>
-      <a class="menu-join" href="#students" data-nav="students" data-ko="학생 안내">For Students</a>
+      <a href="index.html" data-nav="index" aria-current="page" data-ko="홈">Home</a>
+      <a href="research.html" data-nav="research" data-ko="연구">Research</a>
+      <a href="virtual-lab.html" data-nav="virtual-lab" data-ko="가상 실험실">Virtual Lab</a>
+      <a href="publications.html" data-nav="publications" data-ko="논문">Publications</a>
+      <a href="people.html" data-nav="people" data-ko="구성원">People</a>
+      <a href="lab-life.html" data-nav="lab-life" data-ko="연구실 생활">Life in the Lab</a>
+      <a class="menu-join" href="join.html" data-nav="join" data-ko="학생 안내">Join Us</a>
+      <a class="menu-contact" href="join.html#contact" data-ko="연락처와 오시는 길">Contact &amp; location</a>
     </nav>
     <div class="mast-actions">
       <div class="languages" role="group" aria-label="Language" data-ko-aria="언어">
         <button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span></span><button lang="ko" data-lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
       </div>
-      <a class="join" href="#students" data-nav="students" data-ko="학생 안내">For Students</a>
+      <a class="join" href="join.html" data-nav="join" data-ko="학생 안내">Join Us</a>
       <button class="hamburger" aria-label="Menu" data-ko-aria="메뉴" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
     </div>
   </div>
@@ -78,8 +75,8 @@
         <h1 id="intro"><span data-ko="세포소기관은">How do organelles</span> <span data-ko="어떻게 소통할까요?">communicate?</span></h1>
         <p class="intro-text" data-ko="리소좀 이온채널이 세포소기관 사이의 신호를 어떻게 조절하고, 이 과정이 질환에서 어떻게 달라지는지 연구합니다.">We study how lysosomal ion channels shape communication between organelles in health and disease.</p>
         <div class="hero-actions">
-          <a class="btn btn-coral" href="#research-stories" data-ko="연구 이야기">Research Stories</a>
-          <a class="btn btn-outline" href="publications.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C9 4.3 5.5 4 2 5v14c3.4-1 7-.7 10 1.2C15 18.3 18.5 18 22 19V5c-3.4-1-7-.7-10 1.2Zm0 0v14"/></svg><span data-ko="연구 논문">Publications</span></a>
+          <a class="btn btn-coral" href="research.html"><span data-ko="연구 살펴보기">Our research</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-outline" href="virtual-lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 4-2 4 8-4 2zM8 4 7 2m3 10 1 2M13 7a7 7 0 0 1 0 14M4 21h16M4 16h10M7 16v1a4 4 0 0 0 4 4"/></svg><span data-ko="가상 실험실">Virtual Lab</span></a>
         </div>
       </div>
     </div>
@@ -92,806 +89,59 @@
       </button>
     </div>
   </section>
-
-  <section class="block focus" id="research" aria-labelledby="focus-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="focus-title" data-ko="연구 분야">Research Focus</h2>
-        <button class="text-action" data-open="methods" aria-haspopup="dialog"><span data-ko="연구 방법과 장비">Our Methods</span><span class="plus" aria-hidden="true"></span></button>
+  <section class="spotlight" aria-labelledby="featured-paper">
+    <div class="wrap publication-line">
+      <div class="byline">
+        <span class="small-label" data-ko="대표 논문">Featured paper</span>
+        <p lang="en"><i>Nature</i><span>2021</span></p>
       </div>
-      <div class="themes">
-        <button class="theme" data-open="channels" aria-haspopup="dialog">
-          <span class="art area0"></span>
-          <span class="theme-name"><span data-ko="리소좀 이온채널">Lysosomal Ion Channels</span><i class="plus"></i></span>
-        </button>
-        <button class="theme" data-open="network" aria-haspopup="dialog">
-          <span class="art area1"></span>
-          <span class="theme-name"><span data-ko="세포소기관 간 신호전달">Organelle Communication</span><i class="plus"></i></span>
-        </button>
-        <button class="theme" data-open="disease" aria-haspopup="dialog">
-          <span class="art area2"></span>
-          <span class="theme-name"><span data-ko="세포 스트레스와 질환">Cellular Stress &amp; Disease</span><i class="plus"></i></span>
-        </button>
-      </div>
-      <details class="collaborators">
-        <summary><span data-ko="공동 연구 기관">Research Collaborators</span><i class="plus"></i></summary>
-        <div class="columns">
-          <div>
-            <h3 data-ko="국내 공동 연구">In Korea</h3>
-            <p data-ko="서울성모병원 류마티스내과, 감염내과, 피부과, 가정의학과">Rheumatology, Infectious Diseases, Dermatology and Family Medicine at Seoul St. Mary’s Hospital</p>
-            <p data-ko="가톨릭대학교 의과대학 약리학교실, 해부학교실, 생화학교실">Pharmacology, Anatomy and Biochemistry at The Catholic University of Korea</p>
-            <p data-ko="중앙대학교 피부과, 연세대학교·성균관대학교·건국대학교·계명대학교·고신대학교 의과대학">Dermatology at Chung-Ang University and the medical schools of Yonsei, Sungkyunkwan, Konkuk, Keimyung and Kosin universities</p>
-          </div>
-          <div>
-            <h3 data-ko="국제 공동 연구">International</h3>
-            <p>University of Pennsylvania · Department of Biology<br>University of South Florida · Morsani College of Medicine<br>The Ohio State University · College of Medicine<br>Nemours Children’s Hospital, Delaware<br>Institut de Génomique Fonctionnelle, Université de Montpellier, CNRS, INSERM</p>
-          </div>
+      <div class="featured-title">
+        <h2 id="featured-paper"><a href="research.html#research-stories" data-ko="리소좀 칼륨 채널 TMEM175와 파킨슨병은 어떻게 연결될까요?">How is a lysosomal potassium channel linked to Parkinson’s disease?</a></h2>
+        <div class="featured-links">
+          <a href="research.html#research-stories" data-ko="TMEM175 연구 이야기">Read the TMEM175 story</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/33505021/" target="_blank" rel="noopener" aria-label="Nature paper on PubMed" data-ko-aria="Nature 논문 PubMed에서 보기">PubMed <span aria-hidden="true">↗</span></a>
         </div>
-      </details>
+      </div>
+      <a class="journal-link" href="publications.html"><span data-ko="전체 논문 보기">All publications</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
     </div>
   </section>
-
-  <section class="block atlas" id="explore-organelles" aria-labelledby="atlas-title">
+  <section class="discovery" aria-labelledby="discovery-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="atlas-title" data-ko="세포소기관 지도">Explore Organelles</h2>
-        <a class="text-action" href="#virtual-microscopy" data-ko="가상 현미경으로 관찰하기">Open the virtual microscope</a>
-      </div>
-      <p class="work-lead" data-ko="구조를 누르면 어떤 일을 하는지, 점선을 누르면 두 구조가 어떻게 연결되는지 볼 수 있습니다.">Select a structure to learn what it does, or a dotted line to see how two structures interact.</p>
-      <div class="atlas-layout">
-        <div class="cell-box">
-          <div class="cell-figure" role="group" aria-label="Cell diagram with five structures and five connections" data-ko-aria="세포의 다섯 구조와 다섯 연결을 선택하는 개념도">
-            <svg class="atlas-svg" width="660" height="500" viewBox="0 0 660 500" aria-hidden="true" focusable="false">
-              <defs>
-                <radialGradient id="a-body" cx=".42" cy=".33" r=".74"><stop stop-color="#134b58"/><stop offset=".57" stop-color="#0b3448"/><stop offset=".9" stop-color="#10283f"/><stop offset="1" stop-color="#225869"/></radialGradient>
-                <linearGradient id="a-shell" x1=".1" y1="0" x2=".84" y2="1"><stop stop-color="#4a9ab2"/><stop offset=".4" stop-color="#acedea"/><stop offset=".68" stop-color="#4b9bba"/><stop offset="1" stop-color="#96ddce"/></linearGradient>
-                <radialGradient id="a-nuc" cx=".3" cy=".2" r=".87"><stop stop-color="#667fb2"/><stop offset=".62" stop-color="#354f81"/><stop offset="1" stop-color="#122f50"/></radialGradient>
-                <linearGradient id="a-er" x1="0" y1="0" x2=".9" y2=".9"><stop stop-color="#aeeadf"/><stop offset=".4" stop-color="#36b8b2"/><stop offset=".68" stop-color="#218e9e"/><stop offset="1" stop-color="#8be4d6"/></linearGradient>
-                <radialGradient id="a-lys" cx=".32" cy=".22" r=".83"><stop stop-color="#ffd8a2"/><stop offset=".3" stop-color="#e89355"/><stop offset=".72" stop-color="#b84d37"/><stop offset=".91" stop-color="#943447"/><stop offset="1" stop-color="#e57654"/></radialGradient>
-                <linearGradient id="a-mito" x1=".1" x2=".4" y1="0" y2=".97"><stop stop-color="#ffd3b8"/><stop offset=".3" stop-color="#fc856a"/><stop offset="1" stop-color="#ad3e54"/></linearGradient>
-                <linearGradient id="a-stack" x1="0" x2=".75" y1=".1" y2=".88"><stop stop-color="#f9edb1"/><stop offset=".48" stop-color="#e4bb6d"/><stop offset="1" stop-color="#c7783b"/></linearGradient>
-                <pattern id="a-grain" patternUnits="userSpaceOnUse" width="83" height="97">
-                  <g fill="#a8e2e7"><circle cx="9" cy="38" r="1.3"/><circle cx="66" cy="5" r="1.5"/><circle cx="51" cy="86" r="2"/><circle cx="77" cy="62" r="1.4"/><circle cx="21" cy="79" r="1.7"/><circle cx="37" cy="10" r="1.1"/><circle cx="57" cy="42" r="2.1"/><circle cx="3" cy="66" r="1"/><circle cx="38" cy="57" r="1.35"/></g>
-                  <g fill="none" stroke="#83c7d4"><circle cx="29" cy="28" r="3"/><circle cx="41" cy="66" r="1.8"/></g>
-                </pattern>
-                <path id="a-cell" d="M73 125C139 43 242 27 348 43C420 54 516 23 591 99C668 177 642 323 561 396C471 477 351 474 257 459C174 445 82 441 43 352C9 272 14 198 73 125Z"/>
-                <path id="a-fold" d="M-55 9Q-60 16 -48 17Q-14 4 21 12C43 17 49 34 60 26Q68 20 56 15C37 7 34 -4 1 -4Q-41 -5 -55 9Z"/>
-              </defs>
-              <g data-region="pm" class="cell-organ">
-                <use href="#a-cell" fill="url(#a-body)" stroke="#337585" stroke-width="13"/>
-                <use href="#a-cell" fill="url(#a-grain)" fill-opacity=".21" stroke="url(#a-shell)" stroke-width="11" stroke-dasharray="1.5 5.4"/>
-                <use href="#a-cell" stroke="#94deed" stroke-opacity=".85" stroke-width="2"/>
-                <path d="M601 285q-12 -5 -4 -16l43 -3q10 6 1 12l-19 4M598 307q-10 -10 3 -13l33 -5q11 4 4 13Z" fill="#82b4f2" stroke="#c3e5ff" stroke-width="2"/>
-              </g>
-              <g opacity=".88" transform="translate(178 155) rotate(-23)">
-                <ellipse rx="73" ry="60" fill="url(#a-nuc)" stroke="#85aac9" stroke-width="2.6"/>
-                <ellipse rx="67" ry="55" fill="url(#a-grain)" fill-opacity=".38" stroke="#8095d7" stroke-width="1.3"/>
-                <ellipse cx="-15" cy="3" rx="24" ry="20" fill="url(#a-nuc)" stroke="#7a99d6"/>
-                <path d="M-57 -16Q-8 -46 15 -33T55 2M0 34Q33 25 40 7" fill="none" stroke="#b4beff" stroke-width="2" opacity=".45"/>
-              </g>
-              <g data-region="er" class="cell-organ" fill="none">
-                <g stroke="url(#a-er)" stroke-width="10">
-                  <path d="M124 108Q159 73 206 76C251 77 263 111 263 134S280 180 253 208Q214 241 150 233"/>
-                  <path d="M153 75Q195 51 239 70T278 134C282 172 324 184 304 213S259 220 217 249"/>
-                  <path d="M289 106C311 107 324 126 319 142C315 170 351 167 331 187Q314 204 341 217M262 220Q278 236 301 233"/>
-                  <path d="M290 132Q267 135 276 160M299 178Q274 179 272 193M272 191Q271 211 289 210Q311 205 295 190M198 230Q213 212 234 214M313 132Q337 102 347 138Q352 149 341 162M105 210Q110 240 161 249"/>
-                </g>
-                <g stroke="#b0fff2" opacity=".65" stroke-width="1.3">
-                  <path d="M151 84C216 56 261 95 259 135S281 216 182 229M222 245Q258 222 282 223T294 179M316 143Q314 160 328 171"/>
-                </g>
-                <path d="M135 69Q238 19 279 94M170 241Q238 251 277 212M268 145Q267 179 281 186" stroke="#bfe9d5" stroke-width="4.6" stroke-dasharray=".4 10"/>
-                <path d="M151 82Q262 52 269 144T180 236" stroke="transparent" stroke-width="62"/>
-              </g>
-              <g data-region="golgi" class="cell-organ" transform="translate(492 157) rotate(26)" fill="url(#a-stack)" stroke="#ffe3a0" stroke-width="1.5">
-                <use href="#a-fold" transform="translate(0 -52) scale(.81 .95)"/>
-                <use href="#a-fold" transform="translate(0 -32) scale(.97 .95)"/>
-                <use href="#a-fold" transform="translate(0 -11) scale(1.14 .95)"/>
-                <use href="#a-fold" transform="translate(0 12) scale(1.02 .95)"/>
-                <use href="#a-fold" transform="translate(0 33) scale(.76 .92)"/>
-                <circle cx="-71" cy="-31" r="8"/><circle cx="-82" cy="6" r="5"/><circle cx="-52" cy="61" r="6"/><circle cx="59" cy="-34" r="5"/><circle cx="70" cy="9" r="7"/><circle cx="61" cy="61" r="4"/>
-              </g>
-              <g data-region="lyso" class="cell-organ" transform="translate(161 326)">
-                <circle r="58" fill="#fcab75" opacity=".14"/>
-                <circle r="50" fill="url(#a-lys)" stroke="#ffce8d" stroke-width="3"/>
-                <circle r="45" stroke="#ffccb3" stroke-width="1.4" opacity=".8"/>
-                <path d="M-34 -20A42 42 0 0 1 -4 -40" fill="none" stroke="#ffefcf" stroke-width="3.5"/>
-                <g fill="url(#a-lys)" stroke="#ffbc85" stroke-width="1.3">
-                  <circle cx="-19" cy="8" r="11"/><circle cx="14" cy="-13" r="14"/><circle cx="17" cy="17" r="8"/><circle cx="-10" cy="-21" r="5"/><circle cx="-7" cy="29" r="4"/><circle cx="32" cy="3" r="4"/>
-                </g>
-                <path d="M-35 23Q-4 -4 19 33M-9 -13Q-15 8 13 4M-33 -10Q-21 -35 27 -24" stroke="#fff0ad" stroke-dasharray=".1 9" stroke-width="5"/>
-              </g>
-              <g data-region="mito" class="cell-organ" transform="translate(426 338) rotate(-18)">
-                <path d="M-88 -3C-86 -42 -40 -50 0 -37C30 -27 93 -44 95 -3C97 27 61 46 6 37C-45 30 -85 45 -88 -3Z" fill="url(#a-mito)" stroke="#ffb38a" stroke-width="3"/>
-                <path d="M-77 -5C-76 -28 -43 -42 -2 -28C40 -15 71 -35 83 -8Q89 27 32 29C-15 18 -76 40 -77 -5Z" fill="#923859" stroke="#f99b88" stroke-width="2"/>
-                <path d="M-65 -24Q-45 -6 -62 14M-45 20Q-30 7 -42 -17T-22 -29M-25 -30Q-6 -15 -18 4T-9 24M0 23Q14 5 7 -16M28 -20Q35 -8 24 6T29 28M49 24Q41 15 52 -1T52 -23M73 -18Q55 12 68 20" stroke="#ffac86" stroke-width="6"/>
-                <path d="M-61 -24Q-44 -7 -56 11M-41 20Q-26 5 -38 -18M-20 -29Q-3 -14 -14 4T-7 20M5 24Q18 6 11 -13M33 -18Q39 -7 28 7M53 22Q46 14 56 0" stroke="#ffddae" stroke-width="1.5"/>
-              </g>
-              <g class="atlas-lines">
-                <path data-route="lum" d="M216 325Q279 364 341 348"/>
-                <path data-route="erl" d="M207 233Q181 249 170 272"/>
-                <path data-route="erm" d="M312 223C318 265 401 250 413 302"/>
-                <path data-route="erg" d="M352 133Q386 103 425 139"/>
-                <path data-route="gpm" d="M547 185Q598 198 613 266"/>
-              </g>
-            </svg>
-            <button type="button" class="part-label" data-part="lyso" style="left:24%;top:81%" data-ko="리소좀">Lysosome</button>
-            <button type="button" class="part-label" data-part="mito" style="left:64%;top:83%" data-ko="미토콘드리아">Mitochondrion</button>
-            <button type="button" class="part-label" data-part="er" style="left:39%;top:8%" data-ko="소포체">ER</button>
-            <button type="button" class="part-label" data-part="golgi" style="left:75%;top:12%" data-ko="골지체">Golgi</button>
-            <button type="button" class="part-label" data-part="pm" style="left:88%;top:63%" data-ko="세포막">Membrane</button>
-          </div>
-          <div class="cell-legend"><span data-ko="개념도 · 실제 비율과 다름">Schematic · Not to scale</span><span><i aria-hidden="true"></i><span data-ko="연결 선택">Select a connection</span></span></div>
-        </div>
-        <div class="atlas-notes">
-          <label for="cell-choice" class="visually-lab" data-ko="구조 또는 연결 선택">Choose a structure or connection</label>
-          <div class="atlas-choice"><select id="cell-choice"></select></div>
-          <div id="atlas-page" aria-live="polite" aria-atomic="true">
-            <h3 id="map-question"></h3>
-            <p id="map-answer"></p>
-            <a class="work-cta" id="map-next" href="#virtual-microscopy"></a>
-            <div class="atlas-sources" id="map-citations"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block stories" id="research-stories" aria-labelledby="stories-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="stories-title" data-ko="연구 이야기">Research Stories</h2>
-        <a href="#explore-ion-channels" class="text-action"><span data-ko="이온채널 체험하기">Explore Ion Channels</span><span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="story-layout">
-        <div class="story-menu" role="group" aria-label="Choose a research story" data-ko-aria="연구 이야기 선택">
-          <button type="button" aria-pressed="true" data-story="tm" aria-controls="story-tm">
-            <span class="story-count" aria-hidden="true">01</span>
-            <span><strong>TMEM175</strong><span data-ko="리소좀 칼륨 채널">Lysosomal K⁺ channels</span></span>
-            <i aria-hidden="true">→</i>
-          </button>
-          <button type="button" aria-pressed="false" data-story="unc" aria-controls="story-unc">
-            <span class="story-count" aria-hidden="true">02</span>
-            <span><strong>UNC80</strong><span data-ko="신경세포와 이온채널">Channels in neurons</span></span>
-            <i aria-hidden="true">→</i>
-          </button>
-          <button type="button" aria-pressed="false" data-story="cap" aria-controls="story-cap">
-            <span class="story-count" aria-hidden="true">03</span>
-            <span><strong>CaP</strong><span data-ko="생체재료와 세포 신호">Signals from biomaterials</span></span>
-            <i aria-hidden="true">→</i>
-          </button>
-        </div>
-        <div class="story-pages" aria-live="polite">
-          <svg class="story-symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <g id="neuron-shape" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M75 34 Q88 35 94 24 L107 17 M93 25 L94 12 89 4 M94 12 L103 3 M106 17 L126 12 M106 17 L124 24 140 24 M76 36 L103 39 Q118 35 136 39 L157 31 M134 39 L151 49 M104 39 L115 53 128 56 140 67 M127 56 L146 56 M72 44 Q85 52 84 62 L96 74 M84 60 L78 72 M66 34 L56 21 56 10 M58 24 L43 18 33 6 M43 18 L28 21 M64 39 L34 38 8 46 M33 38 L19 31 5 30 M64 43 L45 58 28 55 M45 58 L34 72"/>
-              <path fill="currentColor" stroke="none" d="M52 22 Q66 42 32 38 Q61 39 48 56 Q68 37 84 61 Q71 37 106 40 Q74 37 90 25 Q71 37 52 22Z"/>
-              <circle cx="70" cy="39" r="11" fill="currentColor"/>
-              <circle cx="69" cy="39" r="5" fill="#f8ffff" stroke="none"/>
-            </g>
-            <g id="soma-dots" fill="#ed7949" stroke="#f8ffff" stroke-width="1"><circle r="3.5" cx="62" cy="35"/><circle r="3.5" cx="77" cy="36"/><circle r="3.5" cx="69" cy="46"/></g>
-          </defs>
-        </svg>
-          <article class="story-page" id="story-tm" aria-labelledby="title-tm">
-            <p class="byline" lang="en">Wie et al. · Nature · 2021</p>
-            <h3 id="title-tm" data-ko="세포 밖의 신호가 어떻게 리소좀 막의 채널에 닿을까요?">How does a signal reach a channel deep inside a neuron?</h3>
-            <p data-ko="생쥐 신경세포에 영양분이 부족해지자 리소좀 막에서 칼륨 전류가 거의 사라졌습니다. 성장인자를 주면 전류가 다시 나타났습니다. 두 현상 사이에 어떤 연결 고리가 있을까요?">When mouse neurons ran low on nutrients, the potassium current across their lysosomal membranes nearly vanished. Adding a growth factor brought it back. How did a signal at the cell surface reach a lysosome?</p>
-            <figure>
-              <div role="img" aria-label="A growth factor triggers a change in the shape of AKT, which opens the lysosomal potassium channel TMEM175." data-ko-aria="성장인자 신호로 AKT의 모양이 변하면서 리소좀 막의 칼륨 채널 TMEM175가 열리는 과정의 개념도"><div class="science-strip pathway"><div><svg viewBox="0 0 108 72"><g stroke="currentColor" fill="none" stroke-width="3.4" stroke-linecap="round">
-                <path d="M15 40H93M15 50H93" opacity=".3" stroke-dasharray="2 6"/>
-                <path d="M33 16Q31 30 47 32V61M75 16Q77 30 61 32V61" stroke-width="6"/></g>
-                <path d="M50 7C45 3 35 10 42 18C40 28 51 27 56 23C69 29 75 11 64 9C64 3 54 2 50 7" fill="#eb8052"/></svg><span data-ko="성장인자">Growth factor</span></div><div><svg viewBox="0 0 108 72"><path d="M15 48C8 21 44 3 63 15C75 23 55 42 67 46C78 49 72 62 52 63C33 65 20 60 15 48Z" fill="#76c5bb" opacity=".6"/><path d="M35 45C28 18 64 0 83 12C95 20 75 39 87 43C98 46 92 59 72 60C53 62 40 57 35 45Z" fill="#107678"/><text x="62" y="40" font-weight="700" font-size="15" fill="white" text-anchor="middle">AKT</text></svg><span data-ko="AKT 구조 변화">AKT changes shape</span></div><div><svg viewBox="0 0 108 72"><path d="M5 29H103M5 43H103" stroke="currentColor" opacity=".34" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M25 8Q14 14 27 38L28 61Q50 67 47 51L39 36Q51 10 38 8Z" fill="#107678"/><path d="M83 8Q94 14 81 38L80 61Q58 67 61 51L69 36Q57 10 70 8Z" fill="#107678"/><circle cx="54" cy="31" r="11" fill="#ffc29f"/><text x="54" y="35" font-weight="700" font-size="12" fill="#192f3a" text-anchor="middle">K⁺</text></svg><span data-ko="TMEM175 열림">TMEM175 opens</span></div></div></div>
-              <figcaption><span data-ko="개념도">Schematic</span> · <span data-ko="성장인자 신호에 따라 채널이 열리는 과정">How growth factors open a channel</span></figcaption>
-            </figure>
-            <p data-ko="연구진은 AKT 단백질의 모양이 바뀌면서 TMEM175 채널이 열린다는 것을 밝혔습니다. 파킨슨병 발병 위험과 관련된 두 변이도 서로 달랐습니다. M393T에서는 전류가 작았고, Q65P에서는 영양분이 부족해도 전류가 더 오래 유지됐습니다.">The team found that AKT changes shape and opens TMEM175. Two variants linked to Parkinson’s disease risk behaved differently. M393T produced smaller currents, while Q65P helped the current persist during nutrient deprivation.</p>
-            <details>
-              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="그림 1b와 1c에서 같은 전압일 때의 전류를 비교해 보세요. 어떤 성장인자가 전류를 회복시켰나요? 그림 4에서는 두 변이에 따른 전류 차이를 볼 수 있습니다.">Compare the curves at the same voltage in Fig. 1b and 1c. Which growth factors brought the potassium current back? Fig. 4 shows how the variants changed that response.</p>
-              <p class="open-question" data-ko="전류가 오래 유지되면 신경세포가 스트레스를 견디는 데 어떤 도움이 될까요?">How might a longer-lasting current help a neuron withstand stress?</p>
-            </details>
-            <div class="story-refs">
-              <a href="https://pubmed.ncbi.nlm.nih.gov/33505021/" target="_blank" rel="noopener noreferrer">PubMed · 33505021<span aria-hidden="true"> ↗</span></a>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
-            </div>
-          </article>
-          <article class="story-page" id="story-unc" aria-labelledby="title-unc" hidden>
-            <p class="byline" lang="en">Wie et al. · Nature Communications · 2020</p>
-            <h3 id="title-unc" data-ko="세포 전체의 전류만으로 수상돌기의 변화를 알 수 있을까요?">Can a whole-cell recording miss a change in a dendrite?</h3>
-            <p data-ko="신경세포는 나뭇가지처럼 뻗은 수상돌기로 신호를 받습니다. 세포 전체의 전류를 측정하면 이온채널과 함께 작동하는 단백질이 어느 가지까지 도달했는지도 알 수 있을까요?">A neuron receives signals through branches called dendrites. The researchers asked whether measuring current across the whole cell could reveal where a channel’s partner protein had travelled.</p>
-            <figure>
-              <div role="img" aria-label="Full-length UNC80 appears in the cell body and dendrites. The shortened form remains in the cell body. Orange dots represent UNC80." data-ko-aria="주황색 점은 UNC80입니다. 온전한 UNC80은 세포체와 수상돌기에 분포하고, 일부가 잘린 형태는 세포체에 머무르는 개념도입니다."><div class="science-strip dendrites"><div><svg viewBox="0 0 167 77"><use href="#neuron-shape"/><use href="#soma-dots"/><g fill="#ed7949" stroke="white" stroke-width=".95"><circle cx="34" cy="38" r="3.5"/><circle cx="91" cy="27" r="3.5"/><circle cx="102" cy="38" r="3.5"/><circle cx="95" cy="12" r="3.5"/><circle cx="124" cy="24" r="3.5"/><circle cx="113" cy="50" r="3.5"/><circle cx="134" cy="39" r="3.5"/><circle cx="44" cy="18" r="3.5"/><circle cx="47" cy="56" r="3.5"/><circle cx="85" cy="62" r="3.5"/></g></svg><span data-ko="온전한 UNC80">Full-length UNC80</span></div><div><svg viewBox="0 0 167 77"><use href="#neuron-shape"/><use href="#soma-dots"/></svg><span data-ko="짧아진 UNC80">Shortened UNC80</span></div></div></div>
-              <figcaption><span data-ko="개념도">Schematic</span> · <span data-ko="주황색 점은 UNC80의 위치를 나타냅니다.">The orange dots show where UNC80 is found.</span></figcaption>
-            </figure>
-            <p data-ko="UNC80은 나트륨 누출 채널 NALCN의 작동을 돕습니다. UNC80의 끝부분이 잘려도 세포 전체에서 전류가 기록됐습니다. 그런데 사진을 보니 짧아진 UNC80은 수상돌기까지 도달하지 못했습니다.">UNC80 helps the sodium leak channel NALCN function. A shortened UNC80 still supported a whole-cell current, yet it failed to reach the dendrites. Imaging revealed a difference that the current recording alone could miss.</p>
-            <details>
-              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="그림 6의 전류 기록과 그림 7의 형광 사진을 함께 보세요. 둥근 세포체에서 멀리 뻗은 가느다란 가지에도 신호가 보이나요?">Read the current measurements in Fig. 6 alongside the fluorescence images in Fig. 7. Look for signal along the thin branches beyond the cell body.</p>
-              <p class="open-question" data-ko="가지 하나에서 일어난 변화를 확인하려면 다음에는 어디에서 측정해 보면 좋을까요?">Where would you measure next to learn what happens at a single branch?</p>
-            </details>
-            <div class="story-refs">
-              <a href="https://pubmed.ncbi.nlm.nih.gov/32620897/" target="_blank" rel="noopener noreferrer">PubMed · 32620897<span aria-hidden="true"> ↗</span></a>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7335163/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
-            </div>
-          </article>
-          <article class="story-page" id="story-cap" aria-labelledby="title-cap" hidden>
-            <p class="byline" lang="en">Seo et al. · Int. J. Mol. Sci. · 2026</p>
-            <h3 id="title-cap" data-ko="비슷한 결과 뒤에 서로 다른 신호가 숨어 있을까요?">Can similar responses hide different signals?</h3>
-            <p data-ko="연구진은 뼈를 만드는 세포의 특성을 지닌 MG63 세포에 세 가지 인산칼슘 소재를 적용했습니다. 높은 농도에서 세 소재 모두 두 가지 세포 활성 지표를 높였습니다. 세포 안에서 신호를 전달하는 AKT 단백질도 같은 반응을 보였을까요?">The team compared three calcium phosphate materials in MG63 cells, a model of bone-forming cells. At the higher dose tested, all three raised two common indicators of cell activity. Would the same be true for the protein AKT?</p>
-            <figure>
-              <div role="img" aria-label="Phosphorylated AKT compared with untreated controls. HA showed a decrease, beta-TCP showed no significant change, and OCP showed an increase." data-ko-aria="무처리 대조군 대비 인산화 AKT 신호. HA에서는 감소했고 β-TCP에서는 통계적으로 유의한 변화가 없었으며 OCP에서는 증가했습니다."><div class="science-strip materials"><div><b>HA</b><svg viewBox="0 0 64 36" fill="none" stroke="#0d797e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6V30M20 18L32 30L44 18"/></svg><span data-ko="감소">Lower</span></div><div><b>β-TCP</b><svg viewBox="0 0 64 36" fill="none" stroke="#466076" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18H45"/></svg><span data-ko="유의한 차이 없음">No significant change</span></div><div><b>OCP</b><svg viewBox="0 0 64 36" fill="none" stroke="#c6532c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 30V6M20 18L32 6L44 18"/></svg><span data-ko="증가">Higher</span></div></div></div>
-              <figcaption><span data-ko="개념도">Schematic</span> · <span data-ko="무처리 대조군 대비 인산화 AKT 신호">Phosphorylated AKT relative to untreated cells</span></figcaption>
-            </figure>
-            <p data-ko="무처리 대조군과 비교했을 때 인산화된 AKT 신호는 HA에서 감소하고 OCP에서 증가했습니다. β-TCP에서는 통계적으로 유의한 차이가 없었습니다. 처음 살펴본 MTT 환원과 ALP 활성만으로는 알기 어려운 차이입니다.">The amount of phosphorylated AKT fell with HA and rose with OCP. With β-TCP the difference from untreated cells was not statistically significant. The two initial tests, MTT reduction and ALP activity, had missed this distinction.</p>
-            <details>
-              <summary><span data-ko="논문 그림 함께 읽기">Look at the evidence</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="그림 6에서 인산화 AKT와 전체 AKT를 비교해 보세요. 전체 AKT는 세 소재 모두에서 감소했습니다. HA는 수산화인회석, β-TCP는 베타 인산삼칼슘, OCP는 인산팔칼슘입니다.">In Fig. 6, compare phosphorylated AKT with total AKT. Total AKT fell with all three materials. HA is hydroxyapatite, β-TCP is beta-tricalcium phosphate and OCP is octacalcium phosphate.</p>
-              <p class="open-question" data-ko="세 가지 소재의 차이를 보여 준다면 어떤 두 측정값을 나란히 제시하시겠어요?">Which two measurements would you put side by side to compare the materials?</p>
-            </details>
-            <div class="story-refs">
-              <a href="https://pubmed.ncbi.nlm.nih.gov/43176482/" target="_blank" rel="noopener noreferrer">PubMed · 43176482<span aria-hidden="true"> ↗</span></a>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13859524/" target="_blank" rel="noopener noreferrer"><span data-ko="PMC 원문 보기">Full text on PMC</span><span aria-hidden="true"> ↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block cinema" id="inside-the-cell" aria-labelledby="cell-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="cell-title" data-ko="세포 속 관찰">Inside the Cell</h2>
-        <div class="its-links">
-          <a class="text-action" href="#virtual-microscopy" data-ko="가상 현미경">Virtual Microscopy</a>
-        <button class="text-action" data-open="methods" aria-haspopup="dialog"><span data-ko="연구 방법과 장비">Our Methods</span><span class="plus" aria-hidden="true"></span></button>
-        </div>
-      </div>
-      <div class="switchset screen-list" role="group" aria-label="Choose an observation" data-ko-aria="관찰 주제 선택">
-          <button type="button" data-switch="cell" aria-pressed="true" aria-controls="mitochondria-pair"><span data-ko="미토콘드리아 영상">Mitochondria · film</span></button>
-          <button type="button" data-switch="cell" aria-pressed="false" aria-controls="er-recording"><span data-ko="소포체 영상">ER · film</span></button>
-          <button type="button" data-switch="cell" aria-pressed="false" aria-controls="paired-view"><span data-ko="미토콘드리아 사진 비교">Compare images</span></button>
-          <button type="button" data-switch="cell" aria-pressed="false" aria-controls="er-cepia"><span data-ko="ER-CEPIA 사진">ER-CEPIA image</span></button>
-        </div>
-      <div class="observations">
-        <article class="observation" id="mitochondria-pair" aria-labelledby="mitochondria-pair-heading">
-          <div class="screen"><div class="movie"><div class="view-labels"><span>HT</span><span>Mito-BFP</span></div>
-            <video id="mitochondria-pair-player" playsinline muted controls loop preload="none" width="1652" height="720" poster="assets/mitochondria-pair.webp" aria-label="Paired views of one field, with grayscale HT on the left and blue Mito-BFP fluorescence on the right." data-ko-aria="같은 시야에서 촬영한 왼쪽 흑백 HT와 오른쪽 파란색 Mito-BFP 형광을 나란히 재생하는 영상" aria-describedby="mitochondria-pair-desc">
-              <source src="assets/mitochondria-pair.mp4" type="video/mp4">
-              <source src="assets/mitochondria-pair.webm" type="video/webm">
-              <a href="assets/mitochondria-pair.mp4" data-ko="영상 열기">Open the video</a>
-            </video>
-            <div class="movie-bar">
-              <button type="button" data-play="mitochondria-pair" aria-controls="mitochondria-pair-player"><i aria-hidden="true"></i><span>Play</span></button>
-              <button type="button" data-slow="mitochondria-pair" aria-pressed="false"><span data-ko="느리게 보기">Half speed</span> · 0.5×</button>
-            </div>
-          </div></div>
-          <div class="watch">
-            <p class="kicker" data-ko="연구실 영상 · 5초 · 같은 시야">The Wie Lab · 5 s · Same field</p>
-            <h3 id="mitochondria-pair-heading" data-ko="두 화면에서 같은 미토콘드리아를 찾을 수 있을까요?">Can you find the same thread in both views?</h3>
-            <p id="mitochondria-pair-desc" data-ko="오른쪽의 파란색 신호는 Mito-BFP로 표시한 미토콘드리아입니다. 세포의 왼쪽 위에서 실 모양을 하나 골라 영상을 멈춰 보세요. 왼쪽 흑백 홀로토모그래피(HT) 화면에서도 그 윤곽이 보이나요?">On the right, Mito-BFP marks mitochondria in blue. Pick a thread near the top left of that cell. Pause the film and look for its outline in the grayscale holotomography (HT) view on the left.</p>
-            <details>
-              <summary><span data-ko="영상 해설 보기">How to read this video</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="같은 시야를 두 가지 방법으로 관찰했습니다. HT는 굴절률 차이로 세포 안의 다양한 구조를 보여 줍니다. 파란 형광 신호를 단서로 어느 구조가 미토콘드리아인지 짐작할 수 있습니다. 흑백 화면에만 보이는 구조도 찾아보세요.">Both views show the same field. HT reveals structures through differences in refractive index. The blue marker helps us recognize which of those structures may be mitochondria. What do you see in HT that is missing in blue?</p>
-
-            </details>
-            <div class="credit"><span data-ko="새 창에서 보기">Open in a new tab</span> &nbsp; <a href="assets/HT.mp4" target="_blank" rel="noopener noreferrer">HT</a> &nbsp; / &nbsp; <a href="assets/mitoBFP.mp4" target="_blank" rel="noopener noreferrer">Mito-BFP</a></div>
-          </div>
-        </article>
-        <article class="observation" id="er-recording" aria-labelledby="er-recording-heading" hidden>
-          <div class="screen"><div class="movie">
-            <video id="er-recording-player" playsinline muted controls loop preload="none" width="1104" height="856" poster="assets/er-recording.webp" aria-label="A red signal surrounds a dark central region in a grayscale cell image and becomes less prominent across the recording." data-ko-aria="흑백 세포 영상의 가운데 어두운 영역을 둘러싼 붉은 신호의 분포가 달라지는 모습" aria-describedby="er-recording-desc">
-              <source src="assets/er-recording.mp4" type="video/mp4">
-              <source src="assets/er-recording.webm" type="video/webm">
-              <a href="assets/er-recording.mp4" data-ko="영상 열기">Open the video</a>
-            </video>
-            <div class="movie-bar">
-              <button type="button" data-play="er-recording" aria-controls="er-recording-player"><i aria-hidden="true"></i><span>Play</span></button>
-              <button type="button" data-slow="er-recording" aria-pressed="false"><span data-ko="느리게 보기">Half speed</span> · 0.5×</button>
-            </div>
-          </div></div>
-          <div class="watch">
-            <p class="kicker" data-ko="연구실 영상 · 7초 · 소포체">The Wie Lab · 7 s · ER</p>
-            <h3 id="er-recording-heading" data-ko="빨간 신호가 가장 많이 달라지는 곳은 어디일까요?">Where does the red signal change most?</h3>
-            <p id="er-recording-desc" data-ko="세포 한가운데 어두운 영역을 둘러싼 빨간 띠를 찾아보세요. 영상을 재생하면서 띠의 위쪽과 아래쪽을 비교해 보세요. 이 소포체(ER) 영상은 미토콘드리아 영상과 다른 시야에서 촬영했습니다.">Trace the red arc around the dark center of the cell. Compare its upper and lower edges as you play the film. This view of the endoplasmic reticulum (ER) comes from a different field than the mitochondrial pair.</p>
-            <details>
-              <summary><span data-ko="영상 해설 보기">How to read this video</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="처음에 선명하던 아래쪽의 빨간 띠가 점차 흐려집니다. 여기까지가 영상에서 직접 관찰할 수 있는 내용입니다. 그 이유를 밝히려면 촬영 조건과 각 장면에서 함께 달라진 요소를 살펴봐야 합니다.">The bright band along the lower edge becomes less distinct. That is an observation. To explain why, we would need to know how the images were acquired and what else changed across frames.</p>
-
-            </details>
-            <div class="credit"><span data-ko="새 창에서 보기">Open in a new tab</span> &nbsp; <a href="assets/er-recording.mp4" target="_blank" rel="noopener noreferrer">ER</a></div>
-          </div>
-        </article>
-        <article class="observation" id="paired-view" aria-labelledby="paired-view-heading" hidden>
-          <div class="screen"><div class="compare-box">
-              <div class="comparison" id="comparison">
-                <figure class="gray-view"><img src="assets/ht-mitochondria.webp" width="166" height="145" loading="lazy" alt="Holotomography image of the cell in grayscale" data-ko-alt="세포를 흑백으로 관찰한 홀로토모그래피 사진"><figcaption>HT</figcaption></figure>
-                <figure class="blue-view"><img src="assets/mito-bfp.webp" width="166" height="145" loading="lazy" alt="Blue fluorescent mitochondria in the same field" data-ko-alt="같은 시야에서 파란색으로 표시한 미토콘드리아"><figcaption>Mito-BFP</figcaption></figure>
-                <div class="divider" aria-hidden="true"></div>
-                <input type="range" min="0" max="100" value="50" id="image-split" aria-label="Position of the divider between HT and Mito-BFP" data-ko-aria="HT와 Mito-BFP 사진의 경계 위치" hidden>
-              </div>
-              <div class="compare-tools" role="group" aria-label="Image layout" data-ko-aria="사진 비교 방식">
-                <button type="button" aria-pressed="true" data-layout="pair" data-ko="나란히 보기">Side by side</button>
-                <button type="button" aria-pressed="false" data-layout="slider" data-ko="슬라이더로 비교">Compare with slider</button>
-              </div>
-            </div></div>
-          <div class="watch">
-            <p class="kicker" data-ko="연구실 사진 · 같은 시야">From our lab · Same field of view</p>
-            <h3 id="paired-view-heading" data-ko="미토콘드리아는 어디에 숨어 있을까요?">Where are the mitochondria hiding?</h3>
-            <p id="paired-view-desc" data-ko="같은 시야를 두 가지 방법으로 관찰했습니다. 흑백 홀로토모그래피(HT) 사진에서 가느다란 실 모양을 하나 찾아보세요. 파란색 Mito-BFP 형광 사진에서도 같은 모양이 보이나요?">These images show the same field of view. Find a thin thread in the grayscale holotomography (HT) image. Can you trace it in the blue Mito-BFP fluorescence image?</p>
-            <details>
-              <summary><span data-ko="사진 해설 보기">How to read this image</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="HT는 굴절률 차이를 통해 세포 내부의 여러 구조를 보여 줍니다. Mito-BFP는 미토콘드리아를 파란색으로 표시합니다. 세포 중심을 둘러싼 모양을 비교해 보세요. 슬라이더는 두 사진을 눈으로 비교하기 위한 도구입니다.">HT reveals cell structures through differences in refractive index. Mito-BFP labels mitochondria in blue. Compare the patterns around the center of the cell. The slider is for visual comparison only.</p>
-
-            </details>
-
-          </div>
-        </article>
-        <article class="observation" id="er-cepia" aria-labelledby="er-cepia-heading" hidden>
-          <div class="screen"><a class="cell-still" href="assets/er-cepia.webp" target="_blank" rel="noopener"><img src="assets/er-cepia.webp" width="572" height="696" alt="Red ER-CEPIA fluorescence over a grayscale cell image" data-ko-alt="흑백 세포 사진 위에 빨간색으로 나타나는 ER-CEPIA 형광 신호" loading="lazy"><span data-ko="원본 크기로 보기">View full size</span></a></div>
-          <div class="watch">
-            <p class="kicker" data-ko="연구실 사진 · 형광 신호">From our lab · Fluorescence</p>
-            <h3 id="er-cepia-heading" data-ko="소포체의 칼슘 신호는 어디에서 보일까요?">Where can we look for calcium in the ER?</h3>
-            <p id="er-cepia-desc" data-ko="빨간 신호는 소포체 안의 칼슘에 반응하는 지표인 ER-CEPIA에서 나옵니다. 가운데 어두운 영역 주위로 이어지는 빨간 띠를 따라가 보세요. 앞의 미토콘드리아 사진과는 다른 시야입니다.">The red signal comes from ER-CEPIA, a calcium indicator targeted to the endoplasmic reticulum (ER). Follow the red band around the darker central region. This is a different field from the mitochondrial images.</p>
-            <details>
-              <summary><span data-ko="사진 해설 보기">How to read this image</span><i class="plus" aria-hidden="true"></i></summary>
-              <p data-ko="이 사진에서는 신호가 어디에 분포하는지 볼 수 있습니다. 칼슘이 늘거나 줄었는지는 같은 위치를 시간에 따라 관찰해야 알 수 있습니다. 한 장의 사진에서 밝기만으로 칼슘 농도를 정할 수는 없습니다.">One image shows the distribution of the signal. To tell whether calcium rose or fell, we would need to follow the same region over time. A bright region alone cannot give us a calcium concentration.</p>
-              <div class="movie-note"><a href="https://pubmed.ncbi.nlm.nih.gov/24923787/" target="_blank" rel="noopener noreferrer"><span data-ko="CEPIA의 원리 · Suzuki 외 (2014)">About CEPIA · Suzuki et al. (2014)</span></a></div>
-            </details>
-
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block microscope" id="virtual-microscopy" aria-labelledby="scope-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="scope-title" data-ko="가상 현미경">Virtual Microscopy</h2>
-        <a class="text-action" href="#first-project" data-week-link="3" data-ko="첫 연구 프로젝트">Your First Research Project</a>
-      </div>
-      <p class="work-lead" data-ko="미토콘드리아가 휜 만큼 길이가 달라질까요? 같은 두 지점을 직선으로 잇고, 다음에는 굽은 모양을 따라 재 보세요.">How much length does a bend add? Connect two points on a mitochondrion, then follow the curve between them.</p>
-      <div class="scope-grid">
-        <div class="scope-instrument">
-          <div class="scope-head">
-            <div class="optics" role="group" aria-label="Microscope view" data-ko-aria="현미경 영상 선택">
-              <button type="button" data-optic="bfp" aria-pressed="true">Mito-BFP</button>
-              <button type="button" data-optic="ht" aria-pressed="false">HT</button>
-              <button type="button" data-optic="both" aria-pressed="false" data-ko="겹쳐 보기">Overlay</button>
-            </div>
-            <div class="zoom" role="group" aria-label="Digital zoom" data-ko-aria="화면 확대">
-              <button type="button" id="scope-out" aria-label="Zoom out" data-ko-aria="축소">−</button>
-              <output id="zoom-value">1×</output>
-              <button type="button" id="scope-in" aria-label="Zoom in" data-ko-aria="확대">+</button>
-            </div>
-          </div>
-          <div class="scope-stage" data-optic-view="bfp">
-            <svg id="scope-field" xmlns="http://www.w3.org/2000/svg" width="826" height="720" viewBox="0 0 826 720" tabindex="0" role="application" aria-label="Trace a mitochondrion in this microscope image" data-ko-aria="현미경 사진에서 미토콘드리아의 선 그리기" aria-describedby="scope-help scope-keys">
-              <image class="opt-ht" width="1652" height="720" href="assets/mitochondria-pair.webp" x="0" y="0"/>
-              <image class="opt-bfp" width="1652" height="720" href="assets/mitochondria-pair.webp" x="-826" y="0"/>
-              <g class="guide-path" hidden>
-                <polyline id="model-trace" fill="none" stroke="#ffd675" stroke-width="2.8" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
-                <g id="model-points" fill="#ffce65" stroke="#061825"></g>
-              </g>
-              <g id="strokes"></g>
-              <g id="drawing">
-                <polyline id="direct-path" vector-effect="non-scaling-stroke" fill="none" stroke="white" stroke-dasharray="4 5" stroke-width="1.5"/>
-                <polyline id="user-trace" vector-effect="non-scaling-stroke" fill="none" stroke="#6bffe4" stroke-width="3"/>
-                <g id="trace-points" fill="#e5fffb" stroke="#006965"></g>
-              </g>
-              <g id="reticle" hidden>
-                <path d="M-13 0H-3M3 0H13M0 -13V-3M0 3V13" stroke="#071823" stroke-width="4"/>
-                <path d="M-13 0H-3M3 0H13M0 -13V-3M0 3V13" stroke="white" stroke-width="2"/>
-              </g>
-            </svg>
-            <span class="scope-scale" aria-hidden="true">5 µm</span>
-          </div>
-          <div class="scope-tools">
-            <div class="optics" role="group" aria-label="Tool" data-ko-aria="도구 선택">
-              <button type="button" data-tool="trace" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17L9 9M13 7L19 13"/><circle cx="4" cy="19" r="2"/><circle cx="11" cy="6" r="2"/><circle cx="20" cy="15" r="2"/></svg><span data-ko="선 그리기">Trace</span></button>
-              <button type="button" data-tool="move" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V22M2 12H22M8 6L12 2L16 6M8 18L12 22L16 18M6 8L2 12L6 16M18 8L22 12L18 16"/></svg><span data-ko="이동">Pan</span></button>
-            </div>
-            <button id="scope-fit" type="button" data-ko="전체 시야">Full field</button>
-            <button id="scope-undo" type="button" data-ko="되돌리기" disabled>Undo</button>
-            <button id="scope-erase" type="button" data-ko="선 지우기" disabled>Clear trace</button>
-          </div>
-        </div>
-        <div class="scope-results">
-          <h3 data-ko="한 줄기의 길이 재기">Measure a single branch</h3>
-          <p id="scope-help" data-ko="파란 신호를 따라 점을 찍거나 손가락으로 그려 보세요. 선을 그린 뒤 HT를 누르면 같은 위치를 흑백으로 볼 수 있습니다.">Tap along a blue thread or drag to trace it. Switch to HT to see the same location in grayscale.</p>
-          <button id="scope-example" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-ko="예시 구간 확대">Zoom to an example</span></button>
-          <p id="example-legend" hidden></p>
-          <div class="readings" role="status" aria-atomic="true">
-            <div><span data-ko="그린 선 길이">Path length</span><strong id="path-length">—</strong></div>
-            <div><span data-ko="양 끝의 직선거리">End to end</span><strong id="chord-length">—</strong></div>
-          </div>
-          <p class="scope-warning" data-ko="교육용 근삿값 · 화면의 5 µm 눈금을 기준으로 잰 2차원 길이입니다.">Teaching estimate · 2D length based on the 5 µm scale bar.</p>
-          <div class="record-row">
-            <button type="button" id="save-line" class="work-cta" data-ko="측정 추가" disabled>Add to chart</button>
-            <span id="scope-status" aria-live="polite" aria-atomic="true"></span>
-          </div>
-          <div class="measurements" id="scope-graph" hidden>
-            <div><h4 data-ko="측정 길이 비교">Compare traces</h4><button type="button" id="trace-csv" data-ko="CSV 저장">Save CSV</button></div>
-            <ol id="trace-bars"></ol>
-          </div>
-          <details class="scope-method">
-            <summary><span data-ko="눈금과 측정 방법">Scale and controls</span><i class="plus" aria-hidden="true"></i></summary>
-            <p data-ko="같은 시야의 HT와 Mito-BFP 영상에서 가져온 한 쌍의 정지 화면입니다. 두 화면의 위치가 조금 어긋날 수 있습니다. 겹쳐 보기는 형태 비교용입니다.">This pair of stills comes from the same field of our HT and Mito-BFP recordings. Slight offsets are possible. Use the overlay for visual comparison.</p>
-            <p data-ko="한쪽 화면은 826 × 720픽셀이고 5 µm 눈금은 약 54픽셀입니다. 점 사이의 거리를 모두 더한 다음 5/54를 곱합니다. 흰 점선은 양 끝을 이은 직선입니다. 길이는 교육용 2차원 근삿값이며 확대해도 변하지 않습니다.">One panel is 826 × 720 pixels. The 5 µm scale bar spans about 54 pixels. We sum the distances between points and multiply by 5/54. The white dashed line joins the endpoints. These approximate 2D lengths are for teaching and stay the same at every zoom.</p>
-            <p id="scope-keys" data-ko="확대 후 ‘이동’을 선택해 화면을 끌어 보세요. 키보드로는 사진에 초점을 둔 뒤 방향키로 십자선을 옮기고 Enter로 점을 찍습니다. Shift와 함께 누르면 더 멀리 움직입니다. Backspace로 되돌리고 Esc로 현재 선을 지웁니다.">Zoom in, then choose Pan to drag the field. With the image focused, use the arrow keys to move the crosshair and Enter to add a point. Hold Shift for larger steps. Backspace undoes a step and Esc clears the current trace.</p>
-            <p data-ko="측정값은 이 페이지에서만 유지됩니다. 새로고침하기 전에 필요한 기록은 CSV로 저장하세요.">Measurements stay on this page only. Save a CSV before reloading to keep your results.</p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block explorer" id="explore-ion-channels" aria-labelledby="channel-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="channel-title" data-ko="이온채널 체험">Explore Ion Channels</h2>
-        <button class="text-action" id="channel-reset" type="button"><span aria-hidden="true">↺</span><span data-ko="초기화">Reset</span></button>
-      </div>
-      <p class="channel-intro" data-ko="채널이 열려 있어도 전류가 0이 될까요? 이온을 고르고 막전압을 움직여 보세요.">Can an open channel carry zero net current? Pick an ion and change the membrane voltage.</p>
-      <div class="channel-console">
-        <div class="demo-controls">
-          <div class="ion-choices" role="group" aria-label="Ion in the model" data-ko-aria="모형에서 관찰할 이온">
-            <button type="button" data-ion="K" aria-pressed="true"><strong>K⁺</strong><span data-ko="칼륨">Potassium</span></button>
-            <button type="button" data-ion="Na" aria-pressed="false"><strong>Na⁺</strong><span data-ko="나트륨">Sodium</span></button>
-            <button type="button" data-ion="Ca" aria-pressed="false"><strong>Ca²⁺</strong><span data-ko="칼슘">Calcium</span></button>
-          </div>
-          <div class="voltage-control">
-            <div><label for="vm" data-ko="막전압">Membrane voltage</label><output id="vm-num" for="vm">−40 mV</output></div>
-            <input id="vm" type="range" min="-120" max="160" step="5" value="-40" aria-describedby="rev-text">
-            <div class="vm-limits" aria-hidden="true"><span>−120</span><span>+160 mV</span></div>
-          </div>
-          <div class="gate-control">
-            <span id="gate-name" data-ko="채널">Channel</span>
-            <button type="button" id="gate" role="switch" aria-labelledby="gate-name" aria-checked="true"><span id="gate-state">Open</span><i aria-hidden="true"></i></button>
-          </div>
-        </div>
-        <div class="sim-views">
-          <figure class="sim-membrane" data-direction="out" data-choice="K">
-            <figcaption><span data-ko="순전류">Net current</span><b id="amp">+0.80 pA</b></figcaption>
-            <svg viewBox="0 0 410 246" class="ion-membrane" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="bilayer" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#54c9b6"/><stop offset=".5" stop-color="#0c585f"/><stop offset="1" stop-color="#54c9b6"/></linearGradient>
-                <linearGradient id="pore-light" x1="0%" y1="0%" x2="95%" y2="45%"><stop stop-color="#ffdeb1"/><stop offset=".45" stop-color="#ffab7f"/><stop offset="1" stop-color="#e16d4e"/></linearGradient>
-                <pattern id="lipids" patternUnits="userSpaceOnUse" width="16" height="68" y="89">
-                  <path d="M6 9L4 20L7 31M11 9L10 19L13 30M6 59L4 48L7 37M11 59L10 49L13 38" stroke="#4aa7a0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                  <circle cx="8" cy="6.5" r="6" fill="#6abfb9"/><circle cx="8" cy="61.5" r="6" fill="#6abfb9"/>
-                </pattern>
-                <path id="channel-half" d="M135 69 Q119 75 131 104 L138 129 C132 146 121 180 148 183 C167 192 191 174 186 156 L179 131 Q175 117 185 99 C200 67 170 54 156 67Z"/>
-                <g id="channel-side">
-                  <use href="#channel-half" fill="url(#pore-light)" stroke="#fca982" stroke-width="1.6"/>
-                  <path d="M142 83Q166 117 142 163M160 78Q175 113 160 129Q151 159 165 169" stroke="#fff7dd" opacity=".52" stroke-width="5" stroke-linecap="round" fill="none"/>
-                </g>
-                <radialGradient id="ion-shine" cx="32%" cy="25%" r="73%"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-                <g id="bead"><circle r="10.8" fill="currentColor"/><circle r="10.8" fill="url(#ion-shine)"/><path class="charge-one" stroke="#173438" d="M-4 0H4M0 -4V4" stroke-width="1.6" stroke-linecap="round"/><path class="charge-two" stroke="#173438" d="M-7 0H-1M-4 -3V3M1 0H7M4 -3V3" stroke-width="1.5" stroke-linecap="round"/></g>
-                <marker id="flow-tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#fefefe" stroke-width="1.2"/></marker>
-                <clipPath id="flow-path"><rect x="187" width="36" height="246"/></clipPath>
-              </defs>
-              <g fill="url(#bilayer)" opacity=".32"><rect x="0" y="89" width="145" height="68"/><rect x="265" y="89" width="145" height="68"/></g>
-              <path fill="url(#lipids)" d="M0 89h147v68H0ZM263 89h147v68H263Z"/>
-              <g class="pore-half"><use href="#channel-side"/></g>
-              <g transform="translate(410 0) scale(-1 1)"><g class="pore-half"><use href="#channel-side"/></g></g>
-              <path class="gate-plug" d="M173 116H237V132H173Z" fill="#ed9063"/>
-              <g opacity=".78">
-                <use href="#bead" x="69" y="60"/><use href="#bead" x="127" y="33"/><use href="#bead" x="300" y="61"/><use href="#bead" x="368" y="31"/>
-                <use href="#bead" x="48" y="186"/><use href="#bead" x="140" y="214"/><use href="#bead" x="298" y="190"/><use href="#bead" x="355" y="221"/>
-              </g>
-              <g clip-path="url(#flow-path)">
-                <g class="flow-beads">
-                  <use href="#bead" x="205" y="-123"/><use href="#bead" x="205" y="-41"/><use href="#bead" x="205" y="41"/><use href="#bead" x="205" y="123"/><use href="#bead" x="205" y="205"/><use href="#bead" x="205" y="287"/><use href="#bead" x="205" y="369"/>
-                </g>
-              </g>
-              <g class="at-rest"><use href="#bead" x="205" y="43"/><use href="#bead" x="205" y="203"/></g>
-              <path id="flow-arrow" d="M235 53V14" stroke="#fefefe" stroke-width="3.5" fill="none" marker-end="url(#flow-tip)" stroke-linecap="round"/>
-              <g fill="#def0f1" font-size="15" font-weight="500"><text x="14" y="24" data-ko="세포 밖">Outside</text><text x="14" y="228" data-ko="세포 안">Cytoplasm</text></g>
-            </svg>
-            <div class="flow-summary">
-              <span id="direction-label"></span>
-              <button type="button" aria-pressed="false" id="still-flow" data-ko="움직임 멈추기">Pause motion</button>
-            </div>
-          </figure>
-          <figure class="sim-plot">
-            <figcaption><span data-ko="전류–전압 관계">Current–voltage curve</span><span class="model-label" data-ko="교육용 모형">Teaching model</span></figcaption>
-            <svg class="iv-chart" id="iv-chart" viewBox="0 0 446 284" role="img" aria-labelledby="iv-title iv-desc">
-              <title id="iv-title" data-ko="모의 전류와 전압의 관계">Simulated current–voltage relation</title>
-              <desc id="iv-desc"></desc>
-              <g stroke="#d0dfe2" fill="none" stroke-dasharray="3 3"><path d="M52 29V229"/><path d="M104 29V229"/><path d="M156 29V229"/><path d="M208 29V229"/><path d="M260 29V229"/><path d="M312 29V229"/><path d="M364 29V229"/><path d="M416 29V229"/><path d="M52 209H416"/><path d="M52 169H416"/><path d="M52 129H416"/><path d="M52 89H416"/><path d="M52 49H416"/></g>
-              <path d="M52 29V229H416" fill="none" stroke="#8ca4ac"/>
-              <path d="M52 129H416M208 29V229" fill="none" stroke="#93aab1" stroke-width="1.4"/>
-              <g fill="#485f69" font-size="14" text-anchor="middle"><text x="52" y="250">−120</text><text x="104" y="250">−80</text><text x="156" y="250">−40</text><text x="208" y="250">0</text><text x="260" y="250">40</text><text x="312" y="250">80</text><text x="364" y="250">120</text><text x="416" y="250">160</text><text text-anchor="end" x="39" y="214">−4</text><text text-anchor="end" x="39" y="174">−2</text><text text-anchor="end" x="39" y="134">0</text><text text-anchor="end" x="39" y="94">2</text><text text-anchor="end" x="39" y="54">4</text>
-                <text text-anchor="start" x="14" y="16" font-size="15" data-ko="전류 (pA)">Current (pA)</text>
-                <text x="235" y="277" font-size="15" data-ko="막전압 (mV)">Membrane voltage (mV)</text>
-              </g>
-              <path id="iv-line" d="M52 145L416 33" stroke="#09777a" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-              <circle id="iv-zero" cx="104" cy="129" r="6" fill="white" stroke="#09777a" stroke-width="3"/>
-              <path id="iv-guide" stroke="#be5127" stroke-dasharray="4 4" stroke-width="1.4" fill="none"/>
-              <circle class="iv-pulse" r="13" fill="#ff946d" opacity=".32"/>
-              <circle class="iv-point" r="7" fill="#d75126" stroke="white" stroke-width="2.5"/>
-            </svg>
-            <div class="plot-key"><span id="rev-text"><i></i><span data-ko="역전전위">Reversal</span> <b id="rev-value">−80 mV</b></span><span><i></i><span data-ko="선택한 전압에서의 전류">Selected point</span></span></div>
-          </figure>
-        </div>
-        <div class="challenge">
-          <div>
-            <h3 id="challenge-title" data-ko="순전류가 0이 되는 전압을 찾아보세요.">Find the voltage where net current is zero.</h3>
-            <p id="explain-ion" role="status" aria-live="polite" aria-atomic="true"></p>
-          </div>
-          <button type="button" class="zero-voltage" data-ko="역전전위로 이동">Go to reversal</button>
-        </div>
-      </div>
-      <div class="explainers">
-        <details>
-          <summary><span data-ko="모형의 원리와 계산식">How the model works</span><i class="plus" aria-hidden="true"></i></summary>
-          <p data-ko="이 세포막 모형은 한 번에 한 종류의 양이온만 통과시킵니다. 점의 움직임은 이온의 순이동 방향을 나타냅니다. 역전전위에서는 양쪽으로 이동하는 양이 같아집니다. 점의 개수는 실제 농도와 무관합니다.">This simplified cell membrane lets a single kind of positive ion through at a time. The dots indicate net flow. At the reversal potential, ions travelling in opposite directions balance. The number of dots does not represent concentration.</p>
-          <p class="equation">I = g × (V<sub>m</sub> − E<sub>rev</sub>)</p>
-          <p data-ko="막전압은 세포 안쪽 전위에서 바깥쪽 전위를 뺀 값입니다. 모형에서 전도도는 열리면 20 pS, 닫히면 0입니다. 역전전위는 K⁺ −80 mV, Na⁺ +60 mV, Ca²⁺ +120 mV로 가정했습니다.">Voltage is measured inside relative to outside. The open channel has a fixed conductance of 20 pS. When closed, its conductance is zero. The example reversal potentials are −80 mV for K⁺, +60 mV for Na⁺ and +120 mV for Ca²⁺.</p>
-          <p id="calculation"></p>
-          <p data-ko="그래프는 예시 값으로 계산한 선형 모형입니다. 실제 채널의 성질은 전압과 이온 농도에 따라 달라질 수 있습니다.">The graph uses illustrative values and a straight-line approximation. Real channels can behave differently as voltage and ion concentrations change.</p>
-        </details>
-        <details>
-          <summary><span data-ko="실제 패치클램프 기록과 비교하기">Compare with patch-clamp recordings</span><i class="plus" aria-hidden="true"></i></summary>
-          <p data-ko="Wie 외 연구진의 2021년 Nature 논문에서 그림 1b와 1c를 열어 보세요. 두 곡선에서 같은 전압을 찾은 뒤 높이를 비교하세요. 성장인자를 주면 칼륨 전류에 어떤 변화가 나타날까요?">Open Fig. 1b–c of Wie et al. (Nature, 2021). Find the same voltage on two traces and compare their heights. What happens to the potassium current when neurons receive a growth factor?</p>
-          <p data-ko="논문은 리소좀 막 전체에서 전류를 기록했습니다. 위 체험은 세포막을 예로 들어 전류의 원리를 설명하며, 수치는 교육을 위해 설정했습니다.">The paper measured currents across whole lysosomal membranes. This interactive model illustrates the principle on a cell membrane. Its values are examples independent of the recordings.</p>
-          <div class="story-refs"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/" target="_blank" rel="noopener noreferrer"><span data-ko="논문에서 그림 1b–c 보기">Open paper · Fig. 1b–c</span><span aria-hidden="true"> ↗</span></a>
-            <a href="#research-stories" data-tm-story data-ko="TMEM175 연구 이야기">TMEM175 story</a></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="block highlights" id="publications" aria-labelledby="highlights-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="highlights-title" data-ko="대표 논문">Selected Publications</h2>
-        <a class="text-action" href="publications.html"><span data-ko="전체 논문 보기">All Publications</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h12M6 10h12M6 15h12M2 5h.4M2 10h.4M2 15h.4"/></svg></a>
-      </div>
-      <p class="highlight-info" data-ko="2023년 연구실 설립 이후의 연구와 위진홍 교수의 주요 선행 연구를 함께 소개합니다.">Work from the Wie Lab since its founding in 2023 and earlier studies by Jinhong Wie and colleagues.</p>
-      <div id="selected-papers"></div>
-      <noscript><a href="https://pubmed.ncbi.nlm.nih.gov/?term=%28Wie%2C+Jinhong%5BFAU%5D+OR+ORCID+0000-0002-1095-8867%5BAUID%5D%29+NOT+Published+Erratum%5BPT%5D">Browse Jinhong Wie’s publications on PubMed</a></noscript>
-    </div>
-  </section>
-
-  <section class="block people" id="people" aria-labelledby="people-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="people-title" data-ko="연구실 구성원">Our People</h2>
-        <a class="text-action" href="#lab-life" data-ko="연구실 생활">Explore Lab Life</a>
-      </div>
-      <div class="people-grid">
-        <div class="pi">
-          <img src="assets/professor0.webp" width="354" height="436" alt="Jinhong Wie" loading="lazy">
-          <div>
-            <p class="small-label" data-ko="연구책임자">Principal Investigator</p>
-            <h3 data-ko="위진홍 교수">Jinhong Wie, Ph.D.</h3>
-            <p data-ko="가톨릭대학교 의과대학 생리학교실">Department of Physiology, College of Medicine, The Catholic University of Korea</p>
-            <button class="text-action" data-open="pi" aria-haspopup="dialog"><span data-ko="교수 소개">View Profile</span><i class="plus"></i></button>
-          </div>
-        </div>
-        <div class="roster">
-          <div><h3 data-ko="연구원">Researchers</h3><ul>
-            <li>JunHyeong Seo</li><li>Donghun Lee</li><li>Eunsol Choi</li><li>Chanmi Lee</li><li>Yunkyung Kwon</li>
-          </ul></div>
-          <div><h3 data-ko="연구실 동문">Alumni</h3><ul>
-            <li>Yunjung Oh</li><li>ByungHee Kang</li><li>In Hee Jo</li>
-          </ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block life" id="lab-life" aria-labelledby="life-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="life-title" data-ko="연구실 생활">Lab Life</h2>
-        <button class="text-action" data-open="gallery" aria-haspopup="dialog"><span data-ko="사진 6장 모두 보기">View all 6 photos</span><i class="plus" aria-hidden="true"></i></button>
-      </div>
-      <div class="life-photos">
+      <h2 id="discovery-title" data-ko="연구실 들여다보기">Inside the lab</h2>
+      <div class="diptych">
         <article>
-          <button class="life-photo" data-photo="1" aria-haspopup="dialog" aria-label="Enlarge photo · Two researchers looking at a scientific poster" data-ko-aria="사진 확대 · 학술 포스터를 함께 살펴보는 두 연구자">
-            <img loading="lazy" width="1280" height="1280" src="assets/members3.webp" alt="Two researchers looking at a scientific poster" data-ko-alt="학술 포스터를 함께 살펴보는 두 연구자">
-            <i class="plus" aria-hidden="true"></i>
-          </button>
-          <h3 data-ko="포스터 앞에서">At the poster board</h3>
-          <p data-ko="여러분은 어떤 그림부터 설명하고 싶나요? 포스터 앞에서 그래프 하나를 두고 나눈 대화가 다음 연구 질문으로 이어지기도 합니다.">Which figure would you show first? At a poster session, a conversation about one graph can lead to the next research question.</p>
+          <a class="discovery-image" href="virtual-lab.html#inside-the-cell" aria-label="Watch the paired microscopy film" data-ko-aria="같은 시야의 두 현미경 영상 보기">
+            <img src="assets/mitochondria-pair.webp" alt="A single field in holotomography and Mito-BFP fluorescence" data-ko-alt="같은 시야의 홀로토모그래피와 Mito-BFP 형광 영상" width="1652" height="720" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg></span>
+          </a>
+          <h3 data-ko="하나의 세포, 두 가지 관찰법">One cell, two views</h3>
+          <p data-ko="같은 시야에서 촬영한 홀로토모그래피와 형광 영상을 나란히 보며 미토콘드리아를 찾아보세요.">Follow mitochondria in two views of the same cell, filmed with holotomography and fluorescence microscopy.</p>
+          <div class="path-links"><a class="journal-link" href="virtual-lab.html#inside-the-cell"><span data-ko="세포 영상 보기">Watch the film</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="journal-link" href="virtual-lab.html#virtual-microscopy"><span data-ko="가상 현미경 열기">Use the microscope</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
         </article>
         <article>
-          <button class="life-photo" data-photo="2" aria-haspopup="dialog" aria-label="Enlarge photo · Members of the group together in the laboratory" data-ko-aria="사진 확대 · 실험실에서 함께한 연구실 구성원들">
-            <img loading="lazy" width="1280" height="1280" src="assets/members5.webp" alt="Members of the group together in the laboratory" data-ko-alt="실험실에서 함께한 연구실 구성원들">
-            <i class="plus" aria-hidden="true"></i>
-          </button>
-          <h3 data-ko="실험실에서 함께">Around the bench</h3>
-          <p data-ko="같은 세포 사진도 보는 사람마다 먼저 눈에 들어오는 부분이 다릅니다. 각자 관찰한 것을 이야기하고 어떤 설명이 데이터에 맞는지 함께 생각합니다.">A cell image can look different to each person who sees it. In the lab, we compare observations and ask which explanation fits the data.</p>
-        </article>
-        <article>
-          <button class="life-photo" data-photo="3" aria-haspopup="dialog" aria-label="Enlarge photo · Members of the lab sharing dinner" data-ko-aria="사진 확대 · 연구실 구성원들이 함께한 저녁 식사">
-            <img loading="lazy" width="1280" height="719" src="assets/members1.webp" alt="Members of the lab sharing dinner" data-ko-alt="연구실 구성원들이 함께한 저녁 식사">
-            <i class="plus" aria-hidden="true"></i>
-          </button>
-          <h3 data-ko="실험실 밖의 시간">Beyond the lab</h3>
-          <p data-ko="함께 식사하고 볼링 한 게임을 즐기며 연구실 동료들의 또 다른 모습을 만나는 시간입니다.">A meal together, a round of bowling and time to get to know the people behind the research.</p>
+          <a class="discovery-image" href="lab-life.html" aria-label="Life in the Lab" data-ko-aria="연구실 생활 보기">
+            <img src="assets/members0.webp" alt="The Wie Lab team" data-ko-alt="연구실 단체 사진" width="514" height="289" loading="lazy">
+          </a>
+          <h3 data-ko="연구실에서의 첫걸음">Your first research project</h3>
+          <p data-ko="세포 사진에서 질문을 찾고, 직접 길이를 재고, 관찰한 내용을 동료에게 소개하는 4주간의 예시 프로젝트를 살펴보세요.">See how a question about a cell can become a four-week student project, from the first observation to presenting your findings.</p>
+          <div class="path-links"><a class="journal-link" href="join.html#first-project"><span data-ko="첫 연구 프로젝트">Explore the project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="journal-link" href="people.html"><span data-ko="구성원 만나기">Meet our team</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="block students" id="students" aria-labelledby="students-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="students-title" data-ko="학생 안내">For Students</h2>
-        <a class="text-action" href="#student-faq"><span data-ko="자주 묻는 질문">Student FAQ</span><span aria-hidden="true">↓</span></a>
-      </div>
-      <section class="first-study" id="first-project" aria-labelledby="first-title">
-        <div class="first-intro">
-          <h3 id="first-title" data-ko="나의 첫 연구 프로젝트">Your First Research Project</h3>
-          <p data-ko="학생의 첫 4주를 가정한 체험 예시입니다. 실제 주제와 기간은 참여 전 상담에서 정합니다.">Try a sample four-week project. The topic and schedule of an actual placement are discussed with the lab.</p>
-        </div>
-        <div class="first-weeks" role="group" aria-label="Choose a week" data-ko-aria="주차 선택">
-          <button type="button" data-switch="week" aria-pressed="true" aria-controls="field-week1"><span data-ko="1주 차">Week 1</span><strong data-ko="질문 찾기">Ask</strong></button>
-          <button type="button" data-switch="week" aria-pressed="false" aria-controls="field-week2"><span data-ko="2주 차">Week 2</span><strong data-ko="관찰하기">Observe</strong></button>
-          <button type="button" data-switch="week" aria-pressed="false" aria-controls="field-week3"><span data-ko="3주 차">Week 3</span><strong data-ko="측정하기">Measure</strong></button>
-          <button type="button" data-switch="week" aria-pressed="false" aria-controls="field-week4"><span data-ko="4주 차">Week 4</span><strong data-ko="발표하기">Present</strong></button>
-        </div>
-        <div class="first-pages" aria-live="polite">
-          <article id="field-week1">
-            <div>
-              <h4 data-ko="한 가닥처럼 보이는 두 구조는 정말 이어져 있을까요?">When two threads meet, are they really connected?</h4>
-              <p data-ko="지도에서 리소좀과 미토콘드리아를 연결한 선을 눌러 보세요. 서로 다른 두 구조도 아주 가까이 있을 수 있습니다. 사진에서 두 가닥을 하나로 셀지 결정하려면 무엇을 알아야 할까요?">Select the connection between a lysosome and a mitochondrion. Two distinct structures can sit very close together. What evidence would you need before counting two threads in an image as one?</p>
-            </div>
-            <div>
-              <p data-ko="노트에 남길 것 · 관찰로 답할 질문 한 문장">Notebook · One question you can investigate in an image</p>
-              <a class="work-cta" href="#explore-organelles" data-map-jump="lum" data-ko="두 구조 살펴보기">Explore the connection</a>
-            </div>
-          </article>
-          <article id="field-week2" hidden>
-            <div>
-              <h4 data-ko="같은 미토콘드리아가 두 영상에서 어떻게 보일까요?">How does one mitochondrion look in two views?</h4>
-              <p data-ko="토모큐브의 홀로토모그래피(HT) 영상과 Mito-BFP 형광 영상을 나란히 보세요. 파란 선 하나를 골라 흑백 영상에서 찾아보고, 선의 끝이 모호한 곳을 적어 보세요.">Pause the paired Tomocube holotomography (HT) and Mito-BFP fluorescence movie. Find one blue strand in the grayscale field and describe where it becomes difficult to follow.</p>
-            </div>
-            <div>
-              <p data-ko="노트에 남길 것 · 두 화면에서 공통으로 보이는 부분과 다른 부분">Notebook · One feature the views share and one difference</p>
-              <a class="work-cta" href="#inside-the-cell" data-film="mitochondria-pair" data-ko="같은 시야 비교하기">Compare the two views</a>
-            </div>
-          </article>
-          <article id="field-week3" hidden>
-            <div>
-              <h4 data-ko="측정 기준을 바꾸면 그래프가 어떻게 달라질까요?">What changes when you change the measurement rule?</h4>
-              <p data-ko="가상 현미경에서 끝점 두 개를 잇고, 같은 구간의 굴곡을 따라 다시 재 보세요. 두 값을 그래프에 추가합니다. 전기생리학에서는 이온채널 체험의 전류–전압 그래프에서 전압 하나를 고정하고 이온을 바꿔 보세요.">Measure the straight path and the curved path between the same two endpoints. Add both to the chart. For a second comparison, hold voltage constant in the ion channel model and switch ions on the current–voltage graph.</p>
-              <a class="study-sub" href="#explore-ion-channels" data-ko="전류–전압 그래프 읽기">Read the current–voltage graph</a>
-            </div>
-            <div>
-              <p data-ko="노트에 남길 것 · 두 측정값과 비교할 때 고정한 조건">Notebook · Two measurements and what you held constant</p>
-              <a class="work-cta" href="#virtual-microscopy" data-ko="길이 측정하기">Measure a branch</a>
-            </div>
-          </article>
-          <article id="field-week4" hidden>
-            <div>
-              <h4 data-ko="그림 한 장으로 무엇을 설명할 수 있을까요?">What can you explain with one figure?</h4>
-              <p data-ko="사진과 두 측정값을 한 장에 놓고 1분 동안 설명해 보세요. 어디서부터 어디까지 쟀나요? 두 값이 다른 이유는 무엇일까요? 한 장의 사진으로 판단하기 어려운 점도 하나 적어 보세요.">Put your image and the two lengths on a slide. Give a one-minute explanation. Where did you start and stop? Why might the values differ? End with one question the image leaves open.</p>
-              <a class="study-sub" href="#virtual-microscopy" data-ko="내 측정값 확인하기">Revisit your measurements</a>
-            </div>
-            <div>
-              <p data-ko="미니 발표 · 관찰한 사실, 해석, 다음 질문을 한 문장씩">Mini talk · One observation, one interpretation and one next question</p>
-              <a class="work-cta" href="#join" data-ko="연구 참여 문의 방법">How to contact us</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <div class="student-grid">
-        <div class="interests">
-          <p class="interest-intro" data-ko="연구실에서 어떤 질문을 탐구해 보고 싶으세요?">What would you like to investigate in the lab?</p>
-          <div class="switchset topics-list" role="group" aria-label="Research interest" data-ko-aria="관심 분야">
-          <button type="button" data-switch="interest" aria-pressed="true" aria-controls="imaging"><span data-ko="세포 관찰">Cell imaging</span></button>
-          <button type="button" data-switch="interest" aria-pressed="false" aria-controls="current"><span data-ko="전기 신호">Ion channels</span></button>
-          <button type="button" data-switch="interest" aria-pressed="false" aria-controls="illness"><span data-ko="질환 연구">Disease</span></button>
-        </div>
-          <div class="track-list" aria-live="polite">
-            <article id="imaging">
-              <h3 data-ko="세포 사진에서 무엇을 측정해 볼까요?">What would you measure in a cell image?</h3>
-              <p data-ko="파란 형광 사진에서 미토콘드리아 하나를 고른 다음 흑백 사진에서 찾아보세요. 두 사람이 그린 윤곽이 서로 다르다면, 미토콘드리아의 끝을 어디로 정하면 좋을까요?">Find a mitochondrion in the blue image, then look for it in the gray one. If two students trace its outline differently, how could they agree on where it ends?</p>
-              <div class="learn">
-                <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
-                <p data-ko="영상마다 어떤 정보가 담겼는지 비교하고, 길이를 재는 기준을 정해 측정값이 달라지는 이유를 설명해 봅니다.">Compare imaging methods, define a measurement and explain the uncertainty in it.</p>
-              </div>
-              <a href="#inside-the-cell" data-compare-link class="text-action"><span data-ko="두 영상 비교하기">Compare the two views</span><span aria-hidden="true">↑</span></a>
-              <a href="#virtual-microscopy" class="text-action" data-ko="미토콘드리아 길이 재기">Measure a mitochondrion</a>
-            </article>
-            <article id="current" hidden>
-              <h3 data-ko="이온채널이 열리면 그래프에 어떤 흔적이 남을까요?">What does an open channel look like on a graph?</h3>
-              <p data-ko="이온이 막을 통과하면 작은 전류가 흐릅니다. 같은 전압에서 기록한 두 그래프를 떠올려 보세요. 한쪽에서 더 큰 전류가 기록됐다면 어떤 이유가 있을까요?">Ions moving across a membrane generate a tiny current. Imagine two recordings at the same voltage. If one trace rises higher, what might explain the difference?</p>
-              <div class="learn">
-                <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
-                <p data-ko="패치클램프로 기록한 전류 그래프를 읽고 전류의 크기를 비교하면서 이온채널의 기능을 해석합니다.">Read a patch-clamp trace, compare current amplitudes and connect electrical signals to channel function.</p>
-              </div>
-              <a class="text-action" href="#explore-ion-channels"><span data-ko="이온채널 체험하기">Explore Ion Channels</span><span aria-hidden="true">↑</span></a>
-              <button data-open="channels" aria-haspopup="dialog" class="text-action"><span data-ko="리소좀 이온채널 알아보기">Explore lysosomal channels</span><span aria-hidden="true">+</span></button>
-            </article>
-            <article id="illness" hidden>
-              <h3 data-ko="어떤 신경세포는 왜 스트레스에 더 잘 견딜까요?">Why do some neurons survive stress better than others?</h3>
-              <p data-ko="파킨슨병 발병 위험과 관련된 리소좀 칼륨 채널 TMEM175 연구를 살펴보세요. 논문의 그림 하나를 골라 그래프에서 세포에 관해 어떤 사실을 읽을 수 있는지 생각해 보세요.">Our work on TMEM175 asks how changes in a lysosomal potassium channel relate to Parkinson’s disease risk. Start with one figure. What does the graph tell you about the cells?</p>
-              <div class="learn">
-                <h4 data-ko="배워 볼 수 있는 것">Skills to explore</h4>
-                <p data-ko="논문을 그림별로 읽고 관찰된 사실과 해석을 구분하면서 다음에 확인할 질문을 정해 봅니다.">Read a paper figure by figure, distinguish observation from interpretation and propose a follow-up question.</p>
-              </div>
-              <a class="text-action" href="#research-stories" data-tm-story><span data-ko="TMEM175 연구 이야기">TMEM175 story</span><span aria-hidden="true">↑</span></a>
-              <button data-open="featured" aria-haspopup="dialog" class="text-action"><span data-ko="대표 논문 해설 보기">Read the study overview</span><span aria-hidden="true">+</span></button>
-            </article>
-          </div>
-        </div>
-        <div class="inquiry" id="join">
-          <h3 data-ko="연구 참여 문의">Write to the lab</h3>
-          <p data-ko="관심 분야와 과정을 고르면 메일 예시가 바뀝니다. 대괄호 안을 본인에게 맞게 바꿔 주세요.">Choose an interest and a study level to see a sample email. Replace the text in brackets with your own details.</p>
-          <div class="switchset levels" role="group" aria-label="Level of study" data-ko-aria="희망 과정">
-            <button type="button" data-level="undergrad" aria-controls="sample" aria-pressed="true" data-ko="학부생 연구 참여">Undergraduate</button>
-            <button type="button" data-level="graduate" aria-controls="sample" aria-pressed="false" data-ko="대학원 진학">Graduate study</button>
-          </div>
-          <div class="draft" id="sample" aria-live="polite" aria-atomic="true">
-            <h4 id="subject"></h4>
-            <p id="message"></p>
-          </div>
-          <div class="mail-tools">
-            <a id="write-email" class="btn btn-coral" href="mailto:catholicphysiology@gmail.com" data-ko="메일 앱에서 작성">Open email app</a>
-            <button type="button" id="copy-draft" aria-live="polite" data-ko="예시 복사">Copy draft</button>
-          </div>
-          <a class="mail-address" href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a>
-        </div>
-      </div>
-      <div class="questions" id="student-faq">
-        <h3 data-ko="자주 묻는 질문">Student FAQ</h3>
-        <div>
-          <details><summary><span data-ko="실험 경험이 없는데 무엇부터 시작하면 좋을까요?">I’m new to research. Where can I start?</span><i class="plus" aria-hidden="true"></i></summary>
-            <p data-ko="‘세포 속 관찰’에서 짧은 영상을 하나 골라 보세요. 직접 관찰한 사실 한 가지와 궁금해진 점 한 가지를 적어 보세요. 지금까지 공부한 내용과 배우고 싶은 점을 함께 알려 주시면 좋습니다.">Watch one short film in Inside the Cell. Write down one thing you saw and one question it raised. Tell us what you have studied so far and what you’d like to learn.</p>
-          </details>
-          <details><summary><span data-ko="학부생도 방학 중 연구 참여를 문의할 수 있나요?">Can I ask about an undergraduate placement?</span><i class="plus" aria-hidden="true"></i></summary>
-            <p data-ko="네. 희망하는 기간과 일주일 중 참여 가능한 요일을 알려 주세요. 그 기간에 참여할 수 있는 연구 주제가 있는지 함께 문의해 주세요.">Yes. Include your preferred dates and the days you could be in the lab each week. Ask which projects might be available during that period.</p>
-          </details>
-          <details><summary><span data-ko="대학원 진학과 연구비 지원은 어떻게 알아보나요?">How do I ask about graduate study and funding?</span><i class="plus" aria-hidden="true"></i></summary>
-            <p data-ko="희망 학위 과정과 입학 시기를 알려 주세요. 해당 시기에 가능한 연구 주제, 지도 방식, 지원 조건을 문의하시면 됩니다. 정식 지원 자격과 일정은 대학원 모집 요강에서 확인해 주세요.">Tell us which degree and entry term you have in mind. Ask about current projects, supervision and funding for that term. Check the university’s admissions notice for formal requirements and deadlines.</p>
-          </details>
-          <details><summary><span data-ko="첫 면담에서는 어떤 질문을 하면 좋을까요?">What could I ask in a first meeting?</span><i class="plus" aria-hidden="true"></i></summary>
-            <p data-ko="논문 속 그림이나 홈페이지의 사진을 하나 골라 보세요. 연구팀이 어떻게 해석했는지, 학생이 직접 탐구할 수 있는 부분은 무엇인지, 연구 과정에서 어떻게 피드백을 받는지 물어보세요.">Choose a figure from a paper or an image on this site. Ask how the team interpreted it, which part a student could explore and how you would get feedback on your work.</p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="block contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid">
-      <div>
-        <h2 id="contact-title" data-ko="연락처와 오시는 길">Contact &amp; Location</h2>
-        <address>
-          <strong data-ko="가톨릭대학교 의과대학 생리학교실">The Catholic University of Korea</strong>
-          <span data-ko="서울특별시 서초구 반포대로 222 (06591)">Department of Physiology, College of Medicine</span>
-          <span data-ko="옴니버스파크 의과대학 6층 6109호">Room 6109, 6F, Omnibus Park</span>
-          <span class="en-only">222 Banpo-daero, Seocho-gu, Seoul 06591, Republic of Korea</span>
-        </address>
-        <div class="email"><a href="mailto:catholicphysiology@gmail.com">catholicphysiology@gmail.com</a>
-        <button class="icon-btn" id="copy-email" aria-label="Copy email address" data-ko-aria="이메일 주소 복사"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button><span class="toast" role="status"></span></div>
-        <a class="text-action collaborate" href="mailto:catholicphysiology@gmail.com?subject=The%20Wie%20Lab%20%7C%20Research%20collaboration" data-ko="공동 연구 제안">Propose a collaboration</a>
-        <div class="maps">
-          <button class="text-action" data-open="map" aria-haspopup="dialog"><span data-ko="교내 약도">Campus Map</span><i class="plus"></i></button>
-          <a class="text-action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=가톨릭대학교+성의교정+옴니버스파크+서울+서초구+반포대로+222" data-ko="Google 지도">Google Maps</a>
-        </div>
-      </div>
-      <img src="assets/location1.webp" width="680" height="380" alt="Omnibus Park on the university campus" data-ko-alt="가톨릭대학교 옴니버스파크 전경" loading="lazy">
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <div class="foot-main">
-      <a class="brand" href="index.html#home" aria-label="The Wie Lab"><svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" class="lab-mark">
+      <a class="brand" href="index.html" aria-label="The Wie Lab"><svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" class="lab-mark">
 <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
 <path d="M47.5 16.2C51 22 51 32 46 39.3C39 50.2 25 53 14.2 46.5C3 39.9 1.1 28.4 6.5 17.4C12.6 5.2 27-.1 38.6 6"/>
 <path d="M41.6 17.3C45.7 23 45.6 30.6 40.4 37.1C34.2 44.8 23.4 45.6 16.2 39.8C10 34.8 9.1 26.8 13 19.9C16.8 13 23.4 10 29.4 10.5"/>
 <path d="M32.4 17.2C26 14.4 18.5 19 17.2 26.3C15.9 33.3 22.6 39.4 30.1 36.9C35.9 35 39.7 28.3 37 22.6"/>
 </g><circle cx="44.9" cy="9.2" r="4.45" fill="#ff956e"/><circle cx="27.5" cy="26.9" r="4.7" fill="#ff956e"/></svg>The Wie Lab</a>
       <div><strong data-ko="가톨릭대학교 의과대학 생리학교실">Department of Physiology, College of Medicine</strong><span data-ko="세포소기관 네트워크 연구실">The Catholic University of Korea</span></div>
-      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%28Wie%2C+Jinhong%5BFAU%5D+OR+ORCID+0000-0002-1095-8867%5BAUID%5D%29+NOT+Published+Erratum%5BPT%5D" target="_blank" rel="noopener">PubMed</a>
+      <a href="join.html#contact" data-ko="연락처와 오시는 길">Contact &amp; location</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Wie%2C+Jinhong%5BFull+Author+Name%5D" target="_blank" rel="noopener">PubMed</a>
       <a href="https://sites.google.com/view/wielab/" data-ko="기존 홈페이지" target="_blank" rel="noopener">Original site</a>
     </div>
     <div class="foot-base"><span>© 2026 The Wie Lab</span><span data-ko="첫 화면과 연구 주제의 삽화는 AI로 만든 개념도입니다.">The hero and research illustrations are AI-generated.</span></div>
