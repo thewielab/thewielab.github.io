@@ -1,5 +1,4 @@
 // Publications by Jinhong Wie and co-authors. Bibliographic records from NCBI PubMed.
-// Add a new record at the top of the list. Use an existing topic code.
 window.WIE_PAPERS = [
   {
     "year": 2026,
@@ -39,8 +38,7 @@ window.WIE_PAPERS = [
     "details": "328, 121903",
     "authors": "Sung DJ, Park S, Noh HJ, Golpasandi S, Eun SH, Lee H, Kim B, Wie J, Seo MS, Park SW, Bae YM",
     "doi": "10.1016/j.lfs.2023.121903",
-    "topic": "channels",
-    "correction": "38851942"
+    "topic": "channels"
   },
   {
     "year": 2023,
@@ -80,8 +78,7 @@ window.WIE_PAPERS = [
     "details": "591(7850), 431–437",
     "authors": "Wie J, Liu Z, Song H, Tropea TF, Yang L, Wang H, Liang Y, Cang C, Aranda K, Lohmann J, Yang J, Lu B, Chen-Plotkin AS, Luk KC, Ren D",
     "doi": "10.1038/s41586-021-03185-z",
-    "topic": "organelle",
-    "correction": "33790472"
+    "topic": "organelle"
   },
   {
     "year": 2020,
