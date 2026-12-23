@@ -40,6 +40,13 @@ HTML 요소의 영문은 태그 안에, 국문은 `data-ko`에 있습니다. 연
 - 이온채널 체험은 세포막을 사이에 둔 단일 이온의 흐름을 보여 주는 교육용 선형 모형입니다. 전압은 세포 안쪽에서 바깥쪽 전위를 뺀 값이며, 양전하가 밖으로 나가면 전류가 양수입니다. 채널이 열리면 전류(pA)는 전도도(pS) × (막전압 − 역전전위)(mV) ÷ 1,000입니다. 닫히면 전류는 0입니다.
 - 전도도와 역전전위는 설명을 위해 선택한 예시 값입니다. 실제 리소좀 전류는 [논문 그림 1b–c](https://pmc.ncbi.nlm.nih.gov/articles/PMC7979525/)에서 확인할 수 있습니다.
 
+### 세포소기관 지도와 학생 체험
+
+- [세포소기관 지도](https://thewielab.github.io/?lang=ko#explore-organelles)의 위치와 모양은 교육용 개념도입니다. 점선은 기능적 관계를 뜻합니다. 구조와 연결에 관한 두 언어의 설명과 PubMed 번호는 `explore.js`의 `structures`와 `routes`에서 관리합니다. `papers.js`에 실린 위진홍 교수 참여 논문은 배경 문헌과 구분합니다.
+- [가상 현미경](https://thewielab.github.io/?lang=ko#virtual-microscopy)은 `assets/mitochondria-pair.webp`의 왼쪽 HT와 오른쪽 Mito-BFP를 같은 화면 좌표에서 보여 줍니다. 각 826 × 720픽셀, 표시된 5 µm 눈금은 약 54픽셀입니다. 교육용 2차원 길이는 각 선분의 픽셀 거리를 더해 5/54를 곱한 근삿값입니다. 화면 배율은 계산에 영향을 주지 않습니다. 예시 선은 연습용으로 정한 한 구간입니다. 사진 교체 시 영상 정렬, 눈금, 예시 좌표를 다시 확인하세요.
+- 사용자가 그린 선과 그 길이는 페이지를 벗어나면 사라질 수 있습니다. 측정표는 사용자의 기기에서 CSV로 저장하며 서버로 보내지 않습니다.
+- [첫 연구 프로젝트](https://thewielab.github.io/?lang=ko#first-project)는 학생 안내 안의 4주 체험 예시입니다. 일정과 문구는 `index.html`의 `first-project`에서 수정합니다. 세 기능의 화면 스타일은 `explore.css`에 있습니다.
+
 ## 자료 출처와 범위
 
 - 연구실 명칭, 연구 방향, 사진과 소속은 [기존 홈페이지](https://sites.google.com/view/wielab/), [연구 분야](https://sites.google.com/view/wielab/research), [교수 소개](https://sites.google.com/view/wielab/professor), [구성원](https://sites.google.com/view/wielab/members), [오시는 길](https://sites.google.com/view/wielab/location)에서 확인했습니다.

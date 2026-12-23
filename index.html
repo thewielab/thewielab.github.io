@@ -17,11 +17,13 @@
 <link rel="preload" href="assets/fonts/reader.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/lysosome.webp" as="image">
 <link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="explore.css?v=1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ResearchOrganization","url":"https://thewielab.github.io/","name":"Organelle Network Laboratory","alternateName":["The Wie Lab","Wie Lab","Organelle Network Lab"],"parentOrganization":{"@type":"CollegeOrUniversity","name":"The Catholic University of Korea"},"email":"catholicphysiology@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Room 6109, Omnibus Park, 222 Banpo-daero, Seocho-gu","addressLocality":"Seoul","postalCode":"06591","addressCountry":"KR"},"member":{"@type":"Person","name":"Jinhong Wie","alternateName":"위진홍","jobTitle":"Principal Investigator"},"foundingDate":"2023","sameAs":"https://sites.google.com/view/wielab/"}
 </script>
 <script src="papers.js" defer></script>
 <script src="site.js?v=3" defer></script>
+<script src="explore.js?v=1" defer></script>
 </head>
 <body class="landing">
 <a href="#main" class="skip" data-ko="본문으로 건너뛰기">Skip to content</a>
@@ -45,8 +47,11 @@
       <div class="nav-group">
         <button type="button" class="section-toggle" aria-expanded="false" aria-controls="links-explore" data-ko="체험">Explore</button>
         <div class="subnav" id="links-explore">
+          <a href="#explore-organelles" data-nav="explore-organelles" data-ko="세포소기관 지도">Explore Organelles</a>
           <a href="#inside-the-cell" data-nav="inside-the-cell" data-ko="세포 속 관찰">Inside the Cell</a>
+          <a href="#virtual-microscopy" data-nav="virtual-microscopy" data-ko="가상 현미경">Virtual Microscopy</a>
           <a href="#explore-ion-channels" data-nav="explore-ion-channels" data-ko="이온채널 체험">Explore Ion Channels</a>
+          <a href="#first-project" data-nav="first-project" data-ko="첫 연구 프로젝트">First Research Project</a>
         </div>
       </div>
       <a href="#publications" data-nav="publications" data-ko="논문">Publications</a>
@@ -123,6 +128,111 @@
           </div>
         </div>
       </details>
+    </div>
+  </section>
+
+  <section class="block atlas" id="explore-organelles" aria-labelledby="atlas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="atlas-title" data-ko="세포소기관 지도">Explore Organelles</h2>
+        <a class="text-action" href="#virtual-microscopy" data-ko="가상 현미경으로 관찰하기">Open the virtual microscope</a>
+      </div>
+      <p class="work-lead" data-ko="구조를 누르면 어떤 일을 하는지, 점선을 누르면 두 구조가 어떻게 연결되는지 볼 수 있습니다.">Select a structure to learn what it does, or a dotted line to see how two structures interact.</p>
+      <div class="atlas-layout">
+        <div class="cell-box">
+          <div class="cell-figure" role="group" aria-label="Cell diagram with five structures and five connections" data-ko-aria="세포의 다섯 구조와 다섯 연결을 선택하는 개념도">
+            <svg class="atlas-svg" width="660" height="500" viewBox="0 0 660 500" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="a-body" cx=".42" cy=".33" r=".74"><stop stop-color="#134b58"/><stop offset=".57" stop-color="#0b3448"/><stop offset=".9" stop-color="#10283f"/><stop offset="1" stop-color="#225869"/></radialGradient>
+                <linearGradient id="a-shell" x1=".1" y1="0" x2=".84" y2="1"><stop stop-color="#4a9ab2"/><stop offset=".4" stop-color="#acedea"/><stop offset=".68" stop-color="#4b9bba"/><stop offset="1" stop-color="#96ddce"/></linearGradient>
+                <radialGradient id="a-nuc" cx=".3" cy=".2" r=".87"><stop stop-color="#667fb2"/><stop offset=".62" stop-color="#354f81"/><stop offset="1" stop-color="#122f50"/></radialGradient>
+                <linearGradient id="a-er" x1="0" y1="0" x2=".9" y2=".9"><stop stop-color="#aeeadf"/><stop offset=".4" stop-color="#36b8b2"/><stop offset=".68" stop-color="#218e9e"/><stop offset="1" stop-color="#8be4d6"/></linearGradient>
+                <radialGradient id="a-lys" cx=".32" cy=".22" r=".83"><stop stop-color="#ffd8a2"/><stop offset=".3" stop-color="#e89355"/><stop offset=".72" stop-color="#b84d37"/><stop offset=".91" stop-color="#943447"/><stop offset="1" stop-color="#e57654"/></radialGradient>
+                <linearGradient id="a-mito" x1=".1" x2=".4" y1="0" y2=".97"><stop stop-color="#ffd3b8"/><stop offset=".3" stop-color="#fc856a"/><stop offset="1" stop-color="#ad3e54"/></linearGradient>
+                <linearGradient id="a-stack" x1="0" x2=".75" y1=".1" y2=".88"><stop stop-color="#f9edb1"/><stop offset=".48" stop-color="#e4bb6d"/><stop offset="1" stop-color="#c7783b"/></linearGradient>
+                <pattern id="a-grain" patternUnits="userSpaceOnUse" width="83" height="97">
+                  <g fill="#a8e2e7"><circle cx="9" cy="38" r="1.3"/><circle cx="66" cy="5" r="1.5"/><circle cx="51" cy="86" r="2"/><circle cx="77" cy="62" r="1.4"/><circle cx="21" cy="79" r="1.7"/><circle cx="37" cy="10" r="1.1"/><circle cx="57" cy="42" r="2.1"/><circle cx="3" cy="66" r="1"/><circle cx="38" cy="57" r="1.35"/></g>
+                  <g fill="none" stroke="#83c7d4"><circle cx="29" cy="28" r="3"/><circle cx="41" cy="66" r="1.8"/></g>
+                </pattern>
+                <path id="a-cell" d="M73 125C139 43 242 27 348 43C420 54 516 23 591 99C668 177 642 323 561 396C471 477 351 474 257 459C174 445 82 441 43 352C9 272 14 198 73 125Z"/>
+                <path id="a-fold" d="M-55 9Q-60 16 -48 17Q-14 4 21 12C43 17 49 34 60 26Q68 20 56 15C37 7 34 -4 1 -4Q-41 -5 -55 9Z"/>
+              </defs>
+              <g data-region="pm" class="cell-organ">
+                <use href="#a-cell" fill="url(#a-body)" stroke="#337585" stroke-width="13"/>
+                <use href="#a-cell" fill="url(#a-grain)" fill-opacity=".21" stroke="url(#a-shell)" stroke-width="11" stroke-dasharray="1.5 5.4"/>
+                <use href="#a-cell" stroke="#94deed" stroke-opacity=".85" stroke-width="2"/>
+                <path d="M601 285q-12 -5 -4 -16l43 -3q10 6 1 12l-19 4M598 307q-10 -10 3 -13l33 -5q11 4 4 13Z" fill="#82b4f2" stroke="#c3e5ff" stroke-width="2"/>
+              </g>
+              <g opacity=".88" transform="translate(178 155) rotate(-23)">
+                <ellipse rx="73" ry="60" fill="url(#a-nuc)" stroke="#85aac9" stroke-width="2.6"/>
+                <ellipse rx="67" ry="55" fill="url(#a-grain)" fill-opacity=".38" stroke="#8095d7" stroke-width="1.3"/>
+                <ellipse cx="-15" cy="3" rx="24" ry="20" fill="url(#a-nuc)" stroke="#7a99d6"/>
+                <path d="M-57 -16Q-8 -46 15 -33T55 2M0 34Q33 25 40 7" fill="none" stroke="#b4beff" stroke-width="2" opacity=".45"/>
+              </g>
+              <g data-region="er" class="cell-organ" fill="none">
+                <g stroke="url(#a-er)" stroke-width="10">
+                  <path d="M124 108Q159 73 206 76C251 77 263 111 263 134S280 180 253 208Q214 241 150 233"/>
+                  <path d="M153 75Q195 51 239 70T278 134C282 172 324 184 304 213S259 220 217 249"/>
+                  <path d="M289 106C311 107 324 126 319 142C315 170 351 167 331 187Q314 204 341 217M262 220Q278 236 301 233"/>
+                  <path d="M290 132Q267 135 276 160M299 178Q274 179 272 193M272 191Q271 211 289 210Q311 205 295 190M198 230Q213 212 234 214M313 132Q337 102 347 138Q352 149 341 162M105 210Q110 240 161 249"/>
+                </g>
+                <g stroke="#b0fff2" opacity=".65" stroke-width="1.3">
+                  <path d="M151 84C216 56 261 95 259 135S281 216 182 229M222 245Q258 222 282 223T294 179M316 143Q314 160 328 171"/>
+                </g>
+                <path d="M135 69Q238 19 279 94M170 241Q238 251 277 212M268 145Q267 179 281 186" stroke="#bfe9d5" stroke-width="4.6" stroke-dasharray=".4 10"/>
+                <path d="M151 82Q262 52 269 144T180 236" stroke="transparent" stroke-width="62"/>
+              </g>
+              <g data-region="golgi" class="cell-organ" transform="translate(492 157) rotate(26)" fill="url(#a-stack)" stroke="#ffe3a0" stroke-width="1.5">
+                <use href="#a-fold" transform="translate(0 -52) scale(.81 .95)"/>
+                <use href="#a-fold" transform="translate(0 -32) scale(.97 .95)"/>
+                <use href="#a-fold" transform="translate(0 -11) scale(1.14 .95)"/>
+                <use href="#a-fold" transform="translate(0 12) scale(1.02 .95)"/>
+                <use href="#a-fold" transform="translate(0 33) scale(.76 .92)"/>
+                <circle cx="-71" cy="-31" r="8"/><circle cx="-82" cy="6" r="5"/><circle cx="-52" cy="61" r="6"/><circle cx="59" cy="-34" r="5"/><circle cx="70" cy="9" r="7"/><circle cx="61" cy="61" r="4"/>
+              </g>
+              <g data-region="lyso" class="cell-organ" transform="translate(161 326)">
+                <circle r="58" fill="#fcab75" opacity=".14"/>
+                <circle r="50" fill="url(#a-lys)" stroke="#ffce8d" stroke-width="3"/>
+                <circle r="45" stroke="#ffccb3" stroke-width="1.4" opacity=".8"/>
+                <path d="M-34 -20A42 42 0 0 1 -4 -40" fill="none" stroke="#ffefcf" stroke-width="3.5"/>
+                <g fill="url(#a-lys)" stroke="#ffbc85" stroke-width="1.3">
+                  <circle cx="-19" cy="8" r="11"/><circle cx="14" cy="-13" r="14"/><circle cx="17" cy="17" r="8"/><circle cx="-10" cy="-21" r="5"/><circle cx="-7" cy="29" r="4"/><circle cx="32" cy="3" r="4"/>
+                </g>
+                <path d="M-35 23Q-4 -4 19 33M-9 -13Q-15 8 13 4M-33 -10Q-21 -35 27 -24" stroke="#fff0ad" stroke-dasharray=".1 9" stroke-width="5"/>
+              </g>
+              <g data-region="mito" class="cell-organ" transform="translate(426 338) rotate(-18)">
+                <path d="M-88 -3C-86 -42 -40 -50 0 -37C30 -27 93 -44 95 -3C97 27 61 46 6 37C-45 30 -85 45 -88 -3Z" fill="url(#a-mito)" stroke="#ffb38a" stroke-width="3"/>
+                <path d="M-77 -5C-76 -28 -43 -42 -2 -28C40 -15 71 -35 83 -8Q89 27 32 29C-15 18 -76 40 -77 -5Z" fill="#923859" stroke="#f99b88" stroke-width="2"/>
+                <path d="M-65 -24Q-45 -6 -62 14M-45 20Q-30 7 -42 -17T-22 -29M-25 -30Q-6 -15 -18 4T-9 24M0 23Q14 5 7 -16M28 -20Q35 -8 24 6T29 28M49 24Q41 15 52 -1T52 -23M73 -18Q55 12 68 20" stroke="#ffac86" stroke-width="6"/>
+                <path d="M-61 -24Q-44 -7 -56 11M-41 20Q-26 5 -38 -18M-20 -29Q-3 -14 -14 4T-7 20M5 24Q18 6 11 -13M33 -18Q39 -7 28 7M53 22Q46 14 56 0" stroke="#ffddae" stroke-width="1.5"/>
+              </g>
+              <g class="atlas-lines">
+                <path data-route="lum" d="M216 325Q279 364 341 348"/>
+                <path data-route="erl" d="M207 233Q181 249 170 272"/>
+                <path data-route="erm" d="M312 223C318 265 401 250 413 302"/>
+                <path data-route="erg" d="M352 133Q386 103 425 139"/>
+                <path data-route="gpm" d="M547 185Q598 198 613 266"/>
+              </g>
+            </svg>
+            <button type="button" class="part-label" data-part="lyso" style="left:24%;top:81%" data-ko="리소좀">Lysosome</button>
+            <button type="button" class="part-label" data-part="mito" style="left:64%;top:83%" data-ko="미토콘드리아">Mitochondrion</button>
+            <button type="button" class="part-label" data-part="er" style="left:39%;top:8%" data-ko="소포체">ER</button>
+            <button type="button" class="part-label" data-part="golgi" style="left:75%;top:12%" data-ko="골지체">Golgi</button>
+            <button type="button" class="part-label" data-part="pm" style="left:88%;top:63%" data-ko="세포막">Membrane</button>
+          </div>
+          <div class="cell-legend"><span data-ko="개념도 · 실제 비율과 다름">Schematic · Not to scale</span><span><i aria-hidden="true"></i><span data-ko="연결 선택">Select a connection</span></span></div>
+        </div>
+        <div class="atlas-notes">
+          <label for="cell-choice" class="visually-lab" data-ko="구조 또는 연결 선택">Choose a structure or connection</label>
+          <div class="atlas-choice"><select id="cell-choice"></select></div>
+          <div id="atlas-page" aria-live="polite" aria-atomic="true">
+            <h3 id="map-question"></h3>
+            <p id="map-answer"></p>
+            <a class="work-cta" id="map-next" href="#virtual-microscopy"></a>
+            <div class="atlas-sources" id="map-citations"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -231,7 +341,10 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="cell-title" data-ko="세포 속 관찰">Inside the Cell</h2>
+        <div class="its-links">
+          <a class="text-action" href="#virtual-microscopy" data-ko="가상 현미경">Virtual Microscopy</a>
         <button class="text-action" data-open="methods" aria-haspopup="dialog"><span data-ko="연구 방법과 장비">Our Methods</span><span class="plus" aria-hidden="true"></span></button>
+        </div>
       </div>
       <div class="switchset screen-list" role="group" aria-label="Choose an observation" data-ko-aria="관찰 주제 선택">
           <button type="button" data-switch="cell" aria-pressed="true" aria-controls="mitochondria-pair"><span data-ko="미토콘드리아 영상">Mitochondria · film</span></button>
@@ -327,6 +440,88 @@
 
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block microscope" id="virtual-microscopy" aria-labelledby="scope-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="scope-title" data-ko="가상 현미경">Virtual Microscopy</h2>
+        <a class="text-action" href="#first-project" data-week-link="3" data-ko="첫 연구 프로젝트">Your First Research Project</a>
+      </div>
+      <p class="work-lead" data-ko="미토콘드리아가 휜 만큼 길이가 달라질까요? 같은 두 지점을 직선으로 잇고, 다음에는 굽은 모양을 따라 재 보세요.">How much length does a bend add? Connect two points on a mitochondrion, then follow the curve between them.</p>
+      <div class="scope-grid">
+        <div class="scope-instrument">
+          <div class="scope-head">
+            <div class="optics" role="group" aria-label="Microscope view" data-ko-aria="현미경 영상 선택">
+              <button type="button" data-optic="bfp" aria-pressed="true">Mito-BFP</button>
+              <button type="button" data-optic="ht" aria-pressed="false">HT</button>
+              <button type="button" data-optic="both" aria-pressed="false" data-ko="겹쳐 보기">Overlay</button>
+            </div>
+            <div class="zoom" role="group" aria-label="Digital zoom" data-ko-aria="화면 확대">
+              <button type="button" id="scope-out" aria-label="Zoom out" data-ko-aria="축소">−</button>
+              <output id="zoom-value">1×</output>
+              <button type="button" id="scope-in" aria-label="Zoom in" data-ko-aria="확대">+</button>
+            </div>
+          </div>
+          <div class="scope-stage" data-optic-view="bfp">
+            <svg id="scope-field" xmlns="http://www.w3.org/2000/svg" width="826" height="720" viewBox="0 0 826 720" tabindex="0" role="application" aria-label="Trace a mitochondrion in this microscope image" data-ko-aria="현미경 사진에서 미토콘드리아의 선 그리기" aria-describedby="scope-help scope-keys">
+              <image class="opt-ht" width="1652" height="720" href="assets/mitochondria-pair.webp" x="0" y="0"/>
+              <image class="opt-bfp" width="1652" height="720" href="assets/mitochondria-pair.webp" x="-826" y="0"/>
+              <g class="guide-path" hidden>
+                <polyline id="model-trace" fill="none" stroke="#ffd675" stroke-width="2.8" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+                <g id="model-points" fill="#ffce65" stroke="#061825"></g>
+              </g>
+              <g id="strokes"></g>
+              <g id="drawing">
+                <polyline id="direct-path" vector-effect="non-scaling-stroke" fill="none" stroke="white" stroke-dasharray="4 5" stroke-width="1.5"/>
+                <polyline id="user-trace" vector-effect="non-scaling-stroke" fill="none" stroke="#6bffe4" stroke-width="3"/>
+                <g id="trace-points" fill="#e5fffb" stroke="#006965"></g>
+              </g>
+              <g id="reticle" hidden>
+                <path d="M-13 0H-3M3 0H13M0 -13V-3M0 3V13" stroke="#071823" stroke-width="4"/>
+                <path d="M-13 0H-3M3 0H13M0 -13V-3M0 3V13" stroke="white" stroke-width="2"/>
+              </g>
+            </svg>
+            <span class="scope-scale" aria-hidden="true">5 µm</span>
+          </div>
+          <div class="scope-tools">
+            <div class="optics" role="group" aria-label="Tool" data-ko-aria="도구 선택">
+              <button type="button" data-tool="trace" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17L9 9M13 7L19 13"/><circle cx="4" cy="19" r="2"/><circle cx="11" cy="6" r="2"/><circle cx="20" cy="15" r="2"/></svg><span data-ko="선 그리기">Trace</span></button>
+              <button type="button" data-tool="move" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V22M2 12H22M8 6L12 2L16 6M8 18L12 22L16 18M6 8L2 12L6 16M18 8L22 12L18 16"/></svg><span data-ko="이동">Pan</span></button>
+            </div>
+            <button id="scope-fit" type="button" data-ko="전체 시야">Full field</button>
+            <button id="scope-undo" type="button" data-ko="되돌리기" disabled>Undo</button>
+            <button id="scope-erase" type="button" data-ko="선 지우기" disabled>Clear trace</button>
+          </div>
+        </div>
+        <div class="scope-results">
+          <h3 data-ko="한 줄기의 길이 재기">Measure a single branch</h3>
+          <p id="scope-help" data-ko="파란 신호를 따라 점을 찍거나 손가락으로 그려 보세요. 선을 그린 뒤 HT를 누르면 같은 위치를 흑백으로 볼 수 있습니다.">Tap along a blue thread or drag to trace it. Switch to HT to see the same location in grayscale.</p>
+          <button id="scope-example" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-ko="예시 구간 확대">Zoom to an example</span></button>
+          <p id="example-legend" hidden></p>
+          <div class="readings" role="status" aria-atomic="true">
+            <div><span data-ko="그린 선 길이">Path length</span><strong id="path-length">—</strong></div>
+            <div><span data-ko="양 끝의 직선거리">End to end</span><strong id="chord-length">—</strong></div>
+          </div>
+          <p class="scope-warning" data-ko="교육용 근삿값 · 화면의 5 µm 눈금을 기준으로 잰 2차원 길이입니다.">Teaching estimate · 2D length based on the 5 µm scale bar.</p>
+          <div class="record-row">
+            <button type="button" id="save-line" class="work-cta" data-ko="측정 추가" disabled>Add to chart</button>
+            <span id="scope-status" aria-live="polite" aria-atomic="true"></span>
+          </div>
+          <div class="measurements" id="scope-graph" hidden>
+            <div><h4 data-ko="측정 길이 비교">Compare traces</h4><button type="button" id="trace-csv" data-ko="CSV 저장">Save CSV</button></div>
+            <ol id="trace-bars"></ol>
+          </div>
+          <details class="scope-method">
+            <summary><span data-ko="눈금과 측정 방법">Scale and controls</span><i class="plus" aria-hidden="true"></i></summary>
+            <p data-ko="같은 시야의 HT와 Mito-BFP 영상에서 가져온 한 쌍의 정지 화면입니다. 두 화면의 위치가 조금 어긋날 수 있습니다. 겹쳐 보기는 형태 비교용입니다.">This pair of stills comes from the same field of our HT and Mito-BFP recordings. Slight offsets are possible. Use the overlay for visual comparison.</p>
+            <p data-ko="한쪽 화면은 826 × 720픽셀이고 5 µm 눈금은 약 54픽셀입니다. 점 사이의 거리를 모두 더한 다음 5/54를 곱합니다. 흰 점선은 양 끝을 이은 직선입니다. 길이는 교육용 2차원 근삿값이며 확대해도 변하지 않습니다.">One panel is 826 × 720 pixels. The 5 µm scale bar spans about 54 pixels. We sum the distances between points and multiply by 5/54. The white dashed line joins the endpoints. These approximate 2D lengths are for teaching and stay the same at every zoom.</p>
+            <p id="scope-keys" data-ko="확대 후 ‘이동’을 선택해 화면을 끌어 보세요. 키보드로는 사진에 초점을 둔 뒤 방향키로 십자선을 옮기고 Enter로 점을 찍습니다. Shift와 함께 누르면 더 멀리 움직입니다. Backspace로 되돌리고 Esc로 현재 선을 지웁니다.">Zoom in, then choose Pan to drag the field. With the image focused, use the arrow keys to move the crosshair and Enter to add a point. Hold Shift for larger steps. Backspace undoes a step and Esc clears the current trace.</p>
+            <p data-ko="측정값은 이 페이지에서만 유지됩니다. 새로고침하기 전에 필요한 기록은 CSV로 저장하세요.">Measurements stay on this page only. Save a CSV before reloading to keep your results.</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -529,6 +724,63 @@
         <h2 id="students-title" data-ko="학생 안내">For Students</h2>
         <a class="text-action" href="#student-faq"><span data-ko="자주 묻는 질문">Student FAQ</span><span aria-hidden="true">↓</span></a>
       </div>
+      <section class="first-study" id="first-project" aria-labelledby="first-title">
+        <div class="first-intro">
+          <h3 id="first-title" data-ko="나의 첫 연구 프로젝트">Your First Research Project</h3>
+          <p data-ko="학생의 첫 4주를 가정한 체험 예시입니다. 실제 주제와 기간은 참여 전 상담에서 정합니다.">Try a sample four-week project. The topic and schedule of an actual placement are discussed with the lab.</p>
+        </div>
+        <div class="first-weeks" role="group" aria-label="Choose a week" data-ko-aria="주차 선택">
+          <button type="button" data-switch="week" aria-pressed="true" aria-controls="field-week1"><span data-ko="1주 차">Week 1</span><strong data-ko="질문 찾기">Ask</strong></button>
+          <button type="button" data-switch="week" aria-pressed="false" aria-controls="field-week2"><span data-ko="2주 차">Week 2</span><strong data-ko="관찰하기">Observe</strong></button>
+          <button type="button" data-switch="week" aria-pressed="false" aria-controls="field-week3"><span data-ko="3주 차">Week 3</span><strong data-ko="측정하기">Measure</strong></button>
+          <button type="button" data-switch="week" aria-pressed="false" aria-controls="field-week4"><span data-ko="4주 차">Week 4</span><strong data-ko="발표하기">Present</strong></button>
+        </div>
+        <div class="first-pages" aria-live="polite">
+          <article id="field-week1">
+            <div>
+              <h4 data-ko="한 가닥처럼 보이는 두 구조는 정말 이어져 있을까요?">When two threads meet, are they really connected?</h4>
+              <p data-ko="지도에서 리소좀과 미토콘드리아를 연결한 선을 눌러 보세요. 서로 다른 두 구조도 아주 가까이 있을 수 있습니다. 사진에서 두 가닥을 하나로 셀지 결정하려면 무엇을 알아야 할까요?">Select the connection between a lysosome and a mitochondrion. Two distinct structures can sit very close together. What evidence would you need before counting two threads in an image as one?</p>
+            </div>
+            <div>
+              <p data-ko="노트에 남길 것 · 관찰로 답할 질문 한 문장">Notebook · One question you can investigate in an image</p>
+              <a class="work-cta" href="#explore-organelles" data-map-jump="lum" data-ko="두 구조 살펴보기">Explore the connection</a>
+            </div>
+          </article>
+          <article id="field-week2" hidden>
+            <div>
+              <h4 data-ko="같은 미토콘드리아가 두 영상에서 어떻게 보일까요?">How does one mitochondrion look in two views?</h4>
+              <p data-ko="토모큐브의 홀로토모그래피(HT) 영상과 Mito-BFP 형광 영상을 나란히 보세요. 파란 선 하나를 골라 흑백 영상에서 찾아보고, 선의 끝이 모호한 곳을 적어 보세요.">Pause the paired Tomocube holotomography (HT) and Mito-BFP fluorescence movie. Find one blue strand in the grayscale field and describe where it becomes difficult to follow.</p>
+            </div>
+            <div>
+              <p data-ko="노트에 남길 것 · 두 화면에서 공통으로 보이는 부분과 다른 부분">Notebook · One feature the views share and one difference</p>
+              <a class="work-cta" href="#inside-the-cell" data-film="mitochondria-pair" data-ko="같은 시야 비교하기">Compare the two views</a>
+            </div>
+          </article>
+          <article id="field-week3" hidden>
+            <div>
+              <h4 data-ko="측정 기준을 바꾸면 그래프가 어떻게 달라질까요?">What changes when you change the measurement rule?</h4>
+              <p data-ko="가상 현미경에서 끝점 두 개를 잇고, 같은 구간의 굴곡을 따라 다시 재 보세요. 두 값을 그래프에 추가합니다. 전기생리학에서는 이온채널 체험의 전류–전압 그래프에서 전압 하나를 고정하고 이온을 바꿔 보세요.">Measure the straight path and the curved path between the same two endpoints. Add both to the chart. For a second comparison, hold voltage constant in the ion channel model and switch ions on the current–voltage graph.</p>
+              <a class="study-sub" href="#explore-ion-channels" data-ko="전류–전압 그래프 읽기">Read the current–voltage graph</a>
+            </div>
+            <div>
+              <p data-ko="노트에 남길 것 · 두 측정값과 비교할 때 고정한 조건">Notebook · Two measurements and what you held constant</p>
+              <a class="work-cta" href="#virtual-microscopy" data-ko="길이 측정하기">Measure a branch</a>
+            </div>
+          </article>
+          <article id="field-week4" hidden>
+            <div>
+              <h4 data-ko="그림 한 장으로 무엇을 설명할 수 있을까요?">What can you explain with one figure?</h4>
+              <p data-ko="사진과 두 측정값을 한 장에 놓고 1분 동안 설명해 보세요. 어디서부터 어디까지 쟀나요? 두 값이 다른 이유는 무엇일까요? 한 장의 사진으로 판단하기 어려운 점도 하나 적어 보세요.">Put your image and the two lengths on a slide. Give a one-minute explanation. Where did you start and stop? Why might the values differ? End with one question the image leaves open.</p>
+              <a class="study-sub" href="#virtual-microscopy" data-ko="내 측정값 확인하기">Revisit your measurements</a>
+            </div>
+            <div>
+              <p data-ko="미니 발표 · 관찰한 사실, 해석, 다음 질문을 한 문장씩">Mini talk · One observation, one interpretation and one next question</p>
+              <a class="work-cta" href="#join" data-ko="연구 참여 문의 방법">How to contact us</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <div class="student-grid">
         <div class="interests">
           <p class="interest-intro" data-ko="연구실에서 어떤 질문을 탐구해 보고 싶으세요?">What would you like to investigate in the lab?</p>
@@ -546,6 +798,7 @@
                 <p data-ko="영상마다 어떤 정보가 담겼는지 비교하고, 길이를 재는 기준을 정해 측정값이 달라지는 이유를 설명해 봅니다.">Compare imaging methods, define a measurement and explain the uncertainty in it.</p>
               </div>
               <a href="#inside-the-cell" data-compare-link class="text-action"><span data-ko="두 영상 비교하기">Compare the two views</span><span aria-hidden="true">↑</span></a>
+              <a href="#virtual-microscopy" class="text-action" data-ko="미토콘드리아 길이 재기">Measure a mitochondrion</a>
             </article>
             <article id="current" hidden>
               <h3 data-ko="이온채널이 열리면 그래프에 어떤 흔적이 남을까요?">What does an open channel look like on a graph?</h3>
