@@ -9,7 +9,8 @@
 | 페이지 | 내용 | 수정할 파일 |
 | --- | --- | --- |
 | [홈](https://thewielab.github.io/?lang=ko) | 연구 소개, 대표 논문, 학생 체험으로 연결되는 사진 | `index.html` |
-| [연구](https://thewielab.github.io/research.html?lang=ko) | 연구 비전, 연구 분야, 방법, 협력 기관, 연구 이야기와 질환 사례 | `research.html` |
+| [연구](https://thewielab.github.io/research.html?lang=ko) | 연구 비전, 연구 분야, 협력 기관, 연구 이야기, 질환 사례와 열린 연구 질문 | `research.html` |
+| [연구 방법과 장비](https://thewielab.github.io/methods.html?lang=ko) | 동일 시야 비교, 소포체 영상과 발표 논문의 단백질 분석 | `methods.html`, `methods.js`, `research-guide.css` |
 | [가상 실험실](https://thewielab.github.io/virtual-lab.html?lang=ko) | 세포소기관 지도, 세포 영상, 가상 현미경, 이온채널 | `virtual-lab.html` |
 | [논문](https://thewielab.github.io/publications.html?lang=ko) | 검색 가능한 전체 목록과 대표 논문 | `publications.html`, `papers.js` |
 | [구성원](https://thewielab.github.io/people.html?lang=ko) | 연구책임자, 연구원과 동문 | `people.html` |
@@ -31,6 +32,8 @@
 | [리소좀 이온채널](https://thewielab.github.io/research.html?lang=ko#research) | `site.js` | `topics.channels.channelOverview`에서 TMEM175, TRPML, TPC별 이온과 활성화 신호 설명을 수정 |
 | [세포에서 질환까지](https://thewielab.github.io/research.html?lang=ko#from-cell-to-disease) | `research.html` | `from-cell-to-disease`에 질환별 버튼, 연구진, 실험 모델, 결과, 후속 질문과 PubMed 링크를 함께 수정 |
 | 연구 이야기 | `research.html` | [TMEM175](https://thewielab.github.io/research.html?lang=ko#research-stories), [TRPML](https://thewielab.github.io/research.html?lang=ko#trpml), [UNC80](https://thewielab.github.io/research.html?lang=ko#unc80), [CaP](https://thewielab.github.io/research.html?lang=ko#cap)의 질문, 결과, 논문 링크와 그림 번호를 확인. 각 버튼의 `data-anchor`는 바로가기, `aria-controls`는 해당 글의 ID와 일치해야 합니다. |
+| [열린 연구 질문](https://thewielab.github.io/research.html?lang=ko#open-questions) | `research.html` | `open-questions`의 질문, 이미 관찰된 사실, 후속 질문과 원 논문 PMID를 함께 확인 |
+| 연구 방법 체험 | `methods.html`, `methods.js` | `#structure`, `#calcium`, `#protein` 주소를 유지하고 그림과 관찰 위치, 영상 시간, 논문 그림 번호를 함께 점검 |
 | 이온채널 체험 | `virtual-lab.html`, `site.js` | `explore-ion-channels`의 화면과 `setupChannels`의 전류 계산 |
 | 논문 목록 | `papers.js` | PubMed 자동 갱신, 주제는 각 논문의 `topic`에서 변경 |
 | 대표 논문과 연구 요약 | `site.js` | `highlights` 안의 PMID와 영문·국문 설명 |

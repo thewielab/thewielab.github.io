@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="explore.css?v=1">
 <link rel="stylesheet" href="layout.css?v=5">
+<link rel="stylesheet" href="research-guide.css?v=1">
 <script src="papers.js" defer></script>
 <script src="site.js?v=8" defer></script>
 </head>
@@ -57,8 +58,10 @@
     <nav class="chapters" aria-label="On this page" data-ko-aria="이 페이지에서">
       <a href="#research-vision"><span data-ko="연구 비전">Research vision</span></a>
       <a href="#research"><span data-ko="연구 분야">Research focus</span></a>
+      <a href="methods.html" class="methods-route"><span data-ko="연구 방법과 장비">Research methods</span></a>
       <a href="#research-stories"><span data-ko="연구 이야기">Research stories</span></a>
       <a href="#from-cell-to-disease"><span data-ko="세포에서 질환까지">From cell to disease</span></a>
+      <a href="#open-questions"><span data-ko="열린 연구 질문">Open questions</span></a>
     </nav>
   </div></div>
   <section class="vision" id="research-vision" aria-labelledby="vision-title">
@@ -153,7 +156,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="focus-title" data-ko="연구 분야">Research Focus</h2>
-        <button class="text-action" data-open="methods" aria-haspopup="dialog"><span data-ko="연구 방법과 장비">Our Methods</span><span class="plus" aria-hidden="true"></span></button>
+        <a class="text-action" href="methods.html"><span data-ko="연구 방법과 장비">Research methods</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
       </div>
       <div class="themes">
         <button class="theme" data-open="channels" aria-haspopup="dialog">
@@ -449,6 +452,85 @@
         </article>
       </div>
       <p class="clinical-note" data-ko="각 연구에서 관찰된 세포의 반응을 소개합니다. 치료 효과는 환자를 대상으로 한 연구에서 별도로 검증해야 합니다.">These studies describe cellular responses. Whether a treatment benefits patients requires separate clinical evidence.</p>
+    </div>
+  </section>
+  <section class="block open-study" id="open-questions" aria-labelledby="open-heading">
+    <div class="wrap open-columns">
+      <div class="open-intro">
+        <h2 id="open-heading" data-ko="열린 연구 질문">Open Research Questions</h2>
+        <p data-ko="같은 스트레스를 받아도 어떤 세포는 회복하고 어떤 세포는 손상됩니다. 네 가지 질문을 펼쳐 연구진이 관찰한 사실과 아직 풀리지 않은 문제를 살펴보세요.">Some cells recover from stress while others remain damaged. Explore four questions about why they respond differently and the observations behind each one.</p>
+        <a class="journal-link" href="methods.html"><span data-ko="연구 방법과 장비">Research methods</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="open-list">
+        <details open>
+          <summary>
+            <span class="q-idx" aria-hidden="true">01</span>
+            <span><span class="q-kind" data-ko="리소좀과 미토콘드리아">Lysosomes and mitochondria</span><span class="q-name" data-ko="리소좀에서 나온 칼슘은 미토콘드리아의 에너지 생산을 어떻게 바꿀까요?">How does calcium released by lysosomes affect energy production in mitochondria?</span></span>
+            <i class="plus" aria-hidden="true"></i>
+          </summary>
+          <div class="q-content">
+            <h3 data-ko="관련 연구에서 관찰한 점">Published observation</h3>
+            <p data-ko="Peng 연구진은 리소좀과 미토콘드리아가 가까이 맞닿은 곳에서 TRPML 채널을 통해 나온 칼슘이 미토콘드리아로 이동하는 것을 관찰했습니다.">Peng and colleagues observed calcium moving from lysosomes into mitochondria at sites where the two organelles come into close contact. This transfer involved a TRPML channel.</p>
+            <h3 data-ko="다음 질문">What we want to learn</h3>
+            <p data-ko="같은 양의 칼슘이 짧게 여러 번 전달될 때와 한 번에 전달될 때, 미토콘드리아가 만드는 에너지 분자 ATP의 양도 같을까요?">If the same amount of calcium arrives in several short pulses or in one burst, will mitochondria produce the same amount of ATP, the cell’s energy currency?</p>
+            <div class="q-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/32703809/" rel="noopener noreferrer" target="_blank" lang="en">Peng et al. · PNAS · 2020 · PubMed 32703809 <span aria-hidden="true">↗</span></a>
+              <a href="virtual-lab.html#explore-organelles"><span data-ko="세포소기관 지도 보기">Explore the organelle map</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="q-idx" aria-hidden="true">02</span>
+            <span><span class="q-kind" data-ko="스트레스와 칼슘 신호">Stress and calcium signals</span><span class="q-name" data-ko="세포가 스트레스를 받으면 소포체와 리소좀의 칼슘 교환은 어떻게 달라질까요?">How does stress change calcium exchange between the ER and lysosomes?</span></span>
+            <i class="plus" aria-hidden="true"></i>
+          </summary>
+          <div class="q-content">
+            <h3 data-ko="관련 연구에서 관찰한 점">Published observation</h3>
+            <p data-ko="Atakpa 연구진은 소포체의 IP₃ 수용체를 통해 방출된 칼슘을 가까운 리소좀이 흡수할 수 있음을 보였습니다.">Atakpa and colleagues showed that nearby lysosomes can take up calcium released through IP₃ receptors in the endoplasmic reticulum (ER).</p>
+            <h3 data-ko="다음 질문">What we want to learn</h3>
+            <p data-ko="스트레스가 사라진 뒤 소포체의 칼슘 신호가 회복되는 속도와 리소좀에 칼슘이 다시 채워지는 속도는 어떤 관계가 있을까요?">After stress subsides, how closely does the recovery of calcium signals in the ER track the refilling of lysosomal calcium stores?</p>
+            <div class="q-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/30540949/" rel="noopener noreferrer" target="_blank" lang="en">Atakpa et al. · Cell Reports · 2018 · PubMed 30540949 <span aria-hidden="true">↗</span></a>
+              <a href="methods.html#calcium"><span data-ko="소포체 영상 관찰하기">Watch calcium signals in the ER</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="q-idx" aria-hidden="true">03</span>
+            <span><span class="q-kind" data-ko="세포의 회복과 사멸">Cell recovery and death</span><span class="q-name" data-ko="세포소기관 사이의 소통을 회복시키면 세포 사멸을 막을 수 있을까요?">Can restoring communication between organelles prevent cell death?</span></span>
+            <i class="plus" aria-hidden="true"></i>
+          </summary>
+          <div class="q-content">
+            <h3 data-ko="관련 연구에서 관찰한 점">Published observation</h3>
+            <p data-ko="Kim 연구진이 GBA1 변이가 있는 파킨슨병 환자의 세포에서 유래한 신경세포를 관찰했을 때, 미토콘드리아와 리소좀이 대조군보다 더 오래 접촉했습니다.">Kim and colleagues studied neurons derived from patients with Parkinson’s disease who carried a GBA1 mutation. Contacts between mitochondria and lysosomes lasted longer in these neurons than in controls.</p>
+            <h3 data-ko="다음 질문">What we want to learn</h3>
+            <p data-ko="두 소기관이 접촉하는 시간이 정상 범위로 돌아오면, 스트레스를 받은 신경세포가 더 오래 살아남을까요?">If contact duration returns to its usual range, do stressed neurons survive longer?</p>
+            <div class="q-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/33753743/" rel="noopener noreferrer" target="_blank" lang="en">Kim et al. · Nature Communications · 2021 · PubMed 33753743 <span aria-hidden="true">↗</span></a>
+              <a href="#from-cell-to-disease"><span data-ko="세포에서 질환까지">From cell to disease</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="q-idx" aria-hidden="true">04</span>
+            <span><span class="q-kind" data-ko="치료 표적의 가능성">Potential therapeutic targets</span><span class="q-name" data-ko="어떤 조건에서 리소좀 이온채널이 치료 표적이 될 수 있을까요?">When could a lysosomal ion channel become a therapeutic target?</span></span>
+            <i class="plus" aria-hidden="true"></i>
+          </summary>
+          <div class="q-content">
+            <h3 data-ko="위진홍 교수와 공동 연구진의 연구">Research by Jinhong Wie and colleagues</h3>
+            <p data-ko="위진홍 교수와 공동 연구진은 리소좀 칼륨 채널 TMEM175의 변이에 따라 칼륨 전류와 스트레스에 대한 신경세포의 저항성이 달라진다는 것을 보였습니다.">Jinhong Wie and colleagues found that variants of the lysosomal potassium channel TMEM175 differed in their effects on potassium currents and on how well neurons tolerated stress.</p>
+            <h3 data-ko="다음 질문">What we want to learn</h3>
+            <p data-ko="세포의 정상 기능을 유지하면서 신경세포를 보호하려면 언제, 어느 정도로 채널 활성을 조절해야 할까요? 환자에게 치료 효과가 있는지는 별도의 임상 연구가 필요합니다.">When and by how much would channel activity need to change to protect neurons while preserving normal cell function? Benefits for patients would require separate clinical evidence.</p>
+            <div class="q-refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/33505021/" rel="noopener noreferrer" target="_blank" lang="en">Wie et al. · Nature · 2021 · PubMed 33505021 <span aria-hidden="true">↗</span></a>
+              <a href="#research-stories"><span data-ko="TMEM175 연구 이야기">Read the TMEM175 story</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
   <nav aria-label="Related pages" data-ko-aria="관련 페이지" class="nextrow">
